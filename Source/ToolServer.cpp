@@ -143,9 +143,41 @@ void ToolServer::runTool (const juce::String& requestId, const jam::JsonDocument
     }
 }
 
+static std::string_view getLatestLine (std::string_view chunk)
+{
+    static constexpr std::string_view lineWhitespace { " \t\r\n" };
+    std::string_view latest;
+    size_t end { chunk.size() };
+
+    while (end > 0 and latest.empty())
+    {
+        const size_t lineEnd { chunk.find_last_not_of (lineWhitespace, end - 1) };
+
+        if (lineEnd == std::string_view::npos)
+        {
+            end = 0;
+        }
+        else
+        {
+            const size_t newlinePos { chunk.find_last_of ('\n', lineEnd) };
+            const size_t lineStart { newlinePos == std::string_view::npos ? 0 : newlinePos + 1 };
+            const size_t trimmedStart { chunk.find_first_not_of (lineWhitespace, lineStart) };
+
+            if (trimmedStart != std::string_view::npos and trimmedStart <= lineEnd)
+                latest = chunk.substr (trimmedStart, lineEnd - trimmedStart + 1);
+
+            end = newlinePos == std::string_view::npos ? 0 : newlinePos;
+        }
+    }
+
+    return latest;
+}
+
 void ToolServer::appendOutput (Run& run)
 {
-    run.client.applyPendingData ([&run] (const char* data, int size)
+    static constexpr double indeterminateTotal { 0.0 };
+
+    run.client.applyPendingData ([this, &run] (const char* data, int size)
     {
         if (size > 0)
         {
@@ -176,6 +208,9 @@ void ToolServer::appendOutput (Run& run)
 
                 run.row.setProperty (Id::output, capture, nullptr);
             }
+
+            if (const auto latestLine { getLatestLine ({ data, static_cast<size_t> (size) }) }; not latestLine.empty())
+                server.sendProgress (run.row[Id::id].toString(), static_cast<double> (static_cast<int> (run.row[Id::numMessages])), indeterminateTotal, latestLine);
         }
 
         return size;

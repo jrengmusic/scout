@@ -132,7 +132,7 @@ private:
     void runTool (const juce::String& requestId, const jam::JsonDocument& document, const jam::Document::Element& arguments);
 
     /**
-     * @brief Drains pending output from run.client and appends it up to jam::Subprocess::byteCap.
+     * @brief Drains pending output from run.client up to jam::Subprocess::byteCap and emits live MCP progress.
      *
      * @param run  Active run instance whose buffered child output moves into run.row.
      */
