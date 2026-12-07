@@ -80,7 +80,7 @@ private:
      * @param benchmarkType  Table type that receives the rows.
      * @param table          Table of the samples file or of the Sampler.
      */
-    void addRows (const juce::Identifier& benchmarkType, const juce::ValueTree& table);
+    void addRows (const jam::Identifier& benchmarkType, const juce::ValueTree& table);
 
     /**
      * @brief Reads the samples file and adds its rows, the Sampler rows and the wall time of the epoch.
@@ -102,7 +102,7 @@ private:
      * @param rowKey       Type of the row.
      * @param nanoseconds  Value of the sample, in ns.
      */
-    void addRow (const juce::Identifier& rowKey, double nanoseconds);
+    void addRow (const jam::Identifier& rowKey, double nanoseconds);
 
     /**
      * @brief Adds a zero sample to each row that has fewer samples than the number of epochs.
@@ -118,7 +118,7 @@ private:
      * @param rowKey         Type of the row.
      * @param binsText       Text of the `bins` column of the row.
      */
-    void addBins (const juce::Identifier& benchmarkType, const juce::Identifier& rowKey, const juce::String& binsText);
+    void addBins (const jam::Identifier& benchmarkType, const jam::Identifier& rowKey, std::string_view binsText);
 #if JUCE_MAC or JUCE_LINUX
     /**
      * @brief Returns the resource usage of all children that ended.
@@ -175,22 +175,22 @@ private:
     const juce::ValueTree sampleTable;
 
     /** @brief One sample for each epoch, for each row, for each table type. */
-    jam::HashMap<juce::Identifier, jam::HashMap<juce::Identifier, juce::Array<juce::var>>> epochSamples;
+    jam::HashMap<jam::Identifier, jam::HashMap<jam::Identifier, juce::Array<juce::var>>> epochSamples;
 
     /** @brief The bin counts of the calls of all epochs, merged, for each row that holds bins, for each table type. */
-    jam::HashMap<juce::Identifier, jam::HashMap<juce::Identifier, jam::Array<juce::int64>>> bins;
+    jam::HashMap<jam::Identifier, jam::HashMap<jam::Identifier, jam::Array<juce::int64>>> bins;
 
     /** @brief Number of calls of each row, for each table type. */
-    jam::HashMap<juce::Identifier, jam::HashMap<juce::Identifier, int>> calls;
+    jam::HashMap<jam::Identifier, jam::HashMap<jam::Identifier, int>> calls;
 
     /** @brief Unit text of each row, for each table type. */
-    jam::HashMap<juce::Identifier, jam::HashMap<juce::Identifier, juce::String>> units;
+    jam::HashMap<jam::Identifier, jam::HashMap<jam::Identifier, jam::String>> units;
 
     /** @brief The `run` table of the samples file. */
     juce::ValueTree runTable;
 
     /** @brief Type of the table of the samples file that holds the zone rows. */
-    juce::Identifier tableType;
+    jam::Identifier tableType;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Benchmark)
 };

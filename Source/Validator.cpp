@@ -5,8 +5,8 @@ void Validator::addRules (Rules& rules)
 {
     jam::ConfigValidator::addRules (rules);
 
-    rules.add (Id::toolchain.toString(),
-        [] (const juce::String&, const jam::Document& document) -> juce::Result
+    rules.add (jam::String { Id::toolchain.toString() },
+        [] (const jam::String&, const jam::Document& document) -> juce::Result
         {
             const auto& config { static_cast<const jam::ConfigDocument&> (document) };
 
@@ -16,16 +16,16 @@ void Validator::addRules (Rules& rules)
 
                 if (config.getTableCell (*headerRow, Id::command) == nullptr
                     or config.getTableCell (*headerRow, Id::flag) == nullptr)
-                    return juce::Result::fail (getLocation (*table, *headerRow, Id::toolchain.toString())
-                                               + Id::diagnosticSeparator
-                                               + text::Diagnostics::failToolchainColumn);
+                    return juce::Result::fail ((getLocation (*table, *headerRow, jam::Strings::getView (Id::toolchain.toString()))
+                                                + Id::diagnosticSeparator
+                                                + text::Diagnostics::failToolchainColumn).toJuceString());
             }
 
             return juce::Result::ok();
         });
 
-    rules.add (Id::sample.toString(),
-        [] (const juce::String&, const jam::Document& document) -> juce::Result
+    rules.add (jam::String { Id::sample.toString() },
+        [] (const jam::String&, const jam::Document& document) -> juce::Result
         {
             const auto& config { static_cast<const jam::ConfigDocument&> (document) };
 
@@ -37,9 +37,9 @@ void Validator::addRules (Rules& rules)
                 if (intervalMs < Sampler::minimumIntervalMs
                     or stackDepth < Sampler::minimumStackDepth
                     or stackDepth > Sampler::maximumStackDepth)
-                    return juce::Result::fail (getLocation (*table, *config.getTableRow (*table, Id::headerRow), Id::sample.toString())
-                                               + Id::diagnosticSeparator
-                                               + text::Diagnostics::failSampleRange);
+                    return juce::Result::fail ((getLocation (*table, *config.getTableRow (*table, Id::headerRow), jam::Strings::getView (Id::sample.toString()))
+                                                + Id::diagnosticSeparator
+                                                + text::Diagnostics::failSampleRange).toJuceString());
             }
 
             return juce::Result::ok();

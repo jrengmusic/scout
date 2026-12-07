@@ -29,7 +29,7 @@
 | @HashMaps        | ../Source/generated/HashMaps.h    |
 | @GeneratedSource | ../Source/generated/Generated.cpp |
 | @Generated       | ../Source/generated/Generated.h   |
-| @string          | juce::String                      |
+| @string          | jam::String                       |
 +------------------+-----------------------------------+
 
 ## headers

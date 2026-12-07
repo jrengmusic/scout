@@ -24,7 +24,7 @@ struct Toolchain
      *                @p command.
      * @returns @p command followed by the arguments of @p flag.
      */
-    static juce::StringArray getToolchainArguments (const juce::String& command, const juce::String& flag);
+    static jam::Strings getToolchainArguments (std::string_view command, std::string_view flag);
 
     /**
      * @brief Runs @p arguments as a child process in @p workingDirectory,
@@ -37,7 +37,7 @@ struct Toolchain
      * @returns juce::Result::ok() when the process exits zero, or a
      *          failure naming @p diagnosticLine.
      */
-    static juce::Result runProcess (const juce::StringArray& arguments, const juce::File& workingDirectory, const juce::String& diagnosticLine);
+    static juce::Result runProcess (const jam::Strings& arguments, const juce::File& workingDirectory, std::string_view diagnosticLine);
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Toolchain)
 };

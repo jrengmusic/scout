@@ -137,7 +137,7 @@ private:
      * @param sampleKeys  Frame keys of one sample. Each key counts one time.
      * @param weight      Value that each key adds to its count.
      */
-    void addCounts (const juce::Identifier& tableType, const jam::HashSet<juce::Identifier>& sampleKeys, int weight);
+    void addCounts (const jam::Identifier& tableType, const jam::HashSet<jam::Identifier>& sampleKeys, int weight);
 
     /** @brief Resolves the frame addresses to frame keys. */
     Symbolizer symbolizer;
@@ -314,7 +314,7 @@ private:
      * @param stack       Start of the frame addresses.
      * @param frameCount  Number of frames.
      */
-    void addFrames (const juce::Identifier& tableType, int processId, const void* stack, int frameCount);
+    void addFrames (const jam::Identifier& tableType, int processId, const void* stack, int frameCount);
 
     /**
      * @brief Adds the process of a process start event to the descendants when its parent is the scout process or a descendant.
@@ -373,7 +373,7 @@ private:
      * @param ring       Ring of one event on one CPU.
      * @param tableType  Table type that the ring fills.
      */
-    void addRecords (void* ring, const juce::Identifier& tableType);
+    void addRecords (void* ring, const jam::Identifier& tableType);
 
     /**
      * @brief Counts the frames of a sample record when its process is not the scout process.
@@ -382,7 +382,7 @@ private:
      * @param position   Position of the record in the ring.
      * @param tableType  Table type that receives the counts.
      */
-    void addSample (const void* ring, juce::uint64 position, const juce::Identifier& tableType);
+    void addSample (const void* ring, juce::uint64 position, const jam::Identifier& tableType);
 
     /**
      * @brief Adds the number of lost events of a record to the `dropped` count of a table type.
@@ -391,7 +391,7 @@ private:
      * @param position   Position of the record in the ring.
      * @param tableType  Table type that receives the count.
      */
-    void addLost (const void* ring, juce::uint64 position, const juce::Identifier& tableType);
+    void addLost (const void* ring, juce::uint64 position, const jam::Identifier& tableType);
 
     /**
      * @brief Counts the kernel and user frames of a sample record.
@@ -404,7 +404,7 @@ private:
      * @param processId   Process of the sample.
      * @param tableType   Table type that receives the counts.
      */
-    void addFrames (const void* ring, juce::uint64 position, int processId, const juce::Identifier& tableType);
+    void addFrames (const void* ring, juce::uint64 position, int processId, const jam::Identifier& tableType);
 
     /** @brief File descriptor of the clock event of each CPU. */
     juce::Array<int> clockEvents;
@@ -423,7 +423,7 @@ private:
     const juce::Result session;
 
     /** @brief Count of each frame key, for each table type. */
-    jam::HashMap<juce::Identifier, jam::HashMap<juce::Identifier, int>> counts { { jam::Format::toType (Id::sample), {} }, { jam::Format::toType (Id::cswitch), {} } };
+    jam::HashMap<jam::Identifier, jam::HashMap<jam::Identifier, int>> counts;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Sampler)
 };

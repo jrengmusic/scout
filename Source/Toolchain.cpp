@@ -1,26 +1,29 @@
 #include "Toolchain.h"
 
-juce::StringArray Toolchain::getToolchainArguments (const juce::String& command, const juce::String& flag)
+jam::Strings Toolchain::getToolchainArguments (std::string_view command, std::string_view flag)
 {
-    juce::StringArray arguments { command };
+    jam::Strings arguments { command };
     arguments.addTokens (flag, true);
     arguments.removeEmptyStrings();
 
-    for (auto& argument : arguments)
-        argument = argument.removeCharacters (juce::String::charToString (Chars::doubleQuote));
+    for (int index { 0 }; index < arguments.size(); ++index)
+    {
+        const auto cleaned { jam::String { arguments.getView (index) }.replace (jam::String::charToString (Chars::doubleQuote), "") };
+        arguments.set (index, cleaned);
+    }
 
     return arguments;
 }
 
-juce::Result Toolchain::runProcess (const juce::StringArray& arguments, const juce::File& workingDirectory, const juce::String& diagnosticLine)
+juce::Result Toolchain::runProcess (const jam::Strings& arguments, const juce::File& workingDirectory, std::string_view diagnosticLine)
 {
     juce::WaitableEvent finished;
     int exitCode { -1 };
 
     jam::Subprocess subprocess;
-    subprocess.launch (jam::Strings { arguments },
+    subprocess.launch (arguments,
                        workingDirectory,
-                       [&finished, &exitCode] (int processExitCode, const std::string&)
+                       [&finished, &exitCode] (int processExitCode, const jam::String&)
                        {
                            exitCode = processExitCode;
                            finished.signal();
@@ -34,8 +37,7 @@ juce::Result Toolchain::runProcess (const juce::StringArray& arguments, const ju
     finished.wait();
 
     if (exitCode != 0)
-        return juce::Result::fail (
-            diagnosticLine + Id::diagnosticSeparator + text::Diagnostics::failToolchain);
+        return juce::Result::fail ((jam::String { diagnosticLine } + Id::diagnosticSeparator + text::Diagnostics::failToolchain).toJuceString());
 
     return juce::Result::ok();
 }

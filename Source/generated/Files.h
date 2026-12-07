@@ -27,9 +27,9 @@ namespace files
 
 /** @brief File names scout reads: help. */
 
-extern const juce::String scoutHelp;  ///< Rendered help text.
-extern const juce::String screenErase;///< Screen erase sequence.
-extern const juce::String scoutTools; ///< MCP tool definitions.
+extern const jam::Identifier scoutHelp;  ///< Rendered help text.
+extern const jam::Identifier screenErase;///< Screen erase sequence.
+extern const jam::Identifier scoutTools; ///< MCP tool definitions.
 
 /**______________________________END OF NAMESPACE______________________________*/
 }// namespace files

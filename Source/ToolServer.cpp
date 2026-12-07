@@ -1,18 +1,17 @@
 #include "ToolServer.h"
 
-ToolServer::Run::Run (jam::Model& newModel, const juce::String& newRequestId)
-    : numMessagesAttachment { numMessages, [this] (const juce::var& value) { row.setProperty (Id::numMessages, value, nullptr); } },
+ToolServer::Run::Run (jam::Model& newModel, const jam::String& newRequestId)
+    : numMessagesAttachment { numMessages, [this] (const juce::var& value) { row.setProperty (Id::numMessages.toJuceIdentifier(), value, nullptr); } },
       isOpenAttachment { isOpen, [this] (const juce::var& value)
                          {
-                             row.setProperty (Id::exitCode, exitCode.getValue(), nullptr);
-                             row.setProperty (Id::isOpen, value, nullptr);
+                             row.setProperty (Id::exitCode.toJuceIdentifier(), exitCode.getValue(), nullptr);
+                             row.setProperty (Id::isOpen.toJuceIdentifier(), value, nullptr);
                          } }
 {
-    row.setProperty (Id::id, newRequestId, nullptr);
-    row.setProperty (Id::output, juce::MemoryBlock {}, nullptr);
-    row.setProperty (Id::numMessages, 0, nullptr);
-    row.setProperty (Id::exitCode, 0, nullptr);
-    row.setProperty (Id::isOpen, 1, nullptr);
+    row.setProperty (Id::id.toJuceIdentifier(), newRequestId.toJuceString(), nullptr);
+    row.setProperty (Id::numMessages.toJuceIdentifier(), 0, nullptr);
+    row.setProperty (Id::exitCode.toJuceIdentifier(), 0, nullptr);
+    row.setProperty (Id::isOpen.toJuceIdentifier(), 1, nullptr);
     newModel.state.appendChild (row, nullptr);
 
     client.onBytesReady = [this] (int numBytes)
@@ -31,12 +30,12 @@ ToolServer::Run::Run (jam::Model& newModel, const juce::String& newRequestId)
 ToolServer::ToolServer()
 {
     server.addTool (jam::Strings::getView (Id::run.toString()),
-                    [this] (const juce::Identifier&, const juce::String& requestId, const jam::JsonDocument& document, const jam::Document::Element& arguments)
+                    [this] (const jam::Identifier&, const jam::String& requestId, const jam::JsonDocument& document, const jam::Document::Element& arguments)
                     {
                         runTool (requestId, document, arguments);
                     });
 
-    server.onCancelled = [this] (const juce::String& requestId)
+    server.onCancelled = [this] (const jam::String& requestId)
     {
         if (runs.contains (requestId))
         {
@@ -105,21 +104,22 @@ void ToolServer::unhandledException (const std::exception*, const juce::String&,
 {
 }
 
-void ToolServer::runTool (const juce::String& requestId, const jam::JsonDocument& document, const jam::Document::Element& arguments)
+void ToolServer::runTool (const jam::String& requestId, const jam::JsonDocument& document, const jam::Document::Element& arguments)
 {
-    const auto manifestPath { jam::Strings::fromView (document.getString (document.get (arguments, jam::Strings::getView (Id::manifest.toString())))) };
+    const auto manifestPath { document.getString (document.get (arguments, jam::Strings::getView (Id::manifest.toString()))) };
+    const auto manifestPathJuce { jam::String { manifestPath }.toJuceString() };
 
-    if (juce::File::isAbsolutePath (manifestPath))
+    if (juce::File::isAbsolutePath (manifestPathJuce))
     {
-        const juce::File manifestFile { manifestPath };
+        const juce::File manifestFile { manifestPathJuce };
 
         if (manifestFile.existsAsFile())
         {
-            const auto config { jam::ConfigDocument::parse (manifestFile.loadFileAsString(), manifestFile.getFullPathName()) };
-            const bool hasSample { config != nullptr and config->getValueTree (Id::manifest).getChildWithName (jam::Format::toType (Id::sample)).isValid() };
+            const auto config { jam::ConfigDocument::parse (jam::String { manifestFile.loadFileAsString() }, jam::String { manifestFile.getFullPathName() }) };
+            const bool hasSample { config != nullptr and config->getValueTree (Id::manifest).getChildWithName (jam::Identifier::toType (Id::sample).toJuceIdentifier()).isValid() };
             const auto childArguments { hasSample
-                                            ? jam::Strings { "sudo", "-n", ProjectInfo::projectName, manifestFile.getFullPathName() }
-                                            : jam::Strings { ProjectInfo::projectName, manifestFile.getFullPathName() } };
+                                            ? jam::Strings { "sudo", "-n", ProjectInfo::projectName, jam::String { manifestFile.getFullPathName() } }
+                                            : jam::Strings { ProjectInfo::projectName, jam::String { manifestFile.getFullPathName() } } };
             auto run { std::make_unique<Run> (model, requestId) };
 
             if (run->client.open (childArguments, manifestFile.getParentDirectory(), jam::StdioClient::wantStdOut | jam::StdioClient::wantStdErr, nullptr, bufferSize, maximumPeriodMilliseconds))
@@ -134,7 +134,7 @@ void ToolServer::runTool (const juce::String& requestId, const jam::JsonDocument
         }
         else
         {
-            server.sendToolError (requestId, jam::Strings::getView (text::Diagnostics::failNotFound + Id::diagnosticSeparator + manifestFile.getFileName()));
+            server.sendToolError (requestId, text::Diagnostics::failNotFound + Id::diagnosticSeparator + jam::String { manifestFile.getFileName() });
         }
     }
     else
@@ -181,7 +181,7 @@ void ToolServer::appendOutput (Run& run)
     {
         if (size > 0)
         {
-            const auto& current { run.row[Id::output] };
+            const auto& current { run.row[Id::output.toJuceIdentifier()] };
             juce::MemoryBlock capture;
 
             if (const auto* existing { current.getBinaryData() }; existing != nullptr)
@@ -206,11 +206,11 @@ void ToolServer::appendOutput (Run& run)
                     capture.append (notice.data(), notice.size());
                 }
 
-                run.row.setProperty (Id::output, capture, nullptr);
+                run.row.setProperty (Id::output.toJuceIdentifier(), capture, nullptr);
             }
 
             if (const auto latestLine { getLatestLine ({ data, static_cast<size_t> (size) }) }; not latestLine.empty())
-                server.sendProgress (run.row[Id::id].toString(), static_cast<double> (static_cast<int> (run.row[Id::numMessages])), indeterminateTotal, latestLine);
+                server.sendProgress (jam::String { run.row[Id::id.toJuceIdentifier()].toString() }, static_cast<double> (static_cast<int> (run.row[Id::numMessages.toJuceIdentifier()])), indeterminateTotal, latestLine);
         }
 
         return size;
@@ -219,22 +219,22 @@ void ToolServer::appendOutput (Run& run)
 
 void ToolServer::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property)
 {
-    if (tree.hasType (jam::Format::toType (Id::run)))
+    if (tree.hasType (jam::Identifier::toType (Id::run).toJuceIdentifier()))
     {
-        const auto requestId { tree[Id::id].toString() };
-
+        const jam::String requestId { tree[Id::id.toJuceIdentifier()].toString() };
         if (runs.contains (requestId))
         {
-            if (property == Id::numMessages)
+            const jam::Identifier propertyId { property };
+            if (propertyId == Id::numMessages)
             {
                 appendOutput (*runs.at (requestId));
             }
-            else if (property == Id::isOpen and static_cast<int> (tree[property]) == 0)
+            else if (propertyId == Id::isOpen and static_cast<int> (tree[property]) == 0)
             {
                 appendOutput (*runs.at (requestId));
 
-                const int code { static_cast<int> (tree[Id::exitCode]) };
-                const auto& outputProperty { tree[Id::output] };
+                const int code { static_cast<int> (tree[Id::exitCode.toJuceIdentifier()]) };
+                const auto& outputProperty { tree[Id::output.toJuceIdentifier()] };
                 const auto* capture { outputProperty.getBinaryData() };
                 const std::string_view outputView { capture != nullptr ? std::string_view { static_cast<const char*> (capture->getData()), capture->getSize() } : std::string_view {} };
 

@@ -25,7 +25,7 @@ namespace map
 {
 /*_____________________________________________________________________________*/
 
-extern const jam::HashMap<juce::String, juce::String> banner;
+extern const jam::HashMap<jam::String, jam::String> banner;
 
 /**______________________________END OF NAMESPACE______________________________*/
 }// namespace map

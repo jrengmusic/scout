@@ -96,10 +96,10 @@ private:
          * @param newModel      Shared Model whose state tree owns this run row.
          * @param newRequestId  MCP JSON-RPC request identifier for this manifest run.
          */
-        Run (jam::Model& newModel, const juce::String& newRequestId);
+        Run (jam::Model& newModel, const jam::String& newRequestId);
 
         /** @brief ValueTree row storing request id, captured output, message count, exit code, and open status. */
-        juce::ValueTree row { jam::Format::toType (Id::run) };
+        juce::ValueTree row { jam::Identifier::toType (Id::run).toJuceIdentifier() };
 
         /** @brief Atomic read-batch counter; client.onBytesReady increments it when bytes arrive. */
         jam::Parameter<int> numMessages { Id::numMessages, 0, Id::numMessages };
@@ -129,7 +129,7 @@ private:
      * @param document   Parsed JSON document holding the tool call arguments.
      * @param arguments  JSON object element containing the absolute manifest path.
      */
-    void runTool (const juce::String& requestId, const jam::JsonDocument& document, const jam::Document::Element& arguments);
+    void runTool (const jam::String& requestId, const jam::JsonDocument& document, const jam::Document::Element& arguments);
 
     /**
      * @brief Drains pending output from run.client up to jam::Subprocess::byteCap and emits live MCP progress.
@@ -156,10 +156,10 @@ private:
     jam::Model model { Id::run };
 
     /** @brief JSON-RPC stdio server exposing tools from embedded scoutTools metadata. */
-    jam::ModelContextServer server { BinaryData::getString (files::scoutTools).toStdString(), ProjectInfo::projectName, ProjectInfo::versionString };
+    jam::ModelContextServer server { BinaryData::getString (files::scoutTools), ProjectInfo::projectName, ProjectInfo::versionString };
 
     /** @brief Active manifest runs keyed by MCP JSON-RPC request identifier. */
-    jam::HashMap<juce::String, std::unique_ptr<Run>> runs;
+    jam::HashMap<jam::String, std::unique_ptr<Run>> runs;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ToolServer)
 };

@@ -19,7 +19,7 @@
 static void printBanner()
 {
     for (const auto& [name, text] : map::banner)
-        printf ("%s\n", text.toRawUTF8());
+        printf ("%s\n", text.c_str());
 }
 
 /**
@@ -28,9 +28,9 @@ static void printBanner()
  *
  * @param message The diagnostic text to print.
  */
-static void printError (const juce::String& message)
+static void printError (std::string_view message)
 {
-    fprintf (stderr, "%s\n", (ProjectInfo::projectName + Id::diagnosticSeparator + message).toRawUTF8());
+    fprintf (stderr, "%s\n", (ProjectInfo::projectName + Id::diagnosticSeparator + message).c_str());
 }
 
 static constexpr int flagArgIndex { 1 };///< argv's own index for the first argument, a flag or the manifest.
@@ -42,9 +42,9 @@ static constexpr int postFlagArgumentCount { 3 };///< argc's own value when argv
  * @brief The `--version` flag word.
  * @returns The `--version` flag text.
  */
-static const juce::String& getVersionFlag()
+static const jam::String& getVersionFlag()
 {
-    static const juce::String versionFlag { juce::String (Chars::doubleDash) + Id::version.toString() };
+    static const jam::String versionFlag { jam::String { Chars::doubleDash } + jam::Strings::getView (Id::version.toString()) };
     return versionFlag;
 }
 
@@ -52,15 +52,15 @@ static const juce::String& getVersionFlag()
  * @brief The `--help` flag word.
  * @returns The `--help` flag text.
  */
-static const juce::String& getHelpFlag()
+static const jam::String& getHelpFlag()
 {
-    static const juce::String helpFlag { juce::String (Chars::doubleDash) + Id::help.toString() };
+    static const jam::String helpFlag { jam::String { Chars::doubleDash } + jam::Strings::getView (Id::help.toString()) };
     return helpFlag;
 }
 
-static const juce::String& getMcpFlag()
+static const jam::String& getMcpFlag()
 {
-    static const juce::String mcpFlag { juce::String (Chars::doubleDash) + Id::mcp.toString() };
+    static const jam::String mcpFlag { jam::String { Chars::doubleDash } + jam::Strings::getView (Id::mcp.toString()) };
     return mcpFlag;
 }
 
@@ -74,8 +74,8 @@ static const juce::String& getMcpFlag()
  */
 static bool isVersion (int argc, char* argv[])
 {
-    return (argc == flagOnlyArgumentCount and juce::String::fromUTF8 (argv[flagArgIndex]).compare (getVersionFlag()) == 0)
-           or (argc == postFlagArgumentCount and juce::String::fromUTF8 (argv[postFlagArgIndex]).compare (getVersionFlag()) == 0);
+    return (argc == flagOnlyArgumentCount and std::string_view { argv[flagArgIndex] }.compare (getVersionFlag()) == 0)
+           or (argc == postFlagArgumentCount and std::string_view { argv[postFlagArgIndex] }.compare (getVersionFlag()) == 0);
 }
 
 /**
@@ -88,13 +88,13 @@ static bool isVersion (int argc, char* argv[])
  */
 static bool isHelp (int argc, char* argv[])
 {
-    return (argc == flagOnlyArgumentCount and juce::String::fromUTF8 (argv[flagArgIndex]).compare (getHelpFlag()) == 0)
-           or (argc == postFlagArgumentCount and juce::String::fromUTF8 (argv[postFlagArgIndex]).compare (getHelpFlag()) == 0);
+    return (argc == flagOnlyArgumentCount and std::string_view { argv[flagArgIndex] }.compare (getHelpFlag()) == 0)
+           or (argc == postFlagArgumentCount and std::string_view { argv[postFlagArgIndex] }.compare (getHelpFlag()) == 0);
 }
 
 static bool isMcp (int argc, char* argv[])
 {
-    return argc == flagOnlyArgumentCount and juce::String::fromUTF8 (argv[flagArgIndex]).compare (getMcpFlag()) == 0;
+    return argc == flagOnlyArgumentCount and std::string_view { argv[flagArgIndex] }.compare (getMcpFlag()) == 0;
 }
 
 static juce::JUCEApplicationBase* createToolServer()
@@ -116,13 +116,13 @@ static int runToolServer (const char* programPath)
  */
 static void writeVersion()
 {
-    const auto versionLine { ProjectInfo::projectName
-                             + juce::String::charToString (Chars::space)
+    const auto versionLine { jam::String { ProjectInfo::projectName }
+                             + static_cast<char> (Chars::space)
                              + ProjectInfo::versionString
-                             + Chars::space
-                             + Chars::openParen + CAST_COMMIT
-                             + Chars::closeParen };
-    printf ("%s\n", versionLine.toRawUTF8());
+                             + static_cast<char> (Chars::space)
+                             + static_cast<char> (Chars::openParen) + CAST_COMMIT
+                             + static_cast<char> (Chars::closeParen) };
+    printf ("%s\n", versionLine.c_str());
 }
 
 /**
@@ -148,7 +148,7 @@ static void printDone()
     if (isTerminalOutput())
     {
         const auto doneLine { ProjectInfo::projectName + Id::diagnosticSeparator + text::Diagnostics::done };
-        printf ("%s\n", doneLine.toRawUTF8());
+        printf ("%s\n", doneLine.c_str());
     }
 }
 
@@ -160,11 +160,11 @@ static void printDone()
  */
 static void printBannerAndHelp()
 {
-    static const auto newlineText { juce::String::charToString (Chars::newline) };
+    static const auto newlineText { jam::String::charToString (Chars::newline) };
 
     printBanner();
-    printf ("%s", newlineText.toRawUTF8());
-    const auto [data, size] { BinaryData::fetcher (files::scoutHelp.toRawUTF8()) };
+    printf ("%s", newlineText.c_str());
+    const auto [data, size] { BinaryData::fetcher (files::scoutHelp.toString().c_str()) };
     assert (data != nullptr);
     fwrite (data, sizeof (char), static_cast<size_t> (size), stdout);
 }
@@ -192,7 +192,7 @@ static int runDocument (const juce::File& documentFile)
         return EXIT_SUCCESS;
     }
 
-    printError (result.getErrorMessage());
+    printError (jam::String { result.getErrorMessage() });
     return EXIT_FAILURE;
 }
 
@@ -206,7 +206,7 @@ static int runDocument (const juce::File& documentFile)
 static int runDocumentNotFound (const juce::File& documentFile)
 {
     printBannerAndHelp();
-    printError (text::Diagnostics::failNotFound + Id::diagnosticSeparator + documentFile.getFileName());
+    printError (text::Diagnostics::failNotFound + Id::diagnosticSeparator + jam::String { documentFile.getFileName() });
     return EXIT_FAILURE;
 }
 
@@ -271,7 +271,7 @@ static int runCommandLine (int argc, char* argv[])
 
     if (argc > flagOnlyArgumentCount)
     {
-        printError (juce::String::fromUTF8 (argv[postFlagArgIndex]) + Id::diagnosticSeparator + text::Diagnostics::failFlagUnknown);
+        printError (argv[postFlagArgIndex] + Id::diagnosticSeparator + text::Diagnostics::failFlagUnknown);
         return EXIT_FAILURE;
     }
 
@@ -296,7 +296,7 @@ int main (int argc, char* argv[])
 
     if (isTerminalOutput())
     {
-        const auto [data, size] { BinaryData::fetcher (files::screenErase.toRawUTF8()) };
+        const auto [data, size] { BinaryData::fetcher (files::screenErase.toString().c_str()) };
         assert (data != nullptr);
         fwrite (data, sizeof (char), static_cast<size_t> (size), stdout);
         fflush (stdout);

@@ -40,7 +40,7 @@ public:
      *
      * @return  Frame key of the kernel symbol, or of the kernel image name when no symbol precedes the address.
      */
-    juce::Identifier getOrCreateKernelFrameKey (juce::uint64 address);
+    jam::Identifier getOrCreateKernelFrameKey (juce::uint64 address);
 
     /**
      * @brief Returns the frame key of a user address.
@@ -54,7 +54,7 @@ public:
      * @return  Frame key of the symbol, or of the image name when no symbol precedes the address.
      *          The key is not valid when no image holds the address.
      */
-    juce::Identifier getOrCreateUserFrameKey (int processId, juce::uint64 address);
+    jam::Identifier getOrCreateUserFrameKey (int processId, juce::uint64 address);
 #endif
 
 #if JUCE_WINDOWS
@@ -72,7 +72,7 @@ public:
      *
      * @return  Frame key. It is not valid when the address has no symbol and no module.
      */
-    juce::Identifier getOrCreateFrameKey (int processId, juce::uint64 address);
+    jam::Identifier getOrCreateFrameKey (int processId, juce::uint64 address);
 
     /**
      * @brief Loads the symbols of an image into a process.
@@ -82,7 +82,7 @@ public:
      * @param imageSize   Size of the image, in bytes.
      * @param imagePath   Path of the image in the NT form.
      */
-    void addImage (int processId, juce::uint64 imageBase, juce::uint64 imageSize, const juce::String& imagePath);
+    void addImage (int processId, juce::uint64 imageBase, juce::uint64 imageSize, std::string_view imagePath);
 
     /**
      * @brief Loads the symbols of all device drivers into the kernel process.
@@ -94,11 +94,11 @@ public:
 
 private:
     /** @brief Frame key of each address, for each process. */
-    jam::HashMap<int, jam::HashMap<juce::uint64, juce::Identifier>> frameKeys;
+    jam::HashMap<int, jam::HashMap<juce::uint64, jam::Identifier>> frameKeys;
 
 #if JUCE_MAC or JUCE_LINUX
     /** @brief Symbol name of each image offset, for each image path. */
-    jam::HashMap<juce::String, std::map<juce::uint64, juce::String>> imageSymbols;
+    jam::HashMap<jam::String, std::map<juce::uint64, jam::String>> imageSymbols;
 #endif
 
 #if JUCE_LINUX
@@ -112,10 +112,10 @@ private:
      * @return  Frame key of the symbol, or of the image name when no symbol precedes the address.
      *          The key is not valid when the region is not a file image or does not hold the address.
      */
-    juce::Identifier getOrCreateImageFrameKey (const juce::String& regionText, juce::uint64 regionStart, juce::uint64 address);
+    jam::Identifier getOrCreateImageFrameKey (std::string_view regionText, juce::uint64 regionStart, juce::uint64 address);
 
     /** @brief Mapped regions of each process, keyed by the start address of the region. Each value is the maps line. */
-    jam::HashMap<int, std::map<juce::uint64, juce::String>> regions;
+    jam::HashMap<int, std::map<juce::uint64, jam::String>> regions;
 #endif
 
 #if JUCE_WINDOWS

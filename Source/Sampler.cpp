@@ -60,7 +60,7 @@ static juce::Result setKernelValue (const char* name, const void* value, size_t 
     if (sysctlbyname (name, nullptr, nullptr, const_cast<void*> (value), size) == 0)
         return juce::Result::ok();
 
-    return juce::Result::fail (juce::String (name) + Id::diagnosticSeparator + juce::String (std::strerror (errno)));
+    return juce::Result::fail ((jam::String { name } + Id::diagnosticSeparator + std::strerror (errno)).toJuceString());
 }
 
 static juce::Result setKernelValue (const char* name, int value)
@@ -90,7 +90,7 @@ static juce::Result setKdebugValue (int operation, int value)
     if (sysctl (mib, std::size (mib), nullptr, nullptr, nullptr, 0) == 0)
         return juce::Result::ok();
 
-    return juce::Result::fail (jam::Strings::fromView (kdebugName) + juce::String (operation) + Id::diagnosticSeparator + juce::String (std::strerror (errno)));
+    return juce::Result::fail ((jam::String { kdebugName } + jam::String { operation } + Id::diagnosticSeparator + std::strerror (errno)).toJuceString());
 }
 
 static juce::Result setTypeFilter()
@@ -108,7 +108,7 @@ static juce::Result setTypeFilter()
     if (sysctl (mib, std::size (mib), filter.getData(), &size, nullptr, 0) == 0)
         return juce::Result::ok();
 
-    return juce::Result::fail (jam::Strings::fromView (kdebugName) + juce::String (KERN_KDSET_TYPEFILTER) + Id::diagnosticSeparator + juce::String (std::strerror (errno)));
+    return juce::Result::fail ((jam::String { kdebugName } + jam::String { KERN_KDSET_TYPEFILTER } + Id::diagnosticSeparator + std::strerror (errno)).toJuceString());
 }
 
 static juce::Result setSchedulerFilter()
@@ -217,21 +217,23 @@ static bool isDescendant (int processId, int ancestorId)
     return false;
 }
 
-static const juce::Identifier& getActionTable (juce::uint64 action)
+static const jam::Identifier& getActionTable (juce::uint64 action)
 {
-    static const jam::HashMap<juce::uint64, juce::Identifier> actionTables
+    static const jam::HashMap<juce::uint64, jam::Identifier> actionTables
     {
-        { timerAction, jam::Format::toType (Id::sample) },
-        { switchAction, jam::Format::toType (Id::cswitch) }
+        { timerAction, jam::Identifier::toType (Id::sample) },
+        { switchAction, jam::Identifier::toType (Id::cswitch) }
     };
 
     return actionTables.at (action);
 }
 
 Sampler::Sampler (const juce::ValueTree& sampleTable)
-    : juce::Thread (jam::Strings::fromView (::threadName)),
-      session { startSession (static_cast<int> (sampleTable[jam::Format::toType (Id::intervalMs)]), static_cast<int> (sampleTable[jam::Format::toType (Id::stackDepth)])) }
+    : juce::Thread (jam::String { ::threadName }.toJuceString()),
+      session { startSession (static_cast<int> (sampleTable[jam::Identifier::toType (Id::intervalMs).toJuceIdentifier()]), static_cast<int> (sampleTable[jam::Identifier::toType (Id::stackDepth).toJuceIdentifier()])) }
 {
+    counts.emplace (jam::Identifier::toType (Id::sample), jam::HashMap<jam::Identifier, int> {});
+    counts.emplace (jam::Identifier::toType (Id::cswitch), jam::HashMap<jam::Identifier, int> {});
     if (session.wasOk())
         startThread();
 }
@@ -271,7 +273,7 @@ int Sampler::readRecords (kd_buf* records, int capacity)
     const auto status { sysctl (mib, std::size (mib), records, &size, nullptr, 0) };
 
     if (status != 0)
-        reading = juce::Result::fail (jam::Strings::fromView (kdebugName) + juce::String (KERN_KDREADTR) + Id::diagnosticSeparator + juce::String (std::strerror (errno)));
+        reading = juce::Result::fail ((jam::String { kdebugName } + jam::String { KERN_KDREADTR } + Id::diagnosticSeparator + std::strerror (errno)).toJuceString());
 
     return status == 0 ? static_cast<int> (size) : 0;
 }
@@ -380,7 +382,7 @@ void Sampler::addSampleEnd (const kd_buf& record)
 void Sampler::addKernelSamples (const juce::Array<juce::uint64>& bracket, juce::uint64 metaFlags)
 {
     const auto action { bracket.getReference (actionSlot) };
-    jam::HashSet<juce::Identifier> sampleKeys;
+    jam::HashSet<jam::Identifier> sampleKeys;
 
     for (int slot { firstFrameSlot }; slot < bracket.size() - 1; ++slot)
         sampleKeys.insert (symbolizer.getOrCreateKernelFrameKey (bracket.getReference (slot)));
@@ -395,7 +397,7 @@ void Sampler::addUserSamples (const juce::Array<juce::uint64>& bracket)
 {
     const auto processId { static_cast<int> (bracket.getReference (processSlot)) };
     const auto threadId { bracket.getReference (threadSlot) };
-    jam::HashSet<juce::Identifier> sampleKeys;
+    jam::HashSet<jam::Identifier> sampleKeys;
 
     for (int slot { firstFrameSlot }; slot < bracket.size() - 1; ++slot)
         sampleKeys.insert (symbolizer.getOrCreateUserFrameKey (processId, bracket.getReference (slot)));
@@ -413,7 +415,7 @@ void Sampler::addUserSamples (const juce::Array<juce::uint64>& bracket)
 
 void Sampler::addLostEvents (const kd_buf&)
 {
-    ++counts[jam::Format::toType (Id::sample)][Id::dropped];
+    ++counts[jam::Identifier::toType (Id::sample)][Id::dropped];
 }
 
 void Sampler::setDescendants()
@@ -543,9 +545,11 @@ static juce::uint64 getWord (const void* ring, juce::uint64 position)
 }
 
 Sampler::Sampler (const juce::ValueTree& sampleTable)
-    : juce::Thread (jam::Strings::fromView (::threadName)),
-      session { startSession (static_cast<int> (sampleTable[jam::Format::toType (Id::intervalMs)]), static_cast<int> (sampleTable[jam::Format::toType (Id::stackDepth)])) }
+    : juce::Thread (jam::String { ::threadName }.toJuceString()),
+      session { startSession (static_cast<int> (sampleTable[jam::Identifier::toType (Id::intervalMs).toJuceIdentifier()]), static_cast<int> (sampleTable[jam::Identifier::toType (Id::stackDepth).toJuceIdentifier()])) }
 {
+    counts.emplace (jam::Identifier::toType (Id::sample), jam::HashMap<jam::Identifier, int> {});
+    counts.emplace (jam::Identifier::toType (Id::cswitch), jam::HashMap<jam::Identifier, int> {});
     if (session.wasOk())
         startThread();
 }
@@ -589,10 +593,10 @@ juce::Result Sampler::startSession (int intervalMs, int stackDepth)
             switchRings.push_back (getRing (switchEvents.getLast()));
 
             if (clockEvents.getLast() < 0 or switchEvents.getLast() < 0)
-                return juce::Result::fail (juce::String ("perf_event_open") + Id::diagnosticSeparator + juce::String (std::strerror (errno)));
+                return juce::Result::fail ((jam::String { "perf_event_open" } + Id::diagnosticSeparator + std::strerror (errno)).toJuceString());
 
             if (clockRings.back() == nullptr or switchRings.back() == nullptr)
-                return juce::Result::fail (juce::String ("mmap") + Id::diagnosticSeparator + juce::String (std::strerror (errno)));
+                return juce::Result::fail ((jam::String { "mmap" } + Id::diagnosticSeparator + std::strerror (errno)).toJuceString());
         }
 
         setEnabled (true);
@@ -600,7 +604,7 @@ juce::Result Sampler::startSession (int intervalMs, int stackDepth)
         return juce::Result::ok();
     }
 
-    return juce::Result::fail (juce::String (text::Diagnostics::failNotFound) + Id::diagnosticSeparator + switchIdFile.getFullPathName());
+    return juce::Result::fail ((text::Diagnostics::failNotFound + Id::diagnosticSeparator + jam::String { switchIdFile.getFullPathName() }).toJuceString());
 }
 
 void Sampler::setEnabled (bool shouldEnable)
@@ -630,15 +634,15 @@ void Sampler::run()
 void Sampler::addAllRecords()
 {
     for (const auto& ring : clockRings)
-        addRecords (ring.get(), jam::Format::toType (Id::sample));
+        addRecords (ring.get(), jam::Identifier::toType (Id::sample));
 
     for (const auto& ring : switchRings)
-        addRecords (ring.get(), jam::Format::toType (Id::cswitch));
+        addRecords (ring.get(), jam::Identifier::toType (Id::cswitch));
 }
 
-void Sampler::addRecords (void* ring, const juce::Identifier& tableType)
+void Sampler::addRecords (void* ring, const jam::Identifier& tableType)
 {
-    static const jam::HashMap<juce::uint32, void (Sampler::*) (const void*, juce::uint64, const juce::Identifier&)> recordTypes
+    static const jam::HashMap<juce::uint32, void (Sampler::*) (const void*, juce::uint64, const jam::Identifier&)> recordTypes
     {
         { PERF_RECORD_SAMPLE, &Sampler::addSample },
         { PERF_RECORD_LOST, &Sampler::addLost }
@@ -663,7 +667,7 @@ void Sampler::addRecords (void* ring, const juce::Identifier& tableType)
     setTail (ring, position);
 }
 
-void Sampler::addSample (const void* ring, juce::uint64 position, const juce::Identifier& tableType)
+void Sampler::addSample (const void* ring, juce::uint64 position, const jam::Identifier& tableType)
 {
     const auto processId { static_cast<int> (static_cast<juce::uint32> (getWord (ring, position + processSlot * wordBytes))) };
 
@@ -671,12 +675,12 @@ void Sampler::addSample (const void* ring, juce::uint64 position, const juce::Id
         addFrames (ring, position, processId, tableType);
 }
 
-void Sampler::addLost (const void* ring, juce::uint64 position, const juce::Identifier& tableType)
+void Sampler::addLost (const void* ring, juce::uint64 position, const jam::Identifier& tableType)
 {
     counts[tableType][Id::dropped] += static_cast<int> (getWord (ring, position + lostSlot * wordBytes));
 }
 
-void Sampler::addFrames (const void* ring, juce::uint64 position, int processId, const juce::Identifier& tableType)
+void Sampler::addFrames (const void* ring, juce::uint64 position, int processId, const jam::Identifier& tableType)
 {
     const auto frameCount { getWord (ring, position + frameCountSlot * wordBytes) };
     const auto getFrame = [ring, position] (juce::uint64 frame) { return getWord (ring, position + (firstFrameSlot + frame) * wordBytes); };
@@ -685,7 +689,7 @@ void Sampler::addFrames (const void* ring, juce::uint64 position, int processId,
     while (userMarker < frameCount and getFrame (userMarker) != PERF_CONTEXT_USER)
         ++userMarker;
 
-    jam::HashSet<juce::Identifier> sampleKeys;
+    jam::HashSet<jam::Identifier> sampleKeys;
 
     for (juce::uint64 frame { 0 }; frame < userMarker; ++frame)
     {
@@ -774,7 +778,7 @@ static juce::uint64 getPropertyValue (const EVENT_RECORD& record, const wchar_t*
     return value;
 }
 
-static juce::String getPropertyText (const EVENT_RECORD& record, const wchar_t* propertyName)
+static jam::String getPropertyText (const EVENT_RECORD& record, const wchar_t* propertyName)
 {
     PROPERTY_DATA_DESCRIPTOR descriptor {};
     descriptor.PropertyName = reinterpret_cast<ULONGLONG> (propertyName);
@@ -792,7 +796,7 @@ static juce::String getPropertyText (const EVENT_RECORD& record, const wchar_t* 
 
     jassert (propertyStatus == ERROR_SUCCESS);
 
-    return juce::String (text.get());
+    return jam::String { juce::String (text.get()) };
 }
 
 static juce::Result setPrivilege (const wchar_t* privilegeName)
@@ -866,10 +870,12 @@ static juce::Result setStackWalk (TRACEHANDLE sessionHandle)
 }
 
 Sampler::Sampler (const juce::ValueTree& sampleTable)
-    : juce::Thread (jam::Strings::fromView (::threadName)),
-      stackDepth { static_cast<int> (sampleTable[jam::Format::toType (Id::stackDepth)]) },
-      session { startSession (static_cast<int> (sampleTable[jam::Format::toType (Id::intervalMs)])) }
+    : juce::Thread (jam::String { ::threadName }.toJuceString()),
+      stackDepth { static_cast<int> (sampleTable[jam::Identifier::toType (Id::stackDepth).toJuceIdentifier()]) },
+      session { startSession (static_cast<int> (sampleTable[jam::Identifier::toType (Id::intervalMs).toJuceIdentifier()])) }
 {
+    counts.emplace (jam::Identifier::toType (Id::sample), jam::HashMap<jam::Identifier, int> {});
+    counts.emplace (jam::Identifier::toType (Id::cswitch), jam::HashMap<jam::Identifier, int> {});
     if (session.wasOk())
         startThread();
 }
@@ -899,7 +905,7 @@ juce::Result Sampler::drain()
         stopThread (stopTimeoutMilliseconds);
 
         if (eventsLost > 0)
-            counts[jam::Format::toType (Id::sample)][Id::dropped] += eventsLost;
+            counts[jam::Identifier::toType (Id::sample)][Id::dropped] += eventsLost;
 
         return queried.wasOk() ? stopped : queried;
     }
@@ -1003,10 +1009,10 @@ void Sampler::addOrigin (const EVENT_RECORD& record)
 
 void Sampler::addStack (const EVENT_RECORD& record)
 {
-    static const jam::HashMap<juce::uint64, juce::Identifier> stackTables
+    static const jam::HashMap<juce::uint64, jam::Identifier> stackTables
     {
-        { sampledProfileEvent, jam::Format::toType (Id::sample) },
-        { cswitchEvent, jam::Format::toType (Id::cswitch) }
+        { sampledProfileEvent, jam::Identifier::toType (Id::sample) },
+        { cswitchEvent, jam::Identifier::toType (Id::cswitch) }
     };
 
     juce::MemoryInputStream payload { record.UserData, record.UserDataLength, false };
@@ -1032,9 +1038,9 @@ void Sampler::addStack (const EVENT_RECORD& record)
     }
 }
 
-void Sampler::addFrames (const juce::Identifier& tableType, int processId, const void* stack, int frameCount)
+void Sampler::addFrames (const jam::Identifier& tableType, int processId, const void* stack, int frameCount)
 {
-    jam::HashSet<juce::Identifier> stackKeys;
+    jam::HashSet<jam::Identifier> stackKeys;
 
     for (int frame { 0 }; frame < frameCount; ++frame)
     {
@@ -1065,7 +1071,7 @@ void Sampler::addImage (const EVENT_RECORD& record)
 }
 #endif
 
-void Sampler::addCounts (const juce::Identifier& tableType, const jam::HashSet<juce::Identifier>& sampleKeys, int weight)
+void Sampler::addCounts (const jam::Identifier& tableType, const jam::HashSet<jam::Identifier>& sampleKeys, int weight)
 {
     auto& sampleCounts { counts[tableType] };
 
@@ -1076,18 +1082,18 @@ void Sampler::addCounts (const juce::Identifier& tableType, const jam::HashSet<j
 
 juce::ValueTree Sampler::getSamples() const
 {
-    juce::ValueTree samples { Id::samples };
+    juce::ValueTree samples { Id::samples.toJuceIdentifier() };
 
     for (const auto& [tableType, sampleCounts] : counts)
     {
-        juce::ValueTree table { tableType };
+        juce::ValueTree table { tableType.toJuceIdentifier() };
 
         for (const auto& [sampleKey, count] : sampleCounts)
         {
-            juce::ValueTree row { sampleKey };
-            row.setProperty (Id::value, count, nullptr);
-            row.setProperty (Id::calls, jam::Profiler::callsPerEpoch, nullptr);
-            row.setProperty (Id::unit, jam::Strings::fromView (countUnit), nullptr);
+            juce::ValueTree row { sampleKey.toJuceIdentifier() };
+            row.setProperty (Id::value.toJuceIdentifier(), count, nullptr);
+            row.setProperty (Id::calls.toJuceIdentifier(), jam::Profiler::callsPerEpoch, nullptr);
+            row.setProperty (Id::unit.toJuceIdentifier(), jam::String { countUnit }.toJuceString(), nullptr);
             table.appendChild (row, nullptr);
         }
 

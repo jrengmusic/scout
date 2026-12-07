@@ -42,10 +42,10 @@ public:
      * @param baselineProfile  Table of an earlier report. It may be invalid.
      * @returns The profile table.
      */
-    static juce::ValueTree getProfile (const juce::Identifier& benchmarkType,
-                                       const jam::HashMap<juce::Identifier, juce::Array<juce::var>>& samples,
-                                       const jam::HashMap<juce::Identifier, int>& calls,
-                                       const jam::HashMap<juce::Identifier, juce::String>& units,
+    static juce::ValueTree getProfile (const jam::Identifier& benchmarkType,
+                                       const jam::HashMap<jam::Identifier, juce::Array<juce::var>>& samples,
+                                       const jam::HashMap<jam::Identifier, int>& calls,
+                                       const jam::HashMap<jam::Identifier, jam::String>& units,
                                        const juce::ValueTree& baselineProfile);
 
     /**
@@ -62,9 +62,9 @@ public:
      * @param baselineProfile  Table of an earlier report. It may be invalid.
      * @returns The profile table.
      */
-    static juce::ValueTree getProfile (const juce::Identifier& benchmarkType,
-                                       const jam::HashMap<juce::Identifier, jam::Array<juce::int64>>& bins,
-                                       const jam::HashMap<juce::Identifier, juce::String>& units,
+    static juce::ValueTree getProfile (const jam::Identifier& benchmarkType,
+                                       const jam::HashMap<jam::Identifier, jam::Array<juce::int64>>& bins,
+                                       const jam::HashMap<jam::Identifier, jam::String>& units,
                                        const juce::ValueTree& baselineProfile);
 
 private:
@@ -77,7 +77,7 @@ private:
      * @param unit        Unit text of the zone.
      * @returns The zone row.
      */
-    static juce::ValueTree getZone (const juce::Identifier& zoneKey, const Statistics& statistics, int calls, const juce::String& unit);
+    static juce::ValueTree getZone (const jam::Identifier& zoneKey, const Statistics& statistics, int calls, std::string_view unit);
 
     /**
      * @brief Returns the Statistics of a baseline zone.
@@ -118,7 +118,7 @@ private:
      * @param benchmark  Profile table.
      * @param unit       Unit of the zones to chart.
      */
-    static void addChart (jam::ConfigDocument& document, const juce::ValueTree& benchmark, const juce::Identifier& unit);
+    static void addChart (jam::ConfigDocument& document, const juce::ValueTree& benchmark, const jam::Identifier& unit);
 
     /**
      * @brief Adds one mermaid bar chart.
@@ -133,9 +133,9 @@ private:
      * @param values      Height of each bar, in the order of @p categories.
      */
     static void addChart (jam::ConfigDocument& document,
-                          const juce::String& title,
+                          std::string_view title,
                           const juce::Array<juce::var>& categories,
-                          const juce::String& yAxisLabel,
+                          std::string_view yAxisLabel,
                           const juce::Array<juce::var>& values);
 
     /**

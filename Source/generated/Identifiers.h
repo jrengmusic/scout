@@ -27,24 +27,24 @@ namespace Id
 
 /** @brief SCOUT manifest vocabulary — the tables and keys of a scout manifest. */
 
-extern const juce::Identifier epochs;
-extern const juce::Identifier output;
-extern const juce::Identifier profile;
-extern const juce::Identifier epoch;
-extern const juce::Identifier errorPercent;
-extern const juce::Identifier probability;
-extern const juce::Identifier percentile;
-extern const juce::Identifier system;
-extern const juce::Identifier toolchain;   ///< Reserved toolchain manifest table.
-extern const juce::Identifier flag;        ///< Toolchain table flag column.
-extern const juce::Identifier help;
-extern const juce::Identifier date;
-extern const juce::Identifier sample;
-extern const juce::Identifier cswitch;
-extern const juce::Identifier intervalMs;
-extern const juce::Identifier stackDepth;
-extern const juce::Identifier mcp;
-extern const juce::Identifier exitCode;
+extern const jam::Identifier epochs;
+extern const jam::Identifier output;
+extern const jam::Identifier profile;
+extern const jam::Identifier epoch;
+extern const jam::Identifier errorPercent;
+extern const jam::Identifier probability;
+extern const jam::Identifier percentile;
+extern const jam::Identifier system;
+extern const jam::Identifier toolchain;   ///< Reserved toolchain manifest table.
+extern const jam::Identifier flag;        ///< Toolchain table flag column.
+extern const jam::Identifier help;
+extern const jam::Identifier date;
+extern const jam::Identifier sample;
+extern const jam::Identifier cswitch;
+extern const jam::Identifier intervalMs;
+extern const jam::Identifier stackDepth;
+extern const jam::Identifier mcp;
+extern const jam::Identifier exitCode;
 
 /**______________________________END OF NAMESPACE______________________________*/
 }// namespace Id
