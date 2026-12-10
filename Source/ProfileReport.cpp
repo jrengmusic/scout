@@ -1,7 +1,7 @@
 #include "ProfileReport.h"
 #include "generated/Generated.h"
 
-bool ProfileReport::toFile (const juce::ValueTree& profiles, const juce::NamedValueSet& properties, const juce::File& outputFile)
+bool ProfileReport::toFile (const juce::ValueTree& profiles, const jam::Properties<jam::PropertyValue>& properties, const juce::File& outputFile)
 {
     auto document { jam::ConfigDocument::toDocument (profiles) };
 
@@ -107,7 +107,7 @@ void ProfileReport::addComparison (juce::ValueTree& zone, const Statistics& stat
     zone.setProperty (Id::baseline.toJuceIdentifier(), baselineMedian, nullptr);
 
     zone.setProperty (Id::change.toJuceIdentifier(),
-                      juce::exactlyEqual (baselineMedian, 0.0)
+                      jam::Math::exactlyEqual (baselineMedian, 0.0)
                           ? juce::var { juce::String() }
                           : juce::var { (median - baselineMedian) / baselineMedian * Statistics::percentScale },
                       nullptr);

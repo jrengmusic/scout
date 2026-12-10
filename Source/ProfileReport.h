@@ -25,7 +25,7 @@ public:
      * @param outputFile  File that receives the report.
      * @returns @c true when the write succeeds, or @c false when it fails.
      */
-    static bool toFile (const juce::ValueTree& profiles, const juce::NamedValueSet& properties, const juce::File& outputFile);
+    static bool toFile (const juce::ValueTree& profiles, const jam::Properties<jam::PropertyValue>& properties, const juce::File& outputFile);
 
     /**
      * @brief Returns one profile table with one row for each zone of @p samples.

@@ -773,7 +773,7 @@ static juce::uint64 getPropertyValue (const EVENT_RECORD& record, const wchar_t*
 
     jassert (propertyStatus == ERROR_SUCCESS);
 
-    std::memcpy (&value, data.get(), juce::jmin (static_cast<size_t> (size), sizeof (value)));
+    std::memcpy (&value, data.get(), jam::Math::min (static_cast<size_t> (size), sizeof (value)));
 
     return value;
 }
@@ -1030,7 +1030,7 @@ void Sampler::addStack (const EVENT_RECORD& record)
         if (originSlots.getReference (timestampSlot) == eventTimeStamp and table != stackTables.end())
         {
             const auto& [eventKey, tableType] = *table;
-            const auto frameCount { juce::jmin ((record.UserDataLength - stackHeaderBytes) / static_cast<int> (sizeof (juce::uint64)), stackDepth) };
+            const auto frameCount { jam::Math::min ((record.UserDataLength - stackHeaderBytes) / static_cast<int> (sizeof (uint64_t)), stackDepth) };
             const auto* stack { static_cast<const char*> (payload.getData()) + payload.getPosition() };
 
             addFrames (tableType, stackProcess, stack, frameCount);

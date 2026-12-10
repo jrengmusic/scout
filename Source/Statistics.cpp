@@ -93,7 +93,7 @@ double Statistics::getErrorPercent() const
         deviationCounts.add (counts.at (index));
     }
 
-    if (not juce::exactlyEqual (median, 0.0)) return getPercentile (deviations, deviationCounts, medianRank) / median * percentScale;
+    if (not jam::Math::exactlyEqual (median, 0.0)) return getPercentile (deviations, deviationCounts, medianRank) / median * percentScale;
     return 0.0;
 }
 
@@ -145,5 +145,5 @@ double Statistics::getProbability (const Statistics& current, const Statistics& 
     const auto deviation { std::sqrt (pairCount * (currentCount + baselineCount + rankOffset) / varianceDivisor) };
     const auto standardScore { (rankSum - currentCount * (currentCount + rankOffset) * half - pairCount * half) / deviation };
 
-    return std::erfc (std::abs (standardScore) / juce::MathConstants<double>::sqrt2);
+    return std::erfc (std::abs (standardScore) / jam::Math::sqrt2<double>);
 }

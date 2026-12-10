@@ -94,7 +94,10 @@ juce::Result Processor::writeReport (const juce::ValueTree& runTable, const juce
     static constexpr const char* const dateTimeFormat { "%d-%m-%Y %H:%M" };
     const auto outputFile { documentFile.getParentDirectory().getChildFile (runTable[jam::Identifier::toType (Id::output).toJuceIdentifier()].toString()) };
 
-    if (ProfileReport::toFile (profiles, { { Id::date.toJuceIdentifier(), juce::Time::getCurrentTime().formatted (dateTimeFormat) } }, outputFile))
+    jam::Properties<jam::PropertyValue> properties;
+    properties.set (Id::date, jam::String { juce::Time::getCurrentTime().formatted (dateTimeFormat) });
+
+    if (ProfileReport::toFile (profiles, properties, outputFile))
         return juce::Result::ok();
 
     return juce::Result::fail ((jam::String { outputFile.getFullPathName() } + Id::diagnosticSeparator + text::Diagnostics::failOutputWrite).toJuceString());

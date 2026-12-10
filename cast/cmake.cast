@@ -179,6 +179,7 @@ set(CAST_HELP_MODULES
 
 target_link_libraries(${PROJECT_NAME}
     PRIVATE
+        "$<$<CONFIG:Debug>:${CAST_CORE_FRAMEWORKS}>"
 :::[list]:::
 :::[list]:::
     PUBLIC
