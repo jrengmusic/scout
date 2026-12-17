@@ -4,7 +4,7 @@
 | alias            | symbol                            |
 +==================+===================================+
 | @code            | ../../jam/cast/code.cast          |
-| @modules         | ../../jam/user-modules-info.md    |
+| @modules         | ../../jam/modules.md              |
 | @juce            | ../../jam/cast/juce.cast          |
 | @cmake           | cmake.cast                        |
 | @installer       | installer.cast                    |
@@ -113,8 +113,6 @@
 |                                               |                           | - productsign: @cmake:productsign             |                  |
 |                                               |                           | - makensis: @cmake:makensis                   |                  |
 |                                               |                           | - staple: @cmake:staple                       |                  |
-|                                               |                           | - qa-directory: @cmake:qa-directory           |                  |
-|                                               |                           | - qa-copy: @cmake:qa-copy                     |                  |
 |                                               |                           | - patched-juce: @juce:patched-juce            |                  |
 | - [list]: @modules:patch                      |                           | - [list]: @juce:patch                         |                  |
 +-----------------------------------------------+---------------------------+-----------------------------------------------+------------------+
