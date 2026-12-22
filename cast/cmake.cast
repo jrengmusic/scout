@@ -42,8 +42,6 @@ foreach(CAST_LANGUAGE ${CAST_LANGUAGES})
     set(CMAKE_${CAST_LANGUAGE}_COMPILER_LAUNCHER "${CAST_CCACHE}")
 endforeach()
 
-message(STATUS "\n:::banner:::")
-
 execute_process(
     COMMAND git rev-parse --short HEAD
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
@@ -97,7 +95,7 @@ elseif(WIN32)
 endif()
 
 set(CAST_JUCE_PATH ":::jucePath:::")
-set(CAST_USER_MODULE_PATH ":::userModulePath:::")
+set(CAST_MODULE_PATH ":::modulePath:::")
 
 set(CAST_JUCE_VERSION :::juceVersion:::)
 
@@ -107,7 +105,7 @@ set(CAST_JUCE_VERSION :::juceVersion:::)
 
 :::[list]:::
 
-message(STATUS "CAST: user modules added from :::userModulePath:::")
+message(STATUS "CAST: user modules added from :::modulePath:::")
 
 set(CAST_CORE_FRAMEWORKS "")
 
@@ -152,8 +150,8 @@ endif()
 file(GLOB CAST_MODULE_SOURCES
     "${CAST_JUCE_PATH}/modules/*/*.cpp"
     "${CAST_JUCE_PATH}/modules/*/*.mm"
-    ":::userModulePath:::/*/*.cpp"
-    ":::userModulePath:::/*/*.mm"
+    ":::modulePath:::/*/*.cpp"
+    ":::modulePath:::/*/*.mm"
 )
 
 set_source_files_properties(${CAST_MODULE_SOURCES} PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
@@ -188,13 +186,13 @@ target_link_libraries(${PROJECT_NAME}
 
 if(MSVC)
     set_source_files_properties(
-        "${CAST_USER_MODULE_PATH}/jam_graphics/jam_graphics_FreeType.cpp"
+        "${CAST_MODULE_PATH}/jam_graphics/jam_graphics_FreeType.cpp"
         PROPERTIES COMPILE_FLAGS "/wd4005 /wd4804"
     )
 else()
     set_source_files_properties(
-        "${CAST_USER_MODULE_PATH}/jam_graphics/jam_graphics_FreeType.cpp"
-        "${CAST_USER_MODULE_PATH}/jam_graphics/jam_graphics_FreeType.mm"
+        "${CAST_MODULE_PATH}/jam_graphics/jam_graphics_FreeType.cpp"
+        "${CAST_MODULE_PATH}/jam_graphics/jam_graphics_FreeType.mm"
         PROPERTIES COMPILE_FLAGS "-Wno-macro-redefined"
     )
 endif()
