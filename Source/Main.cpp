@@ -1,10 +1,12 @@
 /**
  * @file Main.cpp
- * @brief `scout` CLI entry point: banner/help rendering and dispatch of
- *        the version, help, and manifest requests.
+ * @brief The command line of scout: it selects one request, runs it, and turns its result into an exit code.
+ *
+ * Nothing below this file prints a failure or ends the process. Each layer
+ * returns its result, so the text and the exit code have one source.
  */
 
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 #include "Processor.h"
 #include "ToolServer.h"
@@ -15,7 +17,7 @@
 #include <unistd.h>
 #endif
 
-/// @brief Prints the generated banner rows to stdout.
+/** @brief Prints the banner above the guide. Only a request for help prints it, so the output of a run stays free of it. */
 static void printBanner()
 {
     for (const auto& [name, text] : map::banner)
@@ -23,96 +25,108 @@ static void printBanner()
 }
 
 /**
- * @brief Prints @p message to stderr, prefixed with the project name and
- *        the diagnostic separator.
+ * @brief Prints a failure in the one form that a script can search for.
  *
- * @param message The diagnostic text to print.
+ * The text goes to stderr, because stdout can hold the output of a build. It
+ * starts with the project name, because the reader can see it between the lines
+ * of other tools.
+ *
+ * @param message  The failure text.
  */
 static void printError (std::string_view message)
 {
     fprintf (stderr, "%s\n", (ProjectInfo::projectName + Id::diagnosticSeparator + message).c_str());
 }
 
-static constexpr int flagArgIndex { 1 };///< argv's own index for the first argument, a flag or the manifest.
-static constexpr int postFlagArgIndex { 2 };///< argv's own index for a flag authored after the manifest argument.
-static constexpr int flagOnlyArgumentCount { 2 };///< argc's own value when argv carries one argument and nothing else.
-static constexpr int postFlagArgumentCount { 3 };///< argc's own value when argv carries a manifest and a following flag.
+static constexpr int flagArgIndex { 1 };///< The position of the first argument. It is an option or the manifest.
+static constexpr int postFlagArgIndex { 2 };///< The position of an option that follows the manifest.
+static constexpr int flagOnlyArgumentCount { 2 };///< The size of the list for the program and one argument.
+static constexpr int postFlagArgumentCount { 3 };///< The size of the list for the program, a manifest and one option.
 
 /**
- * @brief The `--version` flag word.
- * @returns The `--version` flag text.
- */
-static const jam::String& getVersionFlag()
-{
-    static const jam::String versionFlag { jam::String { Chars::doubleDash } + jam::Strings::getView (Id::version.toString()) };
-    return versionFlag;
-}
-
-/**
- * @brief The `--help` flag word.
- * @returns The `--help` flag text.
- */
-static const jam::String& getHelpFlag()
-{
-    static const jam::String helpFlag { jam::String { Chars::doubleDash } + jam::Strings::getView (Id::help.toString()) };
-    return helpFlag;
-}
-
-static const jam::String& getMcpFlag()
-{
-    static const jam::String mcpFlag { jam::String { Chars::doubleDash } + jam::Strings::getView (Id::mcp.toString()) };
-    return mcpFlag;
-}
-
-/**
- * @brief Answers whether @p argv requests the @c --version flag, either
- *        alone or after the manifest argument.
+ * @brief Returns the arguments as UTF-8 text on each platform.
  *
- * @param argc The CLI argument count.
- * @param argv The CLI argument vector.
- * @returns @c true when @p argv requests @c --version.
+ * Windows gives `main` the arguments in the code page of the user, where a path
+ * can lose characters. Thus the Windows form reads the wide command line again
+ * and ignores its parameters.
+ *
+ * @return The program, then each argument.
  */
-static bool isVersion (int argc, char* argv[])
+
+#if JAM_WINDOWS
+static jam::Strings getCommandLineArguments (int, char*[])
 {
-    return (argc == flagOnlyArgumentCount and std::string_view { argv[flagArgIndex] }.compare (getVersionFlag()) == 0)
-           or (argc == postFlagArgumentCount and std::string_view { argv[postFlagArgIndex] }.compare (getVersionFlag()) == 0);
+    return jam::ChildProcess::getArguments (jam::Codec::Utf16::fromWideString (GetCommandLineW()));
+}
+#else
+static jam::Strings getCommandLineArguments (int argc, char* argv[])
+{
+    return jam::Strings (argv, argc);
+}
+#endif
+
+/**
+ * @brief Answers if the user asks for an option, alone or after a manifest.
+ *
+ * The second form lets a user add an option to a command that is already on the
+ * line.
+ *
+ * @param arguments  The program, then each argument.
+ * @param option     The option text.
+ * @return @c true when the option is there and no other argument follows.
+ */
+static bool hasOption (const jam::Strings& arguments, const jam::Identifier& option)
+{
+    const auto optionText { jam::Strings::getView (option) };
+
+    return (arguments.size() == flagOnlyArgumentCount and arguments.getView (flagArgIndex).compare (optionText) == 0)
+           or (arguments.size() == postFlagArgumentCount and arguments.getView (postFlagArgIndex).compare (optionText) == 0);
 }
 
 /**
- * @brief Answers whether @p argv requests the @c --help flag, either
- *        alone or after the manifest argument.
+ * @brief Answers if a client starts scout as a server.
  *
- * @param argc The CLI argument count.
- * @param argv The CLI argument vector.
- * @returns @c true when @p argv requests @c --help.
+ * The option is valid only alone. A server takes its manifests from the calls,
+ * so a manifest before the option is a mistake.
+ *
+ * @param arguments  The program, then each argument.
+ * @return @c true when the one argument is the server option.
  */
-static bool isHelp (int argc, char* argv[])
+static bool isMcp (const jam::Strings& arguments)
 {
-    return (argc == flagOnlyArgumentCount and std::string_view { argv[flagArgIndex] }.compare (getHelpFlag()) == 0)
-           or (argc == postFlagArgumentCount and std::string_view { argv[postFlagArgIndex] }.compare (getHelpFlag()) == 0);
+    return arguments.size() == flagOnlyArgumentCount and arguments.getView (flagArgIndex).compare (jam::Strings::getView (Id::mcpOption)) == 0;
 }
 
-static bool isMcp (int argc, char* argv[])
+/**
+ * @brief Makes the application object when the message loop asks for it, and not before.
+ *
+ * @return The server.
+ */
+static std::unique_ptr<jam::ApplicationBase> createToolServer()
 {
-    return argc == flagOnlyArgumentCount and std::string_view { argv[flagArgIndex] }.compare (getMcpFlag()) == 0;
+    return std::make_unique<ToolServer>();
 }
 
-static juce::JUCEApplicationBase* createToolServer()
-{
-    return new ToolServer();
-}
-
+/**
+ * @brief Runs the message loop that the server needs.
+ *
+ * Only the server needs a loop. A manifest runs without one, so each plain run
+ * starts faster. The loop gets the program path and no option, because the option
+ * already did its work.
+ *
+ * @param programPath  The path that started scout.
+ * @return The exit code of the loop. It returns when the client closes the input.
+ */
 static int runToolServer (const char* programPath)
 {
     const char* toolArguments[] { programPath };
 
-    juce::JUCEApplicationBase::createInstance = &createToolServer;
-    return juce::JUCEApplicationBase::main (static_cast<int> (std::size (toolArguments)), toolArguments);
+    jam::ApplicationBase::createInstance = &createToolServer;
+    return jam::ApplicationBase::main (static_cast<int> (std::size (toolArguments)), toolArguments);
 }
 
 /**
- * @brief Prints the project name, version string, and commit hash to
- *        stdout.
+ * @brief Prints the version with the commit, because two builds of one version can differ.
  */
 static void writeVersion()
 {
@@ -126,8 +140,8 @@ static void writeVersion()
 }
 
 /**
- * @brief Whether stdout is a terminal -- the success line prints only then.
- * @returns @c true when stdout is a TTY.
+ * @brief Answers if a person looks at the output, so that a script or a pipe gets no text for persons.
+ * @returns @c true when stdout is a terminal.
  */
 static bool isTerminalOutput() noexcept
 {
@@ -139,9 +153,9 @@ static bool isTerminalOutput() noexcept
 }
 
 /**
- * @brief Prints the done line to stdout when stdout is a terminal.
+ * @brief Tells a person that the run is complete, because a good run can end without any other text.
  *
- * The done line is `scout: Fine.`
+ * A script reads the exit code and does not need the line.
  */
 static void printDone()
 {
@@ -153,10 +167,12 @@ static void printDone()
 }
 
 /**
- * @brief Prints the banner and help text to stdout.
+ * @brief Prints the banner and the guide.
  *
- * Opens its own JUCE GUI initialiser scope, because jam::TerminalPage renders
- * through the terminal graphics context.
+ * The build already made the guide into terminal text and put it into the
+ * binary. Thus the function only copies bytes, and scout needs no markdown
+ * renderer at run time. A missing guide is a fault of the build and not of the
+ * user.
  */
 static void printBannerAndHelp()
 {
@@ -165,25 +181,18 @@ static void printBannerAndHelp()
     printBanner();
     printf ("%s", newlineText.c_str());
     const auto [data, size] { BinaryData::fetcher (files::scoutHelp.toString().c_str()) };
-    assert (data != nullptr);
+    EXPECT (data != nullptr);
     fwrite (data, sizeof (char), static_cast<size_t> (size), stdout);
 }
 
 /**
- * @brief Runs Processor::generate() on @p documentFile and prints the
- *        resulting error to stderr on failure.
+ * @brief Runs one manifest and turns its result into text and an exit code.
  *
- * Opens its own JUCE GUI initialiser scope. Prints the done line on
- * success.
- *
- * @param documentFile The manifest file to process.
- * @returns @c EXIT_SUCCESS when Processor::generate() succeeds, or
- *          @c EXIT_FAILURE after printing the failure's error message.
+ * @param documentFile  A manifest that exists.
+ * @returns @c EXIT_SUCCESS when the run is complete, or @c EXIT_FAILURE after the failure text.
  */
-static int runDocument (const juce::File& documentFile)
+static int runDocument (const jam::File& documentFile)
 {
-    juce::ScopedJuceInitialiser_GUI libraryInitialiser;
-
     const auto result { Processor { documentFile }.generate() };
 
     if (result.wasOk())
@@ -192,76 +201,75 @@ static int runDocument (const juce::File& documentFile)
         return EXIT_SUCCESS;
     }
 
-    printError (jam::String { result.getErrorMessage() });
+    printError (result.getErrorMessage());
     return EXIT_FAILURE;
 }
 
 /**
- * @brief Prints the banner and help text, then reports @p documentFile as
- *        not found on stderr.
+ * @brief Shows the guide to a user whose argument names no file, because that argument is often a wrong guess.
  *
- * @param documentFile The manifest file that was not found.
- * @returns @c EXIT_FAILURE.
+ * The failure text comes last, so it stays visible below the long guide.
+ *
+ * @param documentFile  The file that does not exist.
+ * @returns @c EXIT_FAILURE, because a script must see that no run happened.
  */
-static int runDocumentNotFound (const juce::File& documentFile)
+static int runDocumentNotFound (const jam::File& documentFile)
 {
     printBannerAndHelp();
-    printError (text::Diagnostics::failNotFound + Id::diagnosticSeparator + jam::String { documentFile.getFileName() });
+    printError (text::Diagnostics::failNotFound + Id::diagnosticSeparator + documentFile.getFileName());
     return EXIT_FAILURE;
 }
 
 /**
- * @brief Resolves the manifest argument of @p argv against the current
- *        working directory, then follows a symbolic link to its target with
- *        juce::File::getLinkedTarget().
+ * @brief Returns the real manifest file, because all paths of the manifest start from its folder.
  *
- * A path that is not a link comes back unchanged on macOS and Linux.
+ * A link can be in a different folder than its target. Without the link step,
+ * scout would look for the files of the manifest beside the link.
  *
- * @pre @p argv holds the manifest argument at flagArgIndex.
+ * @pre @p arguments holds the manifest at `flagArgIndex`.
  *
- * @param argv The CLI argument vector.
- * @returns The resolved manifest file.
+ * @param arguments  The program, then each argument.
+ * @returns The manifest file. It can be absent. The caller checks it.
  */
-static juce::File getDocumentFile (char* argv[])
+static jam::File getDocumentFile (const jam::Strings& arguments)
 {
-    return juce::File::getCurrentWorkingDirectory().getChildFile (juce::String::fromUTF8 (argv[flagArgIndex])).getLinkedTarget();
+    return jam::File::getCurrentWorkingDirectory().getChildFile (arguments.at (flagArgIndex)).getLinkedTarget();
 }
 
 /**
- * @brief Dispatches @p argv's own version, help, or manifest request.
+ * @brief Selects the one request that the arguments make.
  *
- * One argument that names an existing file goes to runDocument(). One
- * argument that names no file goes to runDocumentNotFound(). More than one
- * argument prints `\<argument\>: unknown flag` for the argument at
- * postFlagArgIndex and returns @c EXIT_FAILURE. With no argument, the
- * function prints the banner and the guide and returns @c EXIT_SUCCESS,
- * the same as the help request.
+ * The order is important. The options come first, so `scout \<manifest\> --help`
+ * prints the guide and does not start a run. A second argument that is no known
+ * option stops the call. scout does not ignore it, because the user expects an
+ * effect from it.
  *
- * @param argc The CLI argument count.
- * @param argv The CLI argument vector.
- * @returns @c EXIT_SUCCESS when the selected dispatch succeeds, or
- *          @c EXIT_FAILURE after printing its own failure.
+ * No argument is a request for the guide and not a mistake.
+ *
+ * @param arguments    The program, then each argument.
+ * @param programPath  The path that started scout. Only the server needs it.
+ * @returns @c EXIT_SUCCESS when the request succeeds, or @c EXIT_FAILURE after its failure text.
  */
-static int runCommandLine (int argc, char* argv[])
+static int runCommandLine (const jam::Strings& arguments, const char* programPath)
 {
-    if (isVersion (argc, argv))
+    if (hasOption (arguments, Id::versionOption))
     {
         writeVersion();
         return EXIT_SUCCESS;
     }
 
-    if (isHelp (argc, argv))
+    if (hasOption (arguments, Id::helpOption))
     {
         printBannerAndHelp();
         return EXIT_SUCCESS;
     }
 
-    if (isMcp (argc, argv))
-        return runToolServer (argv[0]);
+    if (isMcp (arguments))
+        return runToolServer (programPath);
 
-    if (argc == flagOnlyArgumentCount)
+    if (arguments.size() == flagOnlyArgumentCount)
     {
-        const auto documentFile { getDocumentFile (argv) };
+        const auto documentFile { getDocumentFile (arguments) };
 
         if (documentFile.existsAsFile())
             return runDocument (documentFile);
@@ -269,9 +277,9 @@ static int runCommandLine (int argc, char* argv[])
         return runDocumentNotFound (documentFile);
     }
 
-    if (argc > flagOnlyArgumentCount)
+    if (arguments.size() > flagOnlyArgumentCount)
     {
-        printError (argv[postFlagArgIndex] + Id::diagnosticSeparator + text::Diagnostics::failFlagUnknown);
+        printError (arguments.at (postFlagArgIndex) + Id::diagnosticSeparator + text::Diagnostics::failFlagUnknown);
         return EXIT_FAILURE;
     }
 
@@ -280,13 +288,15 @@ static int runCommandLine (int argc, char* argv[])
 }
 
 /**
- * @brief `scout`'s own entry point -- sets up UTF-8 console output on
- *        Windows, clears the terminal when stdout is a terminal, then
- *        dispatches @p argv to runCommandLine().
+ * @brief Prepares the terminal, then runs the request.
  *
- * @param argc The argument count.
- * @param argv The argument vector.
- * @returns runCommandLine()'s own result.
+ * The Windows console needs the UTF-8 code page for the banner and the guide.
+ * The screen is cleared only for a person. In a pipe, and for the client of the
+ * server, those bytes would damage the output.
+ *
+ * @param argc  The number of arguments.
+ * @param argv  The arguments.
+ * @returns The exit code of the request.
  */
 int main (int argc, char* argv[])
 {
@@ -297,10 +307,11 @@ int main (int argc, char* argv[])
     if (isTerminalOutput())
     {
         const auto [data, size] { BinaryData::fetcher (files::screenErase.toString().c_str()) };
-        assert (data != nullptr);
+        EXPECT (data != nullptr);
         fwrite (data, sizeof (char), static_cast<size_t> (size), stdout);
         fflush (stdout);
     }
 
-    return runCommandLine (argc, argv);
+    const jam::Strings arguments (getCommandLineArguments (argc, argv));
+    return runCommandLine (arguments, argv[0]);
 }

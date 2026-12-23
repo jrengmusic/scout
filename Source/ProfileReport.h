@@ -1,151 +1,164 @@
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "Statistics.h"
 
 /**
- * @brief Builds the profile trees and the report text of a scout run.
+ * @brief Turns the samples of a run into a report that a person reads and that a later run reads as its baseline.
  *
- * A profile is a table. Its rows are zones. The report writes each profile as a markdown table.
- * The report starts with front matter.
- * It adds one mermaid median chart for each unit, and one distribution chart for each zone that holds bins.
- * The chart text comes from `jam::MermaidWriter` over `jam::MermaidDiagram::toDocument`.
+ * The two readers set the format. A person needs the charts and the statistics.
+ * A later run needs the samples or the bins, because it must test the two sets
+ * against each other. Thus each row holds its source values and not only the
+ * result. A markdown document serves both readers.
+ *
+ * The type holds no state. Each function builds a complete table or adds a
+ * complete part of the document.
  */
 class ProfileReport
 {
 public:
     /**
-     * @brief Writes the report of @p profiles to @p outputFile.
+     * @brief Writes the complete report. Call it one time, after the last epoch.
      *
-     * The function builds the report document from @p profiles and adds the charts of each profile table.
-     * It writes the document through `jam::MarkdownWriter`, which creates the parent folder of @p outputFile.
-     * It adds @p properties as the front matter of the document.
+     * The tables come first and the charts after them, because a chart shows the
+     * values of its table and adds none.
      *
-     * @param profiles    Tree of the profile tables that Benchmark::getProfiles() returns.
-     * @param properties  The front matter properties of the report.
-     * @param outputFile  File that receives the report.
+     * The `samples` and `bins` columns wrap at a part of the line width. A zone
+     * can hold thousands of bins, and one such cell would make each row of the table
+     * as wide as itself.
+     *
+     * @param profiles    The tables of the run, with their comparisons.
+     * @param properties  The front matter of the report.
+     * @param outputFile  The report file. The writer creates its folder when it does not exist.
      * @returns @c true when the write succeeds, or @c false when it fails.
      */
-    static bool toFile (const juce::ValueTree& profiles, const jam::Properties<jam::PropertyValue>& properties, const juce::File& outputFile);
+    static bool toFile (const jam::Properties& profiles, const jam::HashMap<jam::Identifier, jam::PropertyValue>& properties, const jam::File& outputFile);
 
     /**
-     * @brief Returns one profile table with one row for each zone of @p samples.
+     * @brief Returns the table that shows the time of each zone in one epoch.
      *
-     * Each zone is complete when the function creates it. It holds one Statistics of the samples of the zone.
-     * Each row holds `value` (the median), `errorPercent`, `min`, `max`, `calls`, `unit`, and `samples`.
-     * A row whose zone the baseline profile also holds adds the comparison with the baseline zone of the same type:
-     * `baseline`, `change` and `probability`.
+     * Use it for the rows that hold one value for each epoch. Each row also holds
+     * all its samples, so that a later run can use this report as its baseline.
      *
-     * @param benchmarkType    Type of the table.
-     * @param samples          Samples of each zone.
-     * @param calls            Number of calls of each zone.
-     * @param units            Unit text of each zone.
-     * @param baselineProfile  Table of an earlier report. It may be invalid.
-     * @returns The profile table.
+     * @param benchmarkType    The type of the table.
+     * @param samples          One sample for each epoch, for each zone.
+     * @param calls            The number of calls of each zone in one epoch.
+     * @param units            The unit of each zone.
+     * @param baselineProfile  The same table of an earlier report. It is not valid when no such table exists.
+     * @returns The complete table.
      */
-    static juce::ValueTree getProfile (const jam::Identifier& benchmarkType,
-                                       const jam::HashMap<jam::Identifier, juce::Array<juce::var>>& samples,
+    static jam::Properties getProfile (const jam::Identifier& benchmarkType,
+                                       const jam::HashMap<jam::Identifier, jam::Array<jam::PropertyValue>>& samples,
                                        const jam::HashMap<jam::Identifier, int>& calls,
                                        const jam::HashMap<jam::Identifier, jam::String>& units,
-                                       const juce::ValueTree& baselineProfile);
+                                       const jam::Properties& baselineProfile);
 
     /**
-     * @brief Returns one profile table with one row for each zone of @p bins.
+     * @brief Returns the table that shows the time of one call of each zone.
      *
-     * Each zone is complete when the function creates it. It holds one Statistics of the bins of the zone.
-     * Each row holds `value` (the median), `errorPercent`, `min`, `max`, `calls` (the sum of the bin counts), `unit`, `percentile` and `bins`.
-     * A row whose zone the baseline profile also holds adds the comparison with the baseline zone of the same type:
-     * `baseline`, `change` and `probability`.
+     * Use it for the merged bins of all epochs. The `percentile` column exists only
+     * here, because the slow calls show only in many calls. Each row also holds
+     * its bins, so that a later run can use this report as its baseline.
      *
-     * @param benchmarkType    Type of the table.
-     * @param bins             Bin counts of each zone. The bin centres are in ns.
-     * @param units            Unit text of each zone.
-     * @param baselineProfile  Table of an earlier report. It may be invalid.
-     * @returns The profile table.
+     * @param benchmarkType    The type of the table.
+     * @param bins             The merged bins of each zone.
+     * @param units            The unit of each zone.
+     * @param baselineProfile  The same table of an earlier report. It is not valid when no such table exists.
+     * @returns The complete table.
      */
-    static juce::ValueTree getProfile (const jam::Identifier& benchmarkType,
-                                       const jam::HashMap<jam::Identifier, jam::Array<juce::int64>>& bins,
+    static jam::Properties getProfile (const jam::Identifier& benchmarkType,
+                                       const jam::HashMap<jam::Identifier, jam::Array<int64_t>>& bins,
                                        const jam::HashMap<jam::Identifier, jam::String>& units,
-                                       const juce::ValueTree& baselineProfile);
+                                       const jam::Properties& baselineProfile);
 
 private:
     /**
-     * @brief Returns one zone row with `value`, `errorPercent`, `min`, `max`, `calls` and `unit`.
+     * @brief Returns the columns that both tables share, so that the two tables cannot differ in them.
      *
-     * @param zoneKey     Type of the zone.
-     * @param statistics  Statistics of the zone.
-     * @param calls       Number of calls of the zone.
-     * @param unit        Unit text of the zone.
-     * @returns The zone row.
+     * @param zoneKey     The name of the zone.
+     * @param statistics  The statistics of the zone.
+     * @param calls       The number of calls behind the row.
+     * @param unit        The unit of the values.
+     * @returns A row that still needs its source values and its comparison.
      */
-    static juce::ValueTree getZone (const jam::Identifier& zoneKey, const Statistics& statistics, int calls, std::string_view unit);
+    static jam::Properties getZone (const jam::Identifier& zoneKey, const Statistics& statistics, int calls, std::string_view unit);
 
     /**
-     * @brief Returns the Statistics of a baseline zone.
+     * @brief Reads the source values of a baseline row again, because its median alone cannot show if a change is noise.
      *
-     * The function reads the `bins` property when the zone holds it. Otherwise it reads the `samples` property.
+     * A row holds bins or samples, and never both. The function takes the bins when they exist.
      *
-     * @param baselineZone  Zone of the baseline.
-     * @returns The Statistics of @p baselineZone.
+     * @param baselineZone  The row of the earlier report.
+     * @returns The statistics of that row.
      */
-    static Statistics getStatistics (const juce::ValueTree& baselineZone);
+    static Statistics getStatistics (const jam::Properties& baselineZone);
 
     /**
-     * @brief Adds `baseline`, `change` and `probability` to a zone.
+     * @brief Adds the change from the baseline and the probability that the change is noise.
      *
-     * @param zone          Zone of the current run.
-     * @param statistics    Statistics of the zone.
-     * @param baselineZone  Zone of the baseline with the same type.
+     * The two values belong together. A large change with a high probability
+     * proves nothing.
+     *
+     * A zone that the baseline does not hold gets no comparison. This is normal
+     * for a new zone, and it is not a failure. When the median of the baseline is
+     * 0, the change stays empty, because a percentage of 0 does not exist. The
+     * probability is still valid then.
+     *
+     * @param zone             The row of this run. It receives the columns.
+     * @param statistics       The statistics of the row.
+     * @param baselineProfile  The same table of an earlier report. It is not valid when no such table exists.
      */
-    static void addComparison (juce::ValueTree& zone, const Statistics& statistics, const juce::ValueTree& baselineZone);
+    static void addComparison (jam::Properties& zone, const Statistics& statistics, const jam::Properties& baselineProfile);
 
     /**
-     * @brief Adds the charts of one profile table.
+     * @brief Adds all charts of one table.
      *
-     * The function adds one median chart for each unit that the zones of @p benchmark use.
-     * It then adds one distribution chart for each zone that holds bins.
+     * The rows of one table can have different units. A time and a count share no
+     * axis, so each unit gets its own chart. A zone that holds bins also gets a
+     * chart of its calls, because two groups of calls do not show in a median.
      *
-     * @param document   Document that receives the charts.
-     * @param benchmark  Profile table.
+     * @param document   The report.
+     * @param benchmark  The table.
      */
-    static void addChart (jam::ConfigDocument& document, const juce::ValueTree& benchmark);
+    static void addChart (jam::ConfigDocument& document, const jam::Properties& benchmark);
 
     /**
-     * @brief Adds one mermaid bar chart of the zones that have @p unit.
+     * @brief Adds the chart that compares the medians of the zones of one unit.
      *
-     * The bars are the `value` of each zone. The chart title is the type of @p benchmark. The y axis is @p unit.
-     *
-     * @param document   Document that receives the chart.
-     * @param benchmark  Profile table.
-     * @param unit       Unit of the zones to chart.
+     * @param document   The report.
+     * @param benchmark  The table. Its type is the title of the chart.
+     * @param unit       The unit of the zones to compare. It is the label of the y axis.
      */
-    static void addChart (jam::ConfigDocument& document, const juce::ValueTree& benchmark, const jam::Identifier& unit);
+    static void addChart (jam::ConfigDocument& document, const jam::Properties& benchmark, const jam::Identifier& unit);
 
     /**
-     * @brief Adds one mermaid bar chart.
+     * @brief Adds one bar chart. It is the one place that knows how a chart becomes text.
      *
-     * The chart text comes from `jam::MermaidWriter` over `jam::MermaidDiagram::toDocument`.
-     * The document holds the text in a mermaid code block.
+     * The function builds a mermaid document and lets the writer of `jam` make the
+     * text. The report thus holds only text that the parser of `jam` can read, and
+     * no text that scout joined by hand.
      *
-     * @param document    Document that receives the chart.
-     * @param title       Title of the chart.
-     * @param categories  Label of each bar on the x axis.
-     * @param yAxisLabel  Label of the y axis.
-     * @param values      Height of each bar, in the order of @p categories.
+     * @param document    The report.
+     * @param title       The title of the chart.
+     * @param categories  The label of each bar.
+     * @param yAxisLabel  The label of the y axis.
+     * @param values      The height of each bar, in the order of @p categories.
      */
     static void addChart (jam::ConfigDocument& document,
                           std::string_view title,
-                          const juce::Array<juce::var>& categories,
+                          const jam::Strings& categories,
                           std::string_view yAxisLabel,
-                          const juce::Array<juce::var>& values);
+                          const jam::Array<double>& values);
 
     /**
-     * @brief Adds one bar chart of the calls of a zone for each octave.
+     * @brief Adds the chart that shows where the calls of a zone are on the time axis.
      *
-     * The function sums the bins of each octave. The chart runs from the first to the last octave that holds a call.
-     * The x axis is the lower edge of each octave, in ns. The y axis is `calls`. The title is the type of @p zone.
+     * The chart has one bar for each octave, because one bar for each bin would be
+     * too many bars to read. It starts at the first octave with a call and ends
+     * at the last one, because the empty octaves on both sides show nothing. An
+     * empty octave between them stays, because the gap is a result.
      *
-     * @param document  Document that receives the chart.
-     * @param zone      Zone of a `_CALLS` table. It holds the `bins` property.
+     * @param document  The report.
+     * @param zone      A row that holds bins with one call or more.
      */
-    static void addDistribution (jam::ConfigDocument& document, const juce::ValueTree& zone);
+    static void addDistribution (jam::ConfigDocument& document, const jam::Properties& zone);
 };

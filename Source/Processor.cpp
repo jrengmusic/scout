@@ -1,49 +1,49 @@
 #include "Processor.h"
 
-static juce::ValueTree getBaseline (const juce::File& baselineFile)
+static jam::Properties getBaseline (const jam::File& baselineFile)
 {
     if (baselineFile.existsAsFile())
-        return jam::ConfigDocument::parse (jam::String { baselineFile.loadFileAsString() }, jam::String { baselineFile.getFullPathName() })->getValueTree (Id::profile);
+        return jam::ConfigDocument::parse (baselineFile.loadFileAsString(), baselineFile.getFullPathName())->getProperties (Id::profile);
 
-    return juce::ValueTree {};
+    return jam::Properties {};
 }
 
-Processor::Processor (const juce::File& newDocumentFile)
+Processor::Processor (const jam::File& newDocumentFile)
     : documentFile { newDocumentFile },
-      manifest { jam::ConfigDocument::parse (jam::String { newDocumentFile.loadFileAsString() }, jam::String { newDocumentFile.getFullPathName() }) }
+      manifest { jam::ConfigDocument::parse (newDocumentFile.loadFileAsString(), newDocumentFile.getFullPathName()) }
 {
 }
 
-juce::Result Processor::generate()
+jam::Result Processor::generate()
 {
-    auto result { manifest != nullptr ? Validator {}.isValid (*manifest) : jam::ConfigDocument::isValid (jam::String { documentFile.loadFileAsString() }, jam::String { documentFile.getFullPathName() }) };
+    auto result { manifest != nullptr ? Validator {}.isValid (*manifest) : jam::ConfigDocument::isValid (documentFile.loadFileAsString(), documentFile.getFullPathName()) };
 
     if (result.wasOk())
         result = run();
 
     if (result.wasOk())
     {
-        const auto manifestTree { manifest->getValueTree (Id::manifest) };
-        const auto runTable { manifestTree.getChildWithName (jam::Identifier::toType (Id::run).toJuceIdentifier()) };
+        const auto manifestTree { manifest->getProperties (Id::manifest) };
+        const auto runTable { manifestTree.getChildWithName (jam::Identifier::toType (Id::run)) };
 
         if (runTable.isValid())
-            result = runEpochs (runTable, manifestTree.getChildWithName (jam::Identifier::toType (Id::sample).toJuceIdentifier()));
+            result = runEpochs (runTable, manifestTree.getChildWithName (jam::Identifier::toType (Id::sample)));
     }
 
     return result;
 }
 
-juce::Result Processor::run()
+jam::Result Processor::run()
 {
     for (auto* table : manifest->getTables (Id::toolchain))
         for (auto* row : manifest->getTableRows (*table))
             if (const auto result { runToolchainRow (*row) }; not result.wasOk())
                 return result;
 
-    return juce::Result::ok();
+    return jam::Result::ok();
 }
 
-juce::Result Processor::runToolchainRow (const jam::ConfigDocument::Element& row)
+jam::Result Processor::runToolchainRow (const jam::ConfigDocument::Element& row)
 {
     const auto command { manifest->getTableValue (row, Id::command) };
     const auto flag { manifest->getTableValue (row, Id::flag) };
@@ -51,26 +51,33 @@ juce::Result Processor::runToolchainRow (const jam::ConfigDocument::Element& row
     const auto diagnosticLine { flag.isNotEmpty()
                                     ? command + static_cast<char> (Chars::space) + flag
                                     : command };
+    const auto exitCode { Toolchain::runProcess (arguments, documentFile.getParentDirectory(), [] (std::string_view chunk, bool)
+    {
+        fwrite (chunk.data(), 1, chunk.size(), stdout);
+        fflush (stdout);
+    }) };
 
-    return Toolchain::runProcess (arguments, documentFile.getParentDirectory(), diagnosticLine);
+    return exitCode == EXIT_SUCCESS
+               ? jam::Result::ok()
+               : jam::Result::fail (diagnosticLine + Id::diagnosticSeparator + text::Diagnostics::failToolchain);
 }
 
-juce::Result Processor::runEpochs (const juce::ValueTree& runTable, const juce::ValueTree& sampleTable)
+jam::Result Processor::runEpochs (const jam::Properties& runTable, const jam::Properties& sampleTable)
 {
     const auto directory { documentFile.getParentDirectory() };
-    const auto baselineName { jam::String { runTable[jam::Identifier::toType (Id::baseline).toJuceIdentifier()].toString() } };
-    const auto baselineFile { directory.getChildFile (baselineName.toJuceString()) };
+    const auto baselineName { jam::PropertyConvert::toString (runTable.getProperty (jam::Identifier::toType (Id::baseline))) };
+    const auto baselineFile { directory.getChildFile (baselineName) };
 
     if (baselineName.isEmpty() or baselineFile.existsAsFile())
     {
-        const auto baselineResult { baselineName.isEmpty() ? juce::Result::ok() : jam::ConfigDocument::isValid (jam::String { baselineFile.loadFileAsString() }, jam::String { baselineFile.getFullPathName() }) };
+        const auto baselineResult { baselineName.isEmpty() ? jam::Result::ok() : jam::ConfigDocument::isValid (baselineFile.loadFileAsString(), baselineFile.getFullPathName()) };
 
         if (baselineResult.wasOk())
         {
-            const auto commandFile { directory.getChildFile (runTable[jam::Identifier::toType (Id::command).toJuceIdentifier()].toString()) };
-            const auto samplesFile { directory.getChildFile (runTable[jam::Identifier::toType (Id::samples).toJuceIdentifier()].toString()) };
-            const auto epochs { static_cast<int> (runTable[jam::Identifier::toType (Id::epochs).toJuceIdentifier()]) };
-            jassert (epochs > 0);
+            const auto baseline { getBaseline (baselineFile) };
+            const auto commandFile { directory.getChildFile (jam::PropertyConvert::toString (runTable.getProperty (jam::Identifier::toType (Id::command)))) };
+            const auto samplesFile { directory.getChildFile (jam::PropertyConvert::toString (runTable.getProperty (jam::Identifier::toType (Id::samples)))) };
+            const auto epochs { jam::PropertyConvert::toInt (runTable.getProperty (jam::Identifier::toType (Id::epochs))) };
 
             Benchmark benchmark { commandFile, samplesFile, documentFile, sampleTable };
 
@@ -80,25 +87,25 @@ juce::Result Processor::runEpochs (const juce::ValueTree& runTable, const juce::
                     return result;
             }
 
-            return writeReport (runTable, benchmark.getProfiles (getBaseline (baselineFile)));
+            return writeReport (runTable, benchmark.getProfiles (baseline));
         }
 
         return baselineResult;
     }
 
-    return juce::Result::fail ((text::Diagnostics::failNotFound + Id::diagnosticSeparator + jam::String { baselineFile.getFullPathName() }).toJuceString());
+    return jam::Result::fail (text::Diagnostics::failNotFound + Id::diagnosticSeparator + baselineFile.getFullPathName());
 }
 
-juce::Result Processor::writeReport (const juce::ValueTree& runTable, const juce::ValueTree& profiles)
+jam::Result Processor::writeReport (const jam::Properties& runTable, const jam::Properties& profiles)
 {
     static constexpr const char* const dateTimeFormat { "%d-%m-%Y %H:%M" };
-    const auto outputFile { documentFile.getParentDirectory().getChildFile (runTable[jam::Identifier::toType (Id::output).toJuceIdentifier()].toString()) };
+    const auto outputFile { documentFile.getParentDirectory().getChildFile (jam::PropertyConvert::toString (runTable.getProperty (jam::Identifier::toType (Id::output)))) };
 
-    jam::Properties<jam::PropertyValue> properties;
-    properties.set (Id::date, jam::String { juce::Time::getCurrentTime().formatted (dateTimeFormat) });
+    jam::HashMap<jam::Identifier, jam::PropertyValue> properties;
+    properties.set (Id::date, jam::PropertyValue { jam::Time::getCurrentTime().formatted (jam::String { dateTimeFormat }, true) });
 
     if (ProfileReport::toFile (profiles, properties, outputFile))
-        return juce::Result::ok();
+        return jam::Result::ok();
 
-    return juce::Result::fail ((jam::String { outputFile.getFullPathName() } + Id::diagnosticSeparator + text::Diagnostics::failOutputWrite).toJuceString());
+    return jam::Result::fail (outputFile.getFullPathName() + Id::diagnosticSeparator + text::Diagnostics::failOutputWrite);
 }

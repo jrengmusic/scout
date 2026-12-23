@@ -1,35 +1,37 @@
 #include "ToolServer.h"
 
 ToolServer::Run::Run (jam::Model& newModel, const jam::String& newRequestId)
-    : numMessagesAttachment { numMessages, [this] (const juce::var& value) { row.setProperty (Id::numMessages.toJuceIdentifier(), value, nullptr); } },
-      isOpenAttachment { isOpen, [this] (const juce::var& value)
-                         {
-                             row.setProperty (Id::exitCode.toJuceIdentifier(), exitCode.getValue(), nullptr);
-                             row.setProperty (Id::isOpen.toJuceIdentifier(), value, nullptr);
-                         } }
 {
-    row.setProperty (Id::id.toJuceIdentifier(), newRequestId.toJuceString(), nullptr);
-    row.setProperty (Id::numMessages.toJuceIdentifier(), 0, nullptr);
-    row.setProperty (Id::exitCode.toJuceIdentifier(), 0, nullptr);
-    row.setProperty (Id::isOpen.toJuceIdentifier(), 1, nullptr);
-    newModel.state.appendChild (row, nullptr);
+    row.setProperty (Id::id, jam::PropertyValue { newRequestId });
+    row.setProperty (Id::numMessages, jam::PropertyValue { 0 });
+    row.setProperty (Id::exitCode, jam::PropertyValue { 0 });
+    row.setProperty (Id::isOpen, jam::PropertyValue { 1 });
+    newModel.getProperties().appendChild (row);
 
     client.onBytesReady = [this] (int numBytes)
     {
         if (numBytes > 0)
-            numMessages.setValue (numMessages.getValue() + 1);
+            parameters.store (numMessagesSlot, parameters.load<int> (numMessagesSlot) + 1);
     };
 
     client.onExit = [this] (int code)
     {
-        exitCode.store (code);
-        isOpen.setValue (0);
+        parameters.store (exitCodeSlot, code);
+        parameters.store (isOpenSlot, 0);
     };
+}
+
+ToolServer::Run::~Run()
+{
+    auto parent { row.getParent() };
+
+    if (parent.isValid())
+        parent.removeChild (row);
 }
 
 ToolServer::ToolServer()
 {
-    server.addTool (jam::Strings::getView (Id::run.toString()),
+    server.addTool (Id::run,
                     [this] (const jam::Identifier&, const jam::String& requestId, const jam::JsonDocument& document, const jam::Document::Element& arguments)
                     {
                         runTool (requestId, document, arguments);
@@ -38,43 +40,34 @@ ToolServer::ToolServer()
     server.onCancelled = [this] (const jam::String& requestId)
     {
         if (runs.contains (requestId))
-        {
-            model.state.removeChild (runs.at (requestId)->row, nullptr);
             runs.erase (requestId);
-        }
     };
 
     server.onInputClosed = [this]
     {
-        model.state.removeAllChildren (nullptr);
         runs.clear();
         quit();
     };
 
-    model.state.addListener (this);
+    model.getProperties().addListener (this);
 }
 
 ToolServer::~ToolServer()
 {
-    model.state.removeListener (this);
+    model.getProperties().removeListener (this);
 }
 
-const juce::String ToolServer::getApplicationName()
+const jam::String ToolServer::getApplicationName()
 {
-    return ProjectInfo::projectName;
+    return jam::String { ProjectInfo::projectName };
 }
 
-const juce::String ToolServer::getApplicationVersion()
+const jam::String ToolServer::getApplicationVersion()
 {
-    return ProjectInfo::versionString;
+    return jam::String { ProjectInfo::versionString };
 }
 
-bool ToolServer::moreThanOneInstanceAllowed()
-{
-    return true;
-}
-
-void ToolServer::initialise (const juce::String&)
+void ToolServer::initialise (const jam::String&)
 {
     server.start();
 }
@@ -83,43 +76,28 @@ void ToolServer::shutdown()
 {
 }
 
-void ToolServer::anotherInstanceStarted (const juce::String&)
+void ToolServer::handleAsyncUpdate()
 {
-}
-
-void ToolServer::systemRequestedQuit()
-{
-    quit();
-}
-
-void ToolServer::suspended()
-{
-}
-
-void ToolServer::resumed()
-{
-}
-
-void ToolServer::unhandledException (const std::exception*, const juce::String&, int)
-{
+    closedRuns.clear();
 }
 
 void ToolServer::runTool (const jam::String& requestId, const jam::JsonDocument& document, const jam::Document::Element& arguments)
 {
-    const auto manifestPath { document.getString (document.get (arguments, jam::Strings::getView (Id::manifest.toString()))) };
-    const auto manifestPathJuce { jam::String { manifestPath }.toJuceString() };
+    static constexpr std::string_view elevationCommand { "sudo" };
+    static constexpr std::string_view elevationOption { "-n" };
+    const auto manifestPath { document.getString (document.get (arguments, Id::manifest)) };
 
-    if (juce::File::isAbsolutePath (manifestPathJuce))
+    if (jam::File::isAbsolutePath (manifestPath))
     {
-        const juce::File manifestFile { manifestPathJuce };
+        const jam::File manifestFile { manifestPath };
 
         if (manifestFile.existsAsFile())
         {
-            const auto config { jam::ConfigDocument::parse (jam::String { manifestFile.loadFileAsString() }, jam::String { manifestFile.getFullPathName() }) };
-            const bool hasSample { config != nullptr and config->getValueTree (Id::manifest).getChildWithName (jam::Identifier::toType (Id::sample).toJuceIdentifier()).isValid() };
-            const auto childArguments { hasSample
-                                            ? jam::Strings { "sudo", "-n", ProjectInfo::projectName, jam::String { manifestFile.getFullPathName() } }
-                                            : jam::Strings { ProjectInfo::projectName, jam::String { manifestFile.getFullPathName() } } };
+            const auto config { jam::ConfigDocument::parse (manifestFile.loadFileAsString(), manifestFile.getFullPathName()) };
+            const bool hasSample { config != nullptr and config->getProperties (Id::manifest).getChildWithName (jam::Identifier::toType (Id::sample)).isValid() };
+            const auto childArguments (hasSample
+                                           ? jam::Strings { elevationCommand, elevationOption, ProjectInfo::projectName, manifestFile.getFullPathName() }
+                                           : jam::Strings { ProjectInfo::projectName, manifestFile.getFullPathName() });
             auto run { std::make_unique<Run> (model, requestId) };
 
             if (run->client.open (childArguments, manifestFile.getParentDirectory(), jam::StdioClient::wantStdOut | jam::StdioClient::wantStdErr, nullptr, bufferSize, maximumPeriodMilliseconds))
@@ -128,18 +106,17 @@ void ToolServer::runTool (const jam::String& requestId, const jam::JsonDocument&
             }
             else
             {
-                model.state.removeChild (run->row, nullptr);
-                server.sendToolError (requestId, "failed to launch scout");
+                server.sendToolError (requestId, text::Diagnostics::failLaunch);
             }
         }
         else
         {
-            server.sendToolError (requestId, text::Diagnostics::failNotFound + Id::diagnosticSeparator + jam::String { manifestFile.getFileName() });
+            server.sendToolError (requestId, text::Diagnostics::failNotFound + Id::diagnosticSeparator + manifestFile.getFileName());
         }
     }
     else
     {
-        server.sendToolError (requestId, "manifest is not an absolute path");
+        server.sendToolError (requestId, text::Diagnostics::failManifestPath);
     }
 }
 
@@ -181,69 +158,64 @@ void ToolServer::appendOutput (Run& run)
     {
         if (size > 0)
         {
-            const auto& current { run.row[Id::output.toJuceIdentifier()] };
-            juce::MemoryBlock capture;
-
-            if (const auto* existing { current.getBinaryData() }; existing != nullptr)
-                capture = *existing;
-
             const auto cap { static_cast<size_t> (jam::Subprocess::byteCap) };
 
-            if (capture.getSize() <= cap)
+            if (run.capture.getSize() <= cap)
             {
-                const auto remaining { cap - capture.getSize() };
+                const auto remaining { cap - run.capture.getSize() };
                 const auto incoming { static_cast<size_t> (size) };
 
                 if (incoming <= remaining)
                 {
-                    capture.append (data, incoming);
+                    run.capture.append (data, incoming);
                 }
                 else
                 {
                     const std::string_view notice { jam::Subprocess::truncationNotice };
 
-                    capture.append (data, remaining);
-                    capture.append (notice.data(), notice.size());
+                    run.capture.append (data, remaining);
+                    run.capture.append (notice.data(), notice.size());
                 }
-
-                run.row.setProperty (Id::output.toJuceIdentifier(), capture, nullptr);
             }
 
             if (const auto latestLine { getLatestLine ({ data, static_cast<size_t> (size) }) }; not latestLine.empty())
-                server.sendProgress (jam::String { run.row[Id::id.toJuceIdentifier()].toString() }, static_cast<double> (static_cast<int> (run.row[Id::numMessages.toJuceIdentifier()])), indeterminateTotal, latestLine);
+                server.sendProgress (jam::PropertyConvert::toString (run.row.getProperty (Id::id)),
+                                     static_cast<double> (jam::PropertyConvert::toInt (run.row.getProperty (Id::numMessages))),
+                                     indeterminateTotal,
+                                     latestLine);
         }
 
         return size;
     });
 }
 
-void ToolServer::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property)
+void ToolServer::propertyChanged (jam::Properties& tree, const jam::Identifier& property)
 {
-    if (tree.hasType (jam::Identifier::toType (Id::run).toJuceIdentifier()))
+    if (tree.hasType (jam::Identifier::toType (Id::run)))
     {
-        const jam::String requestId { tree[Id::id.toJuceIdentifier()].toString() };
+        const jam::String requestId { jam::PropertyConvert::toString (tree.getProperty (Id::id)) };
+
         if (runs.contains (requestId))
         {
-            const jam::Identifier propertyId { property };
-            if (propertyId == Id::numMessages)
-            {
-                appendOutput (*runs.at (requestId));
-            }
-            else if (propertyId == Id::isOpen and static_cast<int> (tree[property]) == 0)
-            {
-                appendOutput (*runs.at (requestId));
+            auto& run { *runs.at (requestId) };
 
-                const int code { static_cast<int> (tree[Id::exitCode.toJuceIdentifier()]) };
-                const auto& outputProperty { tree[Id::output.toJuceIdentifier()] };
-                const auto* capture { outputProperty.getBinaryData() };
-                const std::string_view outputView { capture != nullptr ? std::string_view { static_cast<const char*> (capture->getData()), capture->getSize() } : std::string_view {} };
+            if (property == Id::numMessages)
+            {
+                appendOutput (run);
+            }
+            else if (property == Id::isOpen and jam::PropertyConvert::toInt (tree.getProperty (property)) == 0)
+            {
+                appendOutput (run);
+
+                const int code { jam::PropertyConvert::toInt (tree.getProperty (Id::exitCode)) };
+                const std::string_view outputView { run.capture.getView() };
 
                 if (code == 0)
                 {
                     server.sendResponse (requestId, [code, outputView] (jam::ModelContextServer::Content& content)
                     {
-                        content.setMember (jam::Strings::getView (Id::exitCode.toString()), code);
-                        content.setText (jam::Strings::getView (Id::output.toString()), [outputView] (const auto& appendText) { appendText (outputView); });
+                        content.setMember (Id::exitCode, code);
+                        content.setText (Id::output, [outputView] (const auto& appendText) { appendText (outputView); });
                     });
                 }
                 else
@@ -251,8 +223,9 @@ void ToolServer::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Id
                     server.sendToolError (requestId, outputView);
                 }
 
-                model.state.removeChild (tree, nullptr);
+                closedRuns.add (std::move (runs.at (requestId)));
                 runs.erase (requestId);
+                triggerAsyncUpdate();
             }
         }
     }

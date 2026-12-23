@@ -1,5 +1,5 @@
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 #include "Validator.h"
 #include "Toolchain.h"
@@ -8,108 +8,112 @@
 
 /**
  * @struct Processor
- * @brief Owns the parsed manifest of one scout run and drives the run
- *        through it.
+ * @brief Turns one manifest file into one complete run, so that the command line needs no knowledge of the steps.
  *
- * Processor parses the manifest file once, at construction. generate() then
- * validates the manifest and runs the `## toolchain` rows. When the manifest
- * holds a `run` table, generate() also runs the epochs and writes the report.
- * When the manifest also holds a `## sample` table, each epoch samples the
- * stacks of the command.
+ * The order of the steps is the reason for this type. A measurement is worth
+ * nothing when the target is stale or the manifest is wrong. Thus the manifest
+ * is checked first, the target is built second, and the epochs come last. A
+ * step starts only when all earlier steps succeed.
+ *
+ * One object serves one manifest. The caller constructs it, calls generate()
+ * one time and discards it.
  */
 struct Processor
 {
     /**
-     * @brief Parses @p newDocumentFile into the manifest.
+     * @brief Parses the manifest one time, so that each step reads the same complete document.
      *
-     * @param newDocumentFile  The manifest file. Its folder resolves the
-     *                         paths of the `run` table, and it is the working
-     *                         folder of each `## toolchain` row.
+     * A file that does not parse is not a failure here, because a constructor
+     * returns no result. generate() reports that failure.
+     *
+     * @param newDocumentFile  The manifest file. All paths of the manifest are
+     *                         relative to its folder, so a manifest works from
+     *                         any working folder of the caller.
      */
-    explicit Processor (const juce::File& newDocumentFile);
+    explicit Processor (const jam::File& newDocumentFile);
 
     /**
-     * @brief Runs the manifest.
+     * @brief Runs the steps of the manifest in the one order that gives a valid measurement.
      *
-     * The run has three steps, in this order. The function validates the
-     * manifest through Validator. It runs every `## toolchain` row through
-     * run(). It then runs the epochs and writes the report, when the manifest
-     * holds a `run` table. Each step runs only when the earlier steps
-     * succeed.
+     * A manifest that did not parse holds no reason. For that case the function
+     * validates the text again, because the validation gives the line and the
+     * rule that failed.
      *
-     * @returns juce::Result::ok() when every step succeeds, or the first
-     *          failure.
+     * A manifest with no `run` table is valid. It runs only the toolchain rows,
+     * so scout can also build a target that nobody measures yet.
+     *
+     * @returns Ok when every step succeeds, or the first failure. The command
+     *          line prints its text without a change.
      */
-    juce::Result generate();
+    jam::Result generate();
 
 private:
     /**
-     * @brief Runs every `## toolchain` row, in table order and row order.
+     * @brief Builds the target before any epoch measures it.
      *
-     * Each row runs in the folder of the manifest, the folder that holds
-     * `documentFile`. The run stops at the first row that fails.
+     * The rows run in the order of the manifest, because a later row uses what
+     * an earlier row made. The first failure stops the run. Without that stop,
+     * the epochs would measure the binary of an older build.
      *
-     * @returns juce::Result::ok() when every row exits with zero, or the
-     *          first failure.
+     * @returns Ok when every row exits with zero, or the first failure.
      */
-    juce::Result run();
+    jam::Result run();
 
     /**
-     * @brief Runs the `command` of @p row, followed by its `flag`, through
-     *        Toolchain::runProcess().
+     * @brief Runs one toolchain row and shows its output while it runs.
      *
-     * The process runs in the folder of the manifest, the folder that holds
-     * `documentFile`. The command line in a failure is the `command`, followed
-     * by the `flag` when the row declares one.
+     * A build can take minutes. Thus each chunk goes to stdout at once, and not
+     * after the exit. The failure text holds the command line as the author of
+     * the manifest wrote it, so the author can find the row and run it by hand.
      *
-     * @param row  The `## toolchain` row whose `command` and `flag` run.
-     * @returns juce::Result::ok() when the process starts and exits with
-     *          zero, or a failure that names its command line.
+     * @param row  The `## toolchain` row that holds the `command` and the `flag`.
+     * @returns Ok when the process exits with zero. Otherwise a failure that
+     *          starts with the command line. A process that cannot start gives
+     *          the same failure.
      */
-    juce::Result runToolchainRow (const jam::ConfigDocument::Element& row);
+    jam::Result runToolchainRow (const jam::ConfigDocument::Element& row);
 
     /**
-     * @brief Runs the epochs of @p runTable and writes the report.
+     * @brief Measures the command of the `run` table and writes the report.
      *
-     * The paths of @p runTable resolve against the folder of the manifest.
-     * When the `baseline` cell names a file that does not exist, the function
-     * fails before it runs any epoch. An empty `baseline` cell means no
-     * baseline. Each epoch runs the `command` through Benchmark::runEpoch().
-     * That function also reads the `samples` file, and it runs a Sampler when
-     * @p sampleTable is valid. The function runs `epochs` epochs, then passes
-     * the profiles to writeReport().
+     * The epochs are the slow part of a run. Thus the function reads and checks
+     * the baseline before the first epoch, so that a wrong baseline costs no
+     * time. That order also lets the `baseline` cell and the `output` cell name
+     * one file: the function reads the old report before writeReport() replaces
+     * it, and each run compares with the run before it.
      *
-     * @param runTable     The `run` table of the manifest.
+     * One Benchmark lives across all epochs, because the statistics need the
+     * samples of every epoch at the same time.
+     *
+     * @param runTable     The `run` table of the manifest. An empty `baseline`
+     *                     cell means that the report has no comparison.
      * @param sampleTable  The `sample` table of the manifest. It is not valid
-     *                     when the manifest has no `## sample` table.
-     * @returns juce::Result::ok() when every epoch and the report succeed, or
-     *          the first failure. A missing baseline gives
-     *          `not found: \<baseline path\>`.
+     *                     when the manifest has no such table. Then no epoch
+     *                     samples a stack.
+     * @returns Ok when every epoch and the report succeed, or the first
+     *          failure. An absent baseline gives `not found: \<baseline path\>`.
      */
-    juce::Result runEpochs (const juce::ValueTree& runTable, const juce::ValueTree& sampleTable);
+    jam::Result runEpochs (const jam::Properties& runTable, const jam::Properties& sampleTable);
 
     /**
-     * @brief Writes the report of @p profiles to the `output` file of
-     *        @p runTable, through ProfileReport::toFile().
+     * @brief Writes the report after the last epoch, with the time of the write.
      *
-     * The front matter of the report holds `date`, the time of the write, as `DD-MM-YYYY HH:MM`.
-     * The `output` path resolves against the folder of the manifest.
+     * The front matter holds `date`, because a baseline is only useful when the
+     * reader knows its age.
      *
-     * @param runTable  The `run` table of the manifest.
-     * @param profiles  The profiles that Benchmark::getProfiles() returns.
-     * @returns juce::Result::ok() when the write succeeds, or a failure
+     * @param runTable  The `run` table of the manifest. Its `output` cell names
+     *                  the report file.
+     * @param profiles  The complete profile tables of all epochs.
+     * @returns Ok when the write succeeds, or the failure
      *          `\<output path\>: cannot write output`.
      */
-    juce::Result writeReport (const juce::ValueTree& runTable, const juce::ValueTree& profiles);
+    jam::Result writeReport (const jam::Properties& runTable, const jam::Properties& profiles);
 
-    /**
-     * @brief The manifest file. Its folder resolves the paths of the `run`
-     *        table, and it is the working folder of each `## toolchain` row.
-     */
-    const juce::File documentFile;
+    /** @brief The manifest file. It stays after the parse, because each path of the manifest starts from its folder. */
+    const jam::File documentFile;
 
-    /** @brief The parsed manifest. */
+    /** @brief The parsed manifest, or null when the text does not parse. generate() reads the reason for the null. */
     const std::unique_ptr<jam::ConfigDocument> manifest;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Processor)
+    JAM_DECLARE_NON_COPYABLE (Processor)
 };

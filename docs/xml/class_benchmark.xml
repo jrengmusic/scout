@@ -4,221 +4,247 @@
     <compoundname>Benchmark</compoundname>
     <includes refid="_benchmark_8h" local="no">Benchmark.h</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="class_benchmark_1a55df5d956a4f1ed943a8b73142dcb509" prot="private" static="no" mutable="no">
-        <type>const <ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref></type>
-        <definition>const juce::File Benchmark::commandFile</definition>
+      <memberdef kind="variable" id="class_benchmark_1aca2e5158aa56b96bdfb161bf179ae5b5" prot="private" static="no" mutable="no">
+        <type>const <ref refid="structjam_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::File</ref></type>
+        <definition>const jam::File Benchmark::commandFile</definition>
         <argsstring></argsstring>
         <name>commandFile</name>
         <qualifiedname>Benchmark::commandFile</qualifiedname>
         <briefdescription>
-<para>Executable that each epoch runs. </para>
+<para>The executable that each epoch runs. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="161" column="22" bodyfile="Benchmark.h" bodystart="161" bodyend="-1"/>
-        <referencedby refid="class_benchmark_1ae13345fa615923b519e370921cb70a32" compoundref="_benchmark_8cpp" startline="13" endline="40">Benchmark</referencedby>
-        <referencedby refid="class_benchmark_1a4f8bafb7b4939b3398f3ba59f198010a" compoundref="_benchmark_8cpp" startline="105" endline="122">runCommand</referencedby>
-        <referencedby refid="class_benchmark_1a8b4bab8a038fba5d18366ba23e32923f" compoundref="_benchmark_8cpp" startline="124" endline="156">runEpoch</referencedby>
+        <location file="Benchmark.h" line="206" column="21" bodyfile="Benchmark.h" bodystart="206" bodyend="-1"/>
+        <referencedby refid="class_benchmark_1addca63fa418001261c0f34754bf2a6e0" compoundref="_benchmark_8cpp" startline="16" endline="43">Benchmark</referencedby>
+        <referencedby refid="class_benchmark_1a516690585cb7dc0e281d1ef130f181cf" compoundref="_benchmark_8cpp" startline="108" endline="111">runCommand</referencedby>
+        <referencedby refid="class_benchmark_1a7df0f7ff8f18e496f77cbbe278043bc3" compoundref="_benchmark_8cpp" startline="113" endline="146">runEpoch</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="class_benchmark_1a462aeef6e3aa34999d64fc5f7ec8443c" prot="private" static="no" mutable="no">
-        <type>const <ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref></type>
-        <definition>const juce::File Benchmark::samplesFile</definition>
+      <memberdef kind="variable" id="class_benchmark_1a7d1419827b76997b5e9a136aa09c608d" prot="private" static="no" mutable="no">
+        <type>const <ref refid="structjam_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::File</ref></type>
+        <definition>const jam::File Benchmark::samplesFile</definition>
         <argsstring></argsstring>
         <name>samplesFile</name>
         <qualifiedname>Benchmark::samplesFile</qualifiedname>
         <briefdescription>
-<para>File that the command writes in each epoch. </para>
+<para>The only channel from the command to scout. </para>
         </briefdescription>
         <detaileddescription>
+<para>Each epoch deletes it, and the command writes it again. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="164" column="22" bodyfile="Benchmark.h" bodystart="164" bodyend="-1"/>
-        <referencedby refid="class_benchmark_1ae59eaa6c1836391353180c17526f1c16" compoundref="_benchmark_8cpp" startline="213" endline="240">addEpoch</referencedby>
-        <referencedby refid="class_benchmark_1ae13345fa615923b519e370921cb70a32" compoundref="_benchmark_8cpp" startline="13" endline="40">Benchmark</referencedby>
-        <referencedby refid="class_benchmark_1a8b4bab8a038fba5d18366ba23e32923f" compoundref="_benchmark_8cpp" startline="124" endline="156">runEpoch</referencedby>
+        <location file="Benchmark.h" line="209" column="21" bodyfile="Benchmark.h" bodystart="209" bodyend="-1"/>
+        <referencedby refid="class_benchmark_1a336a16065720e80cbc7f3add3d08be3e" compoundref="_benchmark_8cpp" startline="203" endline="238">addEpoch</referencedby>
+        <referencedby refid="class_benchmark_1addca63fa418001261c0f34754bf2a6e0" compoundref="_benchmark_8cpp" startline="16" endline="43">Benchmark</referencedby>
+        <referencedby refid="class_benchmark_1a7df0f7ff8f18e496f77cbbe278043bc3" compoundref="_benchmark_8cpp" startline="113" endline="146">runEpoch</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="class_benchmark_1a14f464a6bc7b395ccb9bba782a301661" prot="private" static="no" mutable="no">
-        <type>const <ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref></type>
-        <definition>const juce::File Benchmark::manifestFile</definition>
+      <memberdef kind="variable" id="class_benchmark_1aecc62653b68f2e4e96278360bd0525b2" prot="private" static="no" mutable="no">
+        <type>const <ref refid="structjam_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::File</ref></type>
+        <definition>const jam::File Benchmark::manifestFile</definition>
         <argsstring></argsstring>
         <name>manifestFile</name>
         <qualifiedname>Benchmark::manifestFile</qualifiedname>
         <briefdescription>
-<para>Manifest file. </para>
+<para>The manifest. </para>
         </briefdescription>
         <detaileddescription>
-<para>It is the one argument of the command. </para>
+<para>The command reads its own tables from it, and runs in its folder. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="167" column="22" bodyfile="Benchmark.h" bodystart="167" bodyend="-1"/>
-        <referencedby refid="class_benchmark_1ae13345fa615923b519e370921cb70a32" compoundref="_benchmark_8cpp" startline="13" endline="40">Benchmark</referencedby>
-        <referencedby refid="class_benchmark_1a4f8bafb7b4939b3398f3ba59f198010a" compoundref="_benchmark_8cpp" startline="105" endline="122">runCommand</referencedby>
+        <location file="Benchmark.h" line="212" column="21" bodyfile="Benchmark.h" bodystart="212" bodyend="-1"/>
+        <referencedby refid="class_benchmark_1addca63fa418001261c0f34754bf2a6e0" compoundref="_benchmark_8cpp" startline="16" endline="43">Benchmark</referencedby>
+        <referencedby refid="class_benchmark_1a516690585cb7dc0e281d1ef130f181cf" compoundref="_benchmark_8cpp" startline="108" endline="111">runCommand</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="class_benchmark_1a49275f57b8c34e8d204a673e1bd48746" prot="private" static="no" mutable="no">
-        <type>const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>const juce::ValueTree Benchmark::sampleTable</definition>
+      <memberdef kind="variable" id="class_benchmark_1a995f88da3850f35605f2b511e6b11eea" prot="private" static="no" mutable="no">
+        <type>std::unique_ptr&lt; void, BOOL(*)(HANDLE)&gt;</type>
+        <definition>std::unique_ptr&lt;void, BOOL (*) (HANDLE)&gt; Benchmark::job</definition>
+        <argsstring></argsstring>
+        <name>job</name>
+        <qualifiedname>Benchmark::job</qualifiedname>
+        <briefdescription>
+<para>The job object that holds scout and its children. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Without it, Windows gives no time for a child that ended. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Benchmark.h" line="216" column="21" bodyfile="Benchmark.h" bodystart="216" bodyend="-1"/>
+        <referencedby refid="class_benchmark_1addca63fa418001261c0f34754bf2a6e0" compoundref="_benchmark_8cpp" startline="16" endline="43">Benchmark</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_benchmark_1a275f091ec8725c312a57a30fdb10c978" prot="private" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref></type>
+        <definition>const jam::Properties Benchmark::sampleTable</definition>
         <argsstring></argsstring>
         <name>sampleTable</name>
         <qualifiedname>Benchmark::sampleTable</qualifiedname>
         <briefdescription>
-<para>The <computeroutput>sample</computeroutput> table of the manifest. </para>
+<para>The settings of the <ref refid="class_sampler" kindref="compound">Sampler</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para>When it is not valid, no epoch runs a <ref refid="class_sampler" kindref="compound">Sampler</ref>. </para>
+<para>Each epoch starts a new <ref refid="class_sampler" kindref="compound">Sampler</ref> from them, because a session ends with its command. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="175" column="27" bodyfile="Benchmark.h" bodystart="175" bodyend="-1"/>
-        <referencedby refid="class_benchmark_1ae13345fa615923b519e370921cb70a32" compoundref="_benchmark_8cpp" startline="13" endline="40">Benchmark</referencedby>
-        <referencedby refid="class_benchmark_1a8b4bab8a038fba5d18366ba23e32923f" compoundref="_benchmark_8cpp" startline="124" endline="156">runEpoch</referencedby>
+        <location file="Benchmark.h" line="220" column="27" bodyfile="Benchmark.h" bodystart="220" bodyend="-1"/>
+        <referencedby refid="class_benchmark_1addca63fa418001261c0f34754bf2a6e0" compoundref="_benchmark_8cpp" startline="16" endline="43">Benchmark</referencedby>
+        <referencedby refid="class_benchmark_1a7df0f7ff8f18e496f77cbbe278043bc3" compoundref="_benchmark_8cpp" startline="113" endline="146">runEpoch</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="class_benchmark_1a6dcde8e7cf962cf169f8aa7ffc01d299" prot="private" static="no" mutable="no">
-        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, <ref refid="classjuce_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Array</ref>&lt; <ref refid="classjuce_1_1var" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::var</ref> &gt; &gt; &gt;</type>
-        <definition>jam::HashMap&lt;juce::Identifier, jam::HashMap&lt;juce::Identifier, juce::Array&lt;juce::var&gt; &gt; &gt; Benchmark::epochSamples</definition>
+      <memberdef kind="variable" id="class_benchmark_1a8348da552a03a28fbc7db440b07a334f" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, <ref refid="classjam_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; <ref refid="namespacejam_1aaae84a8a10dbcab3487d082ba4159ab5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::PropertyValue</ref> &gt; &gt; &gt;</type>
+        <definition>jam::HashMap&lt;jam::Identifier, jam::HashMap&lt;jam::Identifier, jam::Array&lt;jam::PropertyValue&gt; &gt; &gt; Benchmark::epochSamples</definition>
         <argsstring></argsstring>
         <name>epochSamples</name>
         <qualifiedname>Benchmark::epochSamples</qualifiedname>
         <briefdescription>
-<para>One sample for each epoch, for each row, for each table type. </para>
+<para>One sample for each epoch, for each row of each table type. </para>
         </briefdescription>
         <detaileddescription>
+<para>All rows of a complete epoch have the same length. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="178" column="18" bodyfile="Benchmark.h" bodystart="178" bodyend="-1"/>
-        <referencedby refid="class_benchmark_1a95c95a548d6bfafe6e2843a25b7a748e" compoundref="_benchmark_8cpp" startline="203" endline="211">addMissingSamples</referencedby>
-        <referencedby refid="class_benchmark_1a4000af069c3a73c0bd9b109e6cb20f24" compoundref="_benchmark_8cpp" startline="42" endline="47">addRow</referencedby>
-        <referencedby refid="class_benchmark_1a9dc60998270d40efabd9739f299bd86d" compoundref="_benchmark_8cpp" startline="176" endline="201">addRows</referencedby>
-        <referencedby refid="class_benchmark_1ac2758e9667d09cca4fa1c7d0845c7413" compoundref="_benchmark_8cpp" startline="242" endline="261">getProfiles</referencedby>
+        <location file="Benchmark.h" line="223" column="18" bodyfile="Benchmark.h" bodystart="223" bodyend="-1"/>
+        <referencedby refid="class_benchmark_1a95c95a548d6bfafe6e2843a25b7a748e" compoundref="_benchmark_8cpp" startline="193" endline="201">addMissingSamples</referencedby>
+        <referencedby refid="class_benchmark_1ae590c56e860fa66dfbfef70730ee3eac" compoundref="_benchmark_8cpp" startline="45" endline="50">addRow</referencedby>
+        <referencedby refid="class_benchmark_1a26d49f7c602ae6c4bc6e97f62fa299d9" compoundref="_benchmark_8cpp" startline="166" endline="191">addRows</referencedby>
+        <referencedby refid="class_benchmark_1acc65fb3975b95cf5527a74c1b971c27a" compoundref="_benchmark_8cpp" startline="240" endline="260">getProfiles</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="class_benchmark_1a4c5a8ec7ebbf0123f159d5fb3bd11e40" prot="private" static="no" mutable="no">
-        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, <ref refid="classjam_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; <ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::int64</ref> &gt; &gt; &gt;</type>
-        <definition>jam::HashMap&lt;juce::Identifier, jam::HashMap&lt;juce::Identifier, jam::Array&lt;juce::int64&gt; &gt; &gt; Benchmark::bins</definition>
+      <memberdef kind="variable" id="class_benchmark_1ae3203d7523fd367eff37c05c96021030" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, <ref refid="classjam_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; int64_t &gt; &gt; &gt;</type>
+        <definition>jam::HashMap&lt;jam::Identifier, jam::HashMap&lt;jam::Identifier, jam::Array&lt;int64_t&gt; &gt; &gt; Benchmark::bins</definition>
         <argsstring></argsstring>
         <name>bins</name>
         <qualifiedname>Benchmark::bins</qualifiedname>
         <briefdescription>
-<para>The bin counts of the calls of all epochs, merged, for each row that holds bins, for each table type. </para>
+<para>The merged bins of all epochs, for each row that holds bins. </para>
         </briefdescription>
         <detaileddescription>
+<para>The <computeroutput>_CALLS</computeroutput> tables come from them. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="181" column="18" bodyfile="Benchmark.h" bodystart="181" bodyend="-1"/>
-        <referencedby refid="class_benchmark_1a5afe24f9edd3f12d45bd6519a91081b7" compoundref="_benchmark_8cpp" startline="158" endline="174">addBins</referencedby>
-        <referencedby refid="class_benchmark_1ac2758e9667d09cca4fa1c7d0845c7413" compoundref="_benchmark_8cpp" startline="242" endline="261">getProfiles</referencedby>
+        <location file="Benchmark.h" line="226" column="18" bodyfile="Benchmark.h" bodystart="226" bodyend="-1"/>
+        <referencedby refid="class_benchmark_1a77ba0e012564e56bab5fe1cce5358537" compoundref="_benchmark_8cpp" startline="148" endline="164">addBins</referencedby>
+        <referencedby refid="class_benchmark_1acc65fb3975b95cf5527a74c1b971c27a" compoundref="_benchmark_8cpp" startline="240" endline="260">getProfiles</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="class_benchmark_1af843221703119c4195591fcaa79dd710" prot="private" static="no" mutable="no">
-        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, int &gt; &gt;</type>
-        <definition>jam::HashMap&lt;juce::Identifier, jam::HashMap&lt;juce::Identifier, int&gt; &gt; Benchmark::calls</definition>
+      <memberdef kind="variable" id="class_benchmark_1a7a30c0594b6f3a2056013d4bd7d8b640" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, int &gt; &gt;</type>
+        <definition>jam::HashMap&lt;jam::Identifier, jam::HashMap&lt;jam::Identifier, int&gt; &gt; Benchmark::calls</definition>
         <argsstring></argsstring>
         <name>calls</name>
         <qualifiedname>Benchmark::calls</qualifiedname>
         <briefdescription>
-<para>Number of calls of each row, for each table type. </para>
+<para>The number of calls that the last epoch gave for each row. </para>
         </briefdescription>
         <detaileddescription>
+<para>It says how much work is behind a sample. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="184" column="18" bodyfile="Benchmark.h" bodystart="184" bodyend="-1"/>
-        <referencedby refid="class_benchmark_1a4000af069c3a73c0bd9b109e6cb20f24" compoundref="_benchmark_8cpp" startline="42" endline="47">addRow</referencedby>
-        <referencedby refid="class_benchmark_1a9dc60998270d40efabd9739f299bd86d" compoundref="_benchmark_8cpp" startline="176" endline="201">addRows</referencedby>
-        <referencedby refid="class_benchmark_1ac2758e9667d09cca4fa1c7d0845c7413" compoundref="_benchmark_8cpp" startline="242" endline="261">getProfiles</referencedby>
+        <location file="Benchmark.h" line="229" column="18" bodyfile="Benchmark.h" bodystart="229" bodyend="-1"/>
+        <referencedby refid="class_benchmark_1ae590c56e860fa66dfbfef70730ee3eac" compoundref="_benchmark_8cpp" startline="45" endline="50">addRow</referencedby>
+        <referencedby refid="class_benchmark_1a26d49f7c602ae6c4bc6e97f62fa299d9" compoundref="_benchmark_8cpp" startline="166" endline="191">addRows</referencedby>
+        <referencedby refid="class_benchmark_1acc65fb3975b95cf5527a74c1b971c27a" compoundref="_benchmark_8cpp" startline="240" endline="260">getProfiles</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="class_benchmark_1a44c6335da1ecfc6c06298d0ce4ddd918" prot="private" static="no" mutable="no">
-        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &gt; &gt;</type>
-        <definition>jam::HashMap&lt;juce::Identifier, jam::HashMap&lt;juce::Identifier, juce::String&gt; &gt; Benchmark::units</definition>
+      <memberdef kind="variable" id="class_benchmark_1a9636427e71fd52d7831cc177241531f8" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &gt; &gt;</type>
+        <definition>jam::HashMap&lt;jam::Identifier, jam::HashMap&lt;jam::Identifier, jam::String&gt; &gt; Benchmark::units</definition>
         <argsstring></argsstring>
         <name>units</name>
         <qualifiedname>Benchmark::units</qualifiedname>
         <briefdescription>
-<para>Unit text of each row, for each table type. </para>
+<para>The unit of each row. </para>
         </briefdescription>
         <detaileddescription>
+<para>A report draws one chart for each unit, because times and counts share no axis. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="187" column="18" bodyfile="Benchmark.h" bodystart="187" bodyend="-1"/>
-        <referencedby refid="class_benchmark_1a4000af069c3a73c0bd9b109e6cb20f24" compoundref="_benchmark_8cpp" startline="42" endline="47">addRow</referencedby>
-        <referencedby refid="class_benchmark_1a9dc60998270d40efabd9739f299bd86d" compoundref="_benchmark_8cpp" startline="176" endline="201">addRows</referencedby>
-        <referencedby refid="class_benchmark_1ac2758e9667d09cca4fa1c7d0845c7413" compoundref="_benchmark_8cpp" startline="242" endline="261">getProfiles</referencedby>
+        <location file="Benchmark.h" line="232" column="18" bodyfile="Benchmark.h" bodystart="232" bodyend="-1"/>
+        <referencedby refid="class_benchmark_1ae590c56e860fa66dfbfef70730ee3eac" compoundref="_benchmark_8cpp" startline="45" endline="50">addRow</referencedby>
+        <referencedby refid="class_benchmark_1a26d49f7c602ae6c4bc6e97f62fa299d9" compoundref="_benchmark_8cpp" startline="166" endline="191">addRows</referencedby>
+        <referencedby refid="class_benchmark_1acc65fb3975b95cf5527a74c1b971c27a" compoundref="_benchmark_8cpp" startline="240" endline="260">getProfiles</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="class_benchmark_1a17a83e311aa3aa0faff83483b67537e7" prot="private" static="no" mutable="no">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree Benchmark::runTable</definition>
+      <memberdef kind="variable" id="class_benchmark_1a8c4edb7922c140bf6eb81871665da702" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref></type>
+        <definition>jam::Properties Benchmark::runTable</definition>
         <argsstring></argsstring>
         <name>runTable</name>
         <qualifiedname>Benchmark::runTable</qualifiedname>
         <briefdescription>
-<para>The <computeroutput>run</computeroutput> table of the samples file. </para>
+<para>The <computeroutput>run</computeroutput> table of the last samples file. </para>
         </briefdescription>
         <detaileddescription>
+<para>scout does not know the build type of the target, so the target reports it. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="190" column="21" bodyfile="Benchmark.h" bodystart="190" bodyend="-1"/>
-        <referencedby refid="class_benchmark_1ae59eaa6c1836391353180c17526f1c16" compoundref="_benchmark_8cpp" startline="213" endline="240">addEpoch</referencedby>
-        <referencedby refid="class_benchmark_1ac2758e9667d09cca4fa1c7d0845c7413" compoundref="_benchmark_8cpp" startline="242" endline="261">getProfiles</referencedby>
+        <location file="Benchmark.h" line="235" column="21" bodyfile="Benchmark.h" bodystart="235" bodyend="-1"/>
+        <referencedby refid="class_benchmark_1a336a16065720e80cbc7f3add3d08be3e" compoundref="_benchmark_8cpp" startline="203" endline="238">addEpoch</referencedby>
+        <referencedby refid="class_benchmark_1acc65fb3975b95cf5527a74c1b971c27a" compoundref="_benchmark_8cpp" startline="240" endline="260">getProfiles</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="class_benchmark_1a297f53f732ae4d2d79d474359af97fe6" prot="private" static="no" mutable="no">
-        <type><ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref></type>
-        <definition>juce::Identifier Benchmark::tableType</definition>
+      <memberdef kind="variable" id="class_benchmark_1a28fff96ca1e1838645aef0143e26a94a" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>jam::Identifier Benchmark::tableType</definition>
         <argsstring></argsstring>
         <name>tableType</name>
         <qualifiedname>Benchmark::tableType</qualifiedname>
         <briefdescription>
-<para>Type of the table of the samples file that holds the zone rows. </para>
+<para>The table type of the samples file. </para>
         </briefdescription>
         <detaileddescription>
+<para>The time rows of scout join it, so one table shows the complete epoch. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="193" column="22" bodyfile="Benchmark.h" bodystart="193" bodyend="-1"/>
-        <referencedby refid="class_benchmark_1ae59eaa6c1836391353180c17526f1c16" compoundref="_benchmark_8cpp" startline="213" endline="240">addEpoch</referencedby>
-        <referencedby refid="class_benchmark_1a95c95a548d6bfafe6e2843a25b7a748e" compoundref="_benchmark_8cpp" startline="203" endline="211">addMissingSamples</referencedby>
-        <referencedby refid="class_benchmark_1a4000af069c3a73c0bd9b109e6cb20f24" compoundref="_benchmark_8cpp" startline="42" endline="47">addRow</referencedby>
-        <referencedby refid="class_benchmark_1a9dc60998270d40efabd9739f299bd86d" compoundref="_benchmark_8cpp" startline="176" endline="201">addRows</referencedby>
-        <referencedby refid="class_benchmark_1ae13345fa615923b519e370921cb70a32" compoundref="_benchmark_8cpp" startline="13" endline="40">Benchmark</referencedby>
+        <location file="Benchmark.h" line="238" column="21" bodyfile="Benchmark.h" bodystart="238" bodyend="-1"/>
+        <referencedby refid="class_benchmark_1a336a16065720e80cbc7f3add3d08be3e" compoundref="_benchmark_8cpp" startline="203" endline="238">addEpoch</referencedby>
+        <referencedby refid="class_benchmark_1a95c95a548d6bfafe6e2843a25b7a748e" compoundref="_benchmark_8cpp" startline="193" endline="201">addMissingSamples</referencedby>
+        <referencedby refid="class_benchmark_1ae590c56e860fa66dfbfef70730ee3eac" compoundref="_benchmark_8cpp" startline="45" endline="50">addRow</referencedby>
+        <referencedby refid="class_benchmark_1a26d49f7c602ae6c4bc6e97f62fa299d9" compoundref="_benchmark_8cpp" startline="166" endline="191">addRows</referencedby>
+        <referencedby refid="class_benchmark_1addca63fa418001261c0f34754bf2a6e0" compoundref="_benchmark_8cpp" startline="16" endline="43">Benchmark</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_benchmark_1ae13345fa615923b519e370921cb70a32" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_benchmark_1addca63fa418001261c0f34754bf2a6e0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>Benchmark::Benchmark</definition>
-        <argsstring>(const juce::File &amp;newCommandFile, const juce::File &amp;newSamplesFile, const juce::File &amp;newManifestFile, const juce::ValueTree &amp;newSampleTable)</argsstring>
+        <argsstring>(const jam::File &amp;newCommandFile, const jam::File &amp;newSamplesFile, const jam::File &amp;newManifestFile, const jam::Properties &amp;newSampleTable)</argsstring>
         <name>Benchmark</name>
         <qualifiedname>Benchmark::Benchmark</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref> &amp;</type>
+          <type>const <ref refid="structjam_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::File</ref> &amp;</type>
           <declname>newCommandFile</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref> &amp;</type>
+          <type>const <ref refid="structjam_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::File</ref> &amp;</type>
           <declname>newSamplesFile</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref> &amp;</type>
+          <type>const <ref refid="structjam_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::File</ref> &amp;</type>
           <declname>newManifestFile</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref> &amp;</type>
           <declname>newSampleTable</declname>
         </param>
         <briefdescription>
-<para>Sets the files of the run. </para>
+<para>Prepares the run, and binds the life of each child process to the life of scout. </para>
         </briefdescription>
         <detaileddescription>
+<para>A run that the user stops must leave no measured process behind. On macOS and Linux, the constructor makes scout the leader of its own process group, and a stop signal then ends the complete group. On Windows, it puts scout into a job object, which also accounts the time of the children.</para>
+<para>Both changes apply to the complete scout process and stay after the object. Thus construct the object only after the toolchain rows are complete, and only in the process that runs the manifest.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>newCommandFile</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Executable that each epoch runs. </para>
+<para>The executable that each epoch runs. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -226,7 +252,7 @@
 <parametername>newSamplesFile</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>File that the command writes in each epoch. </para>
+<para>The file that the command writes. Each epoch reads it. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -234,7 +260,7 @@
 <parametername>newManifestFile</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Manifest file. It is the one argument of the command, and its folder is the working folder. </para>
+<para>The manifest. The command receives it as its one argument, because the target reads its own tables from it. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -242,7 +268,7 @@
 <parametername>newSampleTable</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The <computeroutput>sample</computeroutput> table of the manifest. When it is not valid, no epoch runs a <ref refid="class_sampler" kindref="compound">Sampler</ref>. </para>
+<para>The <computeroutput>sample</computeroutput> table of the manifest. When it is not valid, no epoch samples a stack. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -250,151 +276,163 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="30" column="5" bodyfile="Benchmark.cpp" bodystart="13" bodyend="40"/>
-        <references refid="class_benchmark_1a55df5d956a4f1ed943a8b73142dcb509" compoundref="_benchmark_8h" startline="161">commandFile</references>
-        <references refid="_benchmark_8cpp_1a932af7586f53f41e8cae652178da43de" compoundref="_benchmark_8cpp" startline="7" endline="10">killProcessGroup</references>
-        <references refid="class_benchmark_1a14f464a6bc7b395ccb9bba782a301661" compoundref="_benchmark_8h" startline="167">manifestFile</references>
-        <references refid="class_benchmark_1a462aeef6e3aa34999d64fc5f7ec8443c" compoundref="_benchmark_8h" startline="164">samplesFile</references>
-        <references refid="class_benchmark_1a49275f57b8c34e8d204a673e1bd48746" compoundref="_benchmark_8h" startline="175">sampleTable</references>
-        <references refid="class_benchmark_1a297f53f732ae4d2d79d474359af97fe6" compoundref="_benchmark_8h" startline="193">tableType</references>
+        <location file="Benchmark.h" line="44" column="5" bodyfile="Benchmark.cpp" bodystart="16" bodyend="43"/>
+        <references refid="class_benchmark_1aca2e5158aa56b96bdfb161bf179ae5b5" compoundref="_benchmark_8h" startline="206">commandFile</references>
+        <references refid="class_benchmark_1a995f88da3850f35605f2b511e6b11eea" compoundref="_benchmark_8h" startline="216">job</references>
+        <references refid="_benchmark_8cpp_1a932af7586f53f41e8cae652178da43de" compoundref="_benchmark_8cpp" startline="10" endline="13">killProcessGroup</references>
+        <references refid="class_benchmark_1aecc62653b68f2e4e96278360bd0525b2" compoundref="_benchmark_8h" startline="212">manifestFile</references>
+        <references refid="class_benchmark_1a7d1419827b76997b5e9a136aa09c608d" compoundref="_benchmark_8h" startline="209">samplesFile</references>
+        <references refid="class_benchmark_1a275f091ec8725c312a57a30fdb10c978" compoundref="_benchmark_8h" startline="220">sampleTable</references>
+        <references refid="class_benchmark_1a28fff96ca1e1838645aef0143e26a94a" compoundref="_benchmark_8h" startline="238">tableType</references>
       </memberdef>
-      <memberdef kind="function" id="class_benchmark_1a8b4bab8a038fba5d18366ba23e32923f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1Result" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Result</ref></type>
-        <definition>juce::Result Benchmark::runEpoch</definition>
+      <memberdef kind="function" id="class_benchmark_1a7df0f7ff8f18e496f77cbbe278043bc3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Result" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Result</ref></type>
+        <definition>jam::Result Benchmark::runEpoch</definition>
         <argsstring>()</argsstring>
         <name>runEpoch</name>
         <qualifiedname>Benchmark::runEpoch</qualifiedname>
         <briefdescription>
-<para>Runs one epoch. </para>
+<para>Runs the command one time and adds one sample to each row. </para>
         </briefdescription>
         <detaileddescription>
-<para>The function deletes the old samples file. It starts a <ref refid="class_sampler" kindref="compound">Sampler</ref> when the manifest has a <computeroutput>## sample</computeroutput> table. It launches <computeroutput><ref refid="juce__UnityPluginInterface_8h_1a485dc2a0e5ed7da3d9f826367b36ee55a6440030ae8284cee96c1c88b356c45a7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">command</ref> manifest</computeroutput> in the manifest folder and waits until the command ends. It then drains the <ref refid="class_sampler" kindref="compound">Sampler</ref> and reads the samples file through <computeroutput><ref refid="class_benchmark_1ae59eaa6c1836391353180c17526f1c16" kindref="member">addEpoch</ref></computeroutput>. It adds the wall time of the epoch, in ns, to the <computeroutput>epoch</computeroutput> samples. On all systems it also adds the user and system time of the child, in ns, to the <computeroutput>user</computeroutput> and <computeroutput>system</computeroutput> samples. It last pads each row that has no sample in this epoch with zero.</para>
-<para><simplesect kind="return"><para>Ok when all steps succeed. Otherwise the first failure: <computeroutput>\&lt;<ref refid="juce__UnityPluginInterface_8h_1a485dc2a0e5ed7da3d9f826367b36ee55a6440030ae8284cee96c1c88b356c45a7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">command</ref> path\&gt;: <ref refid="juce__UnityPluginInterface_8h_1a485dc2a0e5ed7da3d9f826367b36ee55a6440030ae8284cee96c1c88b356c45a7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">command</ref> failed</computeroutput> when the command does not exit with 0, the failure of the <ref refid="class_sampler" kindref="compound">Sampler</ref> when it cannot start, read or stop, or <computeroutput>not found: \&lt;samples path\&gt;</computeroutput> when the command writes no samples file. </para>
+<para>The function first deletes the samples file. Without that step, a command that writes nothing would give the samples of the epoch before it. A file that cannot be deleted stops the run for the same reason.</para>
+<para>Only the start and the end of the command are between the two clock reads. The start of the <ref refid="class_sampler" kindref="compound">Sampler</ref> and the read of the file are outside, so they do not add to the time.</para>
+<para>The order of the last steps is important. <ref refid="class_benchmark_1a336a16065720e80cbc7f3add3d08be3e" kindref="member">addEpoch()</ref> adds the wall time last, so the number of <computeroutput>epoch</computeroutput> samples is the number of complete epochs. <ref refid="class_benchmark_1a26d49f7c602ae6c4bc6e97f62fa299d9" kindref="member">addRows()</ref> and <ref refid="class_benchmark_1a95c95a548d6bfafe6e2843a25b7a748e" kindref="member">addMissingSamples()</ref> use that number to find the rows that have no sample.</para>
+<para><simplesect kind="return"><para>Ok when the epoch is complete, or the first failure:<itemizedlist>
+<listitem><para><computeroutput>\&lt;samples path\&gt;: cannot write output</computeroutput>, when the old samples file stays.</para>
+</listitem><listitem><para><computeroutput>\&lt;command path\&gt;: command failed</computeroutput>, when the command does not exit with 0.</para>
+</listitem><listitem><para>The failure of the <ref refid="class_sampler" kindref="compound">Sampler</ref>, when the kernel refuses the session or a read.</para>
+</listitem><listitem><para>The failure of <ref refid="class_benchmark_1a336a16065720e80cbc7f3add3d08be3e" kindref="member">addEpoch()</ref>. </para>
+</listitem></itemizedlist>
+</para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="47" column="18" bodyfile="Benchmark.cpp" bodystart="124" bodyend="156"/>
-        <references refid="class_benchmark_1a5d20602a03271cc0aa22560a9e64aad9" compoundref="_benchmark_8cpp" startline="58" endline="70">addChildTime</references>
-        <references refid="class_benchmark_1ae59eaa6c1836391353180c17526f1c16" compoundref="_benchmark_8cpp" startline="213" endline="240">addEpoch</references>
-        <references refid="class_benchmark_1a95c95a548d6bfafe6e2843a25b7a748e" compoundref="_benchmark_8cpp" startline="203" endline="211">addMissingSamples</references>
-        <references refid="class_benchmark_1a55df5d956a4f1ed943a8b73142dcb509" compoundref="_benchmark_8h" startline="161">commandFile</references>
-        <references refid="classjuce_1_1File_1ae0058be6d755ac686b4b1becf63183ef">juce::File::deleteFile</references>
-        <references refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a">Id::diagnosticSeparator</references>
-        <references refid="classjuce_1_1Result_1a27205a4dc7a973aebd1976270867be80">juce::Result::fail</references>
-        <references refid="structtext_1_1_diagnostics_1a67a3d4524798361c7272cca4ff5d19ad" compoundref="_text_8h" startline="36" endline="36">text::Diagnostics::failCommand</references>
-        <references refid="class_benchmark_1aa5aa26f8ee900c49cf276b76765c98f7" compoundref="_benchmark_8cpp" startline="50" endline="56">getChildUsage</references>
-        <references refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1">juce::File::getFullPathName</references>
-        <references refid="classjuce_1_1Time_1a3d5fc9246028dc08f1be51a1caad5c5f">juce::Time::getHighResolutionTicks</references>
-        <references refid="classjam_1_1Profiler_1a3afb8f8a061437b0db67e4c7f31b1aad">jam::Profiler::getNanoseconds</references>
-        <references refid="classjuce_1_1ValueTree_1a7991357c397ad012f10005087e7b5fdd">juce::ValueTree::isValid</references>
-        <references refid="classjuce_1_1Result_1ac2133128eeba510367bfe1b83383ae0f">juce::Result::ok</references>
-        <references refid="class_benchmark_1a4f8bafb7b4939b3398f3ba59f198010a" compoundref="_benchmark_8cpp" startline="105" endline="122">runCommand</references>
-        <references refid="class_benchmark_1a462aeef6e3aa34999d64fc5f7ec8443c" compoundref="_benchmark_8h" startline="164">samplesFile</references>
-        <references refid="class_benchmark_1a49275f57b8c34e8d204a673e1bd48746" compoundref="_benchmark_8h" startline="175">sampleTable</references>
-        <referencedby refid="struct_processor_1acec35c543c65ed5dc6618fe7e79ef835" compoundref="_processor_8cpp" startline="58" endline="91">Processor::runEpochs</referencedby>
+        <location file="Benchmark.h" line="68" column="17" bodyfile="Benchmark.cpp" bodystart="113" bodyend="146"/>
+        <references refid="class_benchmark_1a5d20602a03271cc0aa22560a9e64aad9" compoundref="_benchmark_8cpp" startline="61" endline="73">addChildTime</references>
+        <references refid="class_benchmark_1a336a16065720e80cbc7f3add3d08be3e" compoundref="_benchmark_8cpp" startline="203" endline="238">addEpoch</references>
+        <references refid="class_benchmark_1a95c95a548d6bfafe6e2843a25b7a748e" compoundref="_benchmark_8cpp" startline="193" endline="201">addMissingSamples</references>
+        <references refid="class_benchmark_1aca2e5158aa56b96bdfb161bf179ae5b5" compoundref="_benchmark_8h" startline="206">commandFile</references>
+        <references refid="structjam_1_1File_1a5f2f0f39cf4502e04a26d86989bdcc42">jam::File::deleteFile</references>
+        <references refid="structjam_1_1File_1acea1e54c4d383e2c4fb07d703044fd92">jam::File::exists</references>
+        <references refid="classjam_1_1Result_1ae432358f84824201bdff78fc8b205590">jam::Result::fail</references>
+        <references refid="structtext_1_1_diagnostics_1a67a3d4524798361c7272cca4ff5d19ad" compoundref="_text_8h" startline="37" endline="37">text::Diagnostics::failCommand</references>
+        <references refid="structtext_1_1_diagnostics_1a17a0efaa59e3489e8242be054d6280f5" compoundref="_text_8h" startline="36" endline="36">text::Diagnostics::failOutputWrite</references>
+        <references refid="class_benchmark_1aa5aa26f8ee900c49cf276b76765c98f7" compoundref="_benchmark_8cpp" startline="53" endline="59">getChildUsage</references>
+        <references refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef">jam::File::getFullPathName</references>
+        <references refid="classjam_1_1Time_1a68028d5ac4c0d82325f091dcb95ce33e">jam::Time::getHighResolutionTicks</references>
+        <references refid="classjam_1_1Profiler_1a8c5e8cd2b237ffc3e42e02b5b6b27bab">jam::Profiler::getNanoseconds</references>
+        <references refid="classjam_1_1Properties_1ae228abc39b02b03b3415ac705599d780">jam::Properties::isValid</references>
+        <references refid="classjam_1_1Result_1ab24d9a3daa51c4f5e81edc6f3bd39f99">jam::Result::ok</references>
+        <references refid="class_benchmark_1a516690585cb7dc0e281d1ef130f181cf" compoundref="_benchmark_8cpp" startline="108" endline="111">runCommand</references>
+        <references refid="class_benchmark_1a7d1419827b76997b5e9a136aa09c608d" compoundref="_benchmark_8h" startline="209">samplesFile</references>
+        <references refid="class_benchmark_1a275f091ec8725c312a57a30fdb10c978" compoundref="_benchmark_8h" startline="220">sampleTable</references>
+        <referencedby refid="struct_processor_1a4462075d94e9bc1aea18c2af0dca75ca" compoundref="_processor_8cpp" startline="65" endline="97">Processor::runEpochs</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_benchmark_1ac2758e9667d09cca4fa1c7d0845c7413" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree Benchmark::getProfiles</definition>
-        <argsstring>(const juce::ValueTree &amp;baseline) const</argsstring>
+      <memberdef kind="function" id="class_benchmark_1acc65fb3975b95cf5527a74c1b971c27a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref></type>
+        <definition>jam::Properties Benchmark::getProfiles</definition>
+        <argsstring>(const jam::Properties &amp;baseline) const</argsstring>
         <name>getProfiles</name>
         <qualifiedname>Benchmark::getProfiles</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref> &amp;</type>
           <declname>baseline</declname>
         </param>
         <briefdescription>
-<para>Returns the profiles of all epochs. </para>
+<para>Returns the complete tables of the report. </para>
         </briefdescription>
         <detaileddescription>
-<para>The tree holds one table for each table type, with one row for each zone. For each table type that holds bins, it also holds a table of the type <computeroutput>\&lt;TYPE\&gt;_CALLS</computeroutput>. That table has one row for each zone that holds bins, with the <computeroutput>percentile</computeroutput> property. Its statistics come from the merged bins of all epochs. The last table is the <computeroutput>run</computeroutput> table that the samples file holds. Each zone that the matching table of <computeroutput>baseline</computeroutput> also holds adds the comparison properties.</para>
+<para>Call it after the last epoch.</para>
+<para>A zone that holds bins gives two tables, because it answers two questions. The table of the zones shows the time of the zone in one epoch. The <computeroutput>_CALLS</computeroutput> table shows the time of one call, from the merged bins of all epochs. The <ref refid="class_sampler" kindref="compound">Sampler</ref> tables hold no bins, so they give one table each.</para>
+<para>The <computeroutput>run</computeroutput> table of the samples file comes last and does not change. It shows the build type, because the times of a Debug build and a Release build do not compare.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>baseline</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Tree of an earlier report. It may hold no matching table.</para>
+<para>The tables of an earlier report. A table or a zone that it does not hold gets no comparison. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Tree of the profile tables. </para>
+<simplesect kind="return"><para>The tree of the tables. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="63" column="21" bodyfile="Benchmark.cpp" bodystart="242" bodyend="261"/>
-        <references refid="classjuce_1_1ValueTree_1a98d6f83140f913101a059e611b7dfade">juce::ValueTree::appendChild</references>
-        <references refid="classjam_1_1HashMap_1a5a46d490ce023d9b1d773eccc23a7904">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::at</references>
-        <references refid="class_benchmark_1a4c5a8ec7ebbf0123f159d5fb3bd11e40" compoundref="_benchmark_8h" startline="181">bins</references>
-        <references refid="class_benchmark_1af843221703119c4195591fcaa79dd710" compoundref="_benchmark_8h" startline="184">calls</references>
-        <references refid="namespaceId_1aabc8e20f92a637e53d57c073ce9e006b">Id::calls</references>
-        <references refid="classjuce_1_1String_1a128e862810bc5e3f16cb70c3c9751867">juce::String::charToString</references>
-        <references refid="class_benchmark_1a6dcde8e7cf962cf169f8aa7ffc01d299" compoundref="_benchmark_8h" startline="178">epochSamples</references>
-        <references refid="class_profile_report_1a3963d7e774a47639d9b3e42d41d6b8e6" compoundref="_profile_report_8cpp" startline="16" endline="39">ProfileReport::getProfile</references>
-        <references refid="namespaceId_1ae725772eead68e70d784b84b1368bed1" compoundref="_generated_8cpp" startline="28" endline="28">Id::profile</references>
-        <references refid="class_benchmark_1a17a83e311aa3aa0faff83483b67537e7" compoundref="_benchmark_8h" startline="190">runTable</references>
-        <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <references refid="structChars_1a1c04369be52e119101bd72baaf59ab99">Chars::underscore</references>
-        <references refid="class_benchmark_1a44c6335da1ecfc6c06298d0ce4ddd918" compoundref="_benchmark_8h" startline="187">units</references>
-        <referencedby refid="struct_processor_1acec35c543c65ed5dc6618fe7e79ef835" compoundref="_processor_8cpp" startline="58" endline="91">Processor::runEpochs</referencedby>
+        <location file="Benchmark.h" line="85" column="21" bodyfile="Benchmark.cpp" bodystart="240" bodyend="260"/>
+        <references refid="classjam_1_1Properties_1a482730f72fb2aaba4fdbaecff69f458a">jam::Properties::appendChild</references>
+        <references refid="classjam_1_1HashMap_1a851bf0dc13dc3f6564df46ead1eac829">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::at</references>
+        <references refid="class_benchmark_1ae3203d7523fd367eff37c05c96021030" compoundref="_benchmark_8h" startline="226">bins</references>
+        <references refid="class_benchmark_1a7a30c0594b6f3a2056013d4bd7d8b640" compoundref="_benchmark_8h" startline="229">calls</references>
+        <references refid="classjam_1_1Properties_1ac3683c4a357d47f6ffe3d46dd58e8b5b">jam::Properties::createCopy</references>
+        <references refid="class_benchmark_1a8348da552a03a28fbc7db440b07a334f" compoundref="_benchmark_8h" startline="223">epochSamples</references>
+        <references refid="classjam_1_1Properties_1adffb1d57a18fa2795bae002cb3a53aa1">jam::Properties::getChildWithName</references>
+        <references refid="class_profile_report_1a5859b8902eb5abf4225395d837537844" compoundref="_profile_report_8cpp" startline="16" endline="42">ProfileReport::getProfile</references>
+        <references refid="classjam_1_1Properties_1ae228abc39b02b03b3415ac705599d780">jam::Properties::isValid</references>
+        <references refid="namespace_id_1af2190fe5ff854c45296742c6c300bd3c" compoundref="_generated_8cpp" startline="28" endline="28">Id::profile</references>
+        <references refid="class_benchmark_1a8c4edb7922c140bf6eb81871665da702" compoundref="_benchmark_8h" startline="235">runTable</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <references refid="class_benchmark_1a9636427e71fd52d7831cc177241531f8" compoundref="_benchmark_8h" startline="232">units</references>
+        <referencedby refid="struct_processor_1a4462075d94e9bc1aea18c2af0dca75ca" compoundref="_processor_8cpp" startline="65" endline="97">Processor::runEpochs</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="class_benchmark_1a4f8bafb7b4939b3398f3ba59f198010a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_benchmark_1a516690585cb7dc0e281d1ef130f181cf" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
         <definition>int Benchmark::runCommand</definition>
-        <argsstring>()</argsstring>
+        <argsstring>() const</argsstring>
         <name>runCommand</name>
         <qualifiedname>Benchmark::runCommand</qualifiedname>
         <briefdescription>
-<para>Runs <computeroutput><ref refid="juce__UnityPluginInterface_8h_1a485dc2a0e5ed7da3d9f826367b36ee55a6440030ae8284cee96c1c88b356c45a7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">command</ref> manifest</computeroutput> in the manifest folder and waits until it ends. </para>
+<para>Runs the measured command, which receives the manifest and nothing else. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>Exit code of the command. </para>
+<para>The command runs in the folder of the manifest, so it finds the files that the manifest names. Nobody receives its output, so the output does not mix with the text of scout.</para>
+<para><simplesect kind="return"><para>The exit code of the command. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="71" column="9" bodyfile="Benchmark.cpp" bodystart="105" bodyend="122"/>
-        <references refid="class_benchmark_1a55df5d956a4f1ed943a8b73142dcb509" compoundref="_benchmark_8h" startline="161">commandFile</references>
-        <references refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1">juce::File::getFullPathName</references>
-        <references refid="classjuce_1_1File_1ab6bec65fbcf19ce10e38cf9d1015770d">juce::File::getParentDirectory</references>
-        <references refid="classjam_1_1Subprocess_1a329264adca4e8cfc846af8aceb3713eb">jam::Subprocess::launch</references>
-        <references refid="class_benchmark_1a14f464a6bc7b395ccb9bba782a301661" compoundref="_benchmark_8h" startline="167">manifestFile</references>
-        <references refid="classjuce_1_1WaitableEvent_1aa3a20faa489e012718f6e23690d85a8d">juce::WaitableEvent::signal</references>
-        <references refid="classjuce_1_1WaitableEvent_1ac38aeb80078cc4f3d3b5f32e230d6988">juce::WaitableEvent::wait</references>
-        <referencedby refid="class_benchmark_1a8b4bab8a038fba5d18366ba23e32923f" compoundref="_benchmark_8cpp" startline="124" endline="156">runEpoch</referencedby>
+        <location file="Benchmark.h" line="97" column="9" bodyfile="Benchmark.cpp" bodystart="108" bodyend="111"/>
+        <references refid="class_benchmark_1aca2e5158aa56b96bdfb161bf179ae5b5" compoundref="_benchmark_8h" startline="206">commandFile</references>
+        <references refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef">jam::File::getFullPathName</references>
+        <references refid="structjam_1_1File_1a4a75d2bc5ad52d5b96a2734a94846cb3">jam::File::getParentDirectory</references>
+        <references refid="class_benchmark_1aecc62653b68f2e4e96278360bd0525b2" compoundref="_benchmark_8h" startline="212">manifestFile</references>
+        <references refid="struct_toolchain_1a288bae2b744211f366255d359a102e99" compoundref="_toolchain_8cpp" startline="19" endline="37">Toolchain::runProcess</references>
+        <referencedby refid="class_benchmark_1a7df0f7ff8f18e496f77cbbe278043bc3" compoundref="_benchmark_8cpp" startline="113" endline="146">runEpoch</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_benchmark_1a9dc60998270d40efabd9739f299bd86d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_benchmark_1a26d49f7c602ae6c4bc6e97f62fa299d9" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void Benchmark::addRows</definition>
-        <argsstring>(const juce::Identifier &amp;benchmarkType, const juce::ValueTree &amp;table)</argsstring>
+        <argsstring>(const jam::Identifier &amp;benchmarkType, const jam::Properties &amp;table)</argsstring>
         <name>addRows</name>
         <qualifiedname>Benchmark::addRows</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref> &amp;</type>
           <declname>benchmarkType</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref> &amp;</type>
           <declname>table</declname>
         </param>
         <briefdescription>
-<para>Adds the rows of a table to the epoch samples, the bins, the calls and the units. </para>
+<para>Adds one epoch of rows from the samples file or from the <ref refid="class_sampler" kindref="compound">Sampler</ref>. </para>
         </briefdescription>
         <detaileddescription>
-<para>A row adds its <computeroutput>value</computeroutput> to the epoch samples of its table type, and sets the calls and the unit of its zone. A row that is new in this table type first receives a zero sample for each earlier epoch. A row with a <computeroutput><ref refid="class_benchmark_1a4c5a8ec7ebbf0123f159d5fb3bd11e40" kindref="member">bins</ref></computeroutput> text also adds its bins with <computeroutput><ref refid="class_benchmark_1a5afe24f9edd3f12d45bd6519a91081b7" kindref="member">addBins</ref></computeroutput>.</para>
+<para>A row can appear for the first time in a late epoch. The function then first adds one zero for each earlier epoch, so that all rows have the same length and position N of each row is epoch N.</para>
+<para>The last epoch gives the calls and the unit of a row. Only the bins add up across the epochs.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>benchmarkType</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Table type that receives the rows. </para>
+<para>The table type that receives the rows. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -402,7 +440,7 @@
 <parametername>table</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Table of the samples file or of the <ref refid="class_sampler" kindref="compound">Sampler</ref>. </para>
+<para>The rows of one epoch. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -410,25 +448,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="83" column="10" bodyfile="Benchmark.cpp" bodystart="176" bodyend="201"/>
-        <references refid="class_benchmark_1a5afe24f9edd3f12d45bd6519a91081b7" compoundref="_benchmark_8cpp" startline="158" endline="174">addBins</references>
-        <references refid="namespaceId_1ad4f31c41ecbe018ecafe804e5ca9bd38">Id::bins</references>
-        <references refid="class_benchmark_1af843221703119c4195591fcaa79dd710" compoundref="_benchmark_8h" startline="184">calls</references>
-        <references refid="namespaceId_1aabc8e20f92a637e53d57c073ce9e006b">Id::calls</references>
-        <references refid="namespaceId_1af9d54e8fed53adf7db2cd94d0fb88a08" compoundref="_generated_8cpp" startline="29" endline="29">Id::epoch</references>
-        <references refid="class_benchmark_1a6dcde8e7cf962cf169f8aa7ffc01d299" compoundref="_benchmark_8h" startline="178">epochSamples</references>
-        <references refid="classjam_1_1HashMap_1a85e610745893eb5c944cc480ed1fa719">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::size</references>
-        <references refid="class_benchmark_1a297f53f732ae4d2d79d474359af97fe6" compoundref="_benchmark_8h" startline="193">tableType</references>
-        <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <references refid="namespaceId_1a2f82ecee595c8e79d11eff33b0eb735c">Id::unit</references>
-        <references refid="class_benchmark_1a44c6335da1ecfc6c06298d0ce4ddd918" compoundref="_benchmark_8h" startline="187">units</references>
-        <references refid="namespaceId_1aa31dd51a36cc1b369f63f498441108e8">Id::value</references>
-        <referencedby refid="class_benchmark_1ae59eaa6c1836391353180c17526f1c16" compoundref="_benchmark_8cpp" startline="213" endline="240">addEpoch</referencedby>
+        <location file="Benchmark.h" line="112" column="10" bodyfile="Benchmark.cpp" bodystart="166" bodyend="191"/>
+        <references refid="class_benchmark_1a77ba0e012564e56bab5fe1cce5358537" compoundref="_benchmark_8cpp" startline="148" endline="164">addBins</references>
+        <references refid="class_benchmark_1a7a30c0594b6f3a2056013d4bd7d8b640" compoundref="_benchmark_8h" startline="229">calls</references>
+        <references refid="namespace_id_1ab1920089dc4473723ba8bb802b6a4067" compoundref="_generated_8cpp" startline="29" endline="29">Id::epoch</references>
+        <references refid="class_benchmark_1a8348da552a03a28fbc7db440b07a334f" compoundref="_benchmark_8h" startline="223">epochSamples</references>
+        <references refid="classjam_1_1HashMap_1a8e8904cc7388a6807e25697020ca7dc5">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::size</references>
+        <references refid="class_benchmark_1a28fff96ca1e1838645aef0143e26a94a" compoundref="_benchmark_8h" startline="238">tableType</references>
+        <references refid="namespacejam_1_1PropertyConvert_1ac1effb6715a1a1b4aaa2929806a42933">jam::PropertyConvert::toInt</references>
+        <references refid="namespacejam_1_1PropertyConvert_1a12114cddf02ac961ec61511249b5b155">jam::PropertyConvert::toString</references>
+        <references refid="class_benchmark_1a9636427e71fd52d7831cc177241531f8" compoundref="_benchmark_8h" startline="232">units</references>
+        <referencedby refid="class_benchmark_1a336a16065720e80cbc7f3add3d08be3e" compoundref="_benchmark_8cpp" startline="203" endline="238">addEpoch</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_benchmark_1ae59eaa6c1836391353180c17526f1c16" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1Result" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Result</ref></type>
-        <definition>juce::Result Benchmark::addEpoch</definition>
-        <argsstring>(double epochNanoseconds, const juce::ValueTree &amp;samplerSamples)</argsstring>
+      <memberdef kind="function" id="class_benchmark_1a336a16065720e80cbc7f3add3d08be3e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Result" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Result</ref></type>
+        <definition>jam::Result Benchmark::addEpoch</definition>
+        <argsstring>(double epochNanoseconds, const jam::Properties &amp;samplerSamples)</argsstring>
         <name>addEpoch</name>
         <qualifiedname>Benchmark::addEpoch</qualifiedname>
         <param>
@@ -436,20 +471,21 @@
           <declname>epochNanoseconds</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref> &amp;</type>
           <declname>samplerSamples</declname>
         </param>
         <briefdescription>
-<para>Reads the samples file and adds its rows, the <ref refid="class_sampler" kindref="compound">Sampler</ref> rows and the wall time of the epoch. </para>
+<para>Reads the samples file and joins its rows with the values that scout measured. </para>
         </briefdescription>
         <detaileddescription>
-<para>The <computeroutput>run</computeroutput> table of the file is kept for the report. Each other table adds its rows through <computeroutput><ref refid="class_benchmark_1a9dc60998270d40efabd9739f299bd86d" kindref="member">addRows</ref></computeroutput>.</para>
+<para>The function looks at all tables before it adds a row, because the table type of the file can come after the first table, and each time row of scout goes to that type.</para>
+<para>It adds the wall time last. The number of <computeroutput>epoch</computeroutput> samples is the number of complete epochs, so an earlier add would count this epoch too soon.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>epochNanoseconds</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Wall time of the epoch, in ns. </para>
+<para>The wall time of the command, in ns. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -457,44 +493,40 @@
 <parametername>samplerSamples</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Samples of the <ref refid="class_sampler" kindref="compound">Sampler</ref>. The tree is not valid when no <ref refid="class_sampler" kindref="compound">Sampler</ref> ran.</para>
+<para>The tables of the <ref refid="class_sampler" kindref="compound">Sampler</ref>. The tree is not valid when no <ref refid="class_sampler" kindref="compound">Sampler</ref> ran. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Ok when the samples file exists. Otherwise <computeroutput>not found: \&lt;samples path\&gt;</computeroutput>. </para>
+<simplesect kind="return"><para>Ok when the rows are in place. An absent file gives <computeroutput>not found: \&lt;samples path\&gt;</computeroutput>. A file that does not parse gives the path, the line and the rule. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="95" column="18" bodyfile="Benchmark.cpp" bodystart="213" bodyend="240"/>
-        <references refid="class_benchmark_1a4000af069c3a73c0bd9b109e6cb20f24" compoundref="_benchmark_8cpp" startline="42" endline="47">addRow</references>
-        <references refid="class_benchmark_1a9dc60998270d40efabd9739f299bd86d" compoundref="_benchmark_8cpp" startline="176" endline="201">addRows</references>
-        <references refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a">Id::diagnosticSeparator</references>
-        <references refid="namespaceId_1af9d54e8fed53adf7db2cd94d0fb88a08" compoundref="_generated_8cpp" startline="29" endline="29">Id::epoch</references>
-        <references refid="classjuce_1_1File_1a37e88fbc390d78f3d79675974f53fa78">juce::File::existsAsFile</references>
-        <references refid="classjuce_1_1Result_1a27205a4dc7a973aebd1976270867be80">juce::Result::fail</references>
+        <location file="Benchmark.h" line="129" column="17" bodyfile="Benchmark.cpp" bodystart="203" bodyend="238"/>
+        <references refid="class_benchmark_1ae590c56e860fa66dfbfef70730ee3eac" compoundref="_benchmark_8cpp" startline="45" endline="50">addRow</references>
+        <references refid="class_benchmark_1a26d49f7c602ae6c4bc6e97f62fa299d9" compoundref="_benchmark_8cpp" startline="166" endline="191">addRows</references>
+        <references refid="namespace_id_1ab1920089dc4473723ba8bb802b6a4067" compoundref="_generated_8cpp" startline="29" endline="29">Id::epoch</references>
+        <references refid="structjam_1_1File_1aa881460b8e4327deb3b5dc0621b7e799">jam::File::existsAsFile</references>
+        <references refid="classjam_1_1Result_1ae432358f84824201bdff78fc8b205590">jam::Result::fail</references>
         <references refid="structtext_1_1_diagnostics_1a614879ccbad6f4edaf1a511bf5a2fa68" compoundref="_text_8h" startline="31" endline="31">text::Diagnostics::failNotFound</references>
-        <references refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1">juce::File::getFullPathName</references>
-        <references refid="classjuce_1_1File_1aa65d2fa50370357bf93658d6447c296d">juce::File::loadFileAsString</references>
-        <references refid="classjuce_1_1Result_1ac2133128eeba510367bfe1b83383ae0f">juce::Result::ok</references>
-        <references refid="structjam_1_1Document_1a367d65133f164cf9421ff0c3ddf2bbf6">jam::Document::parse</references>
-        <references refid="namespaceId_1ae94c00f38c99144148371d4d273c298b">Id::run</references>
-        <references refid="class_benchmark_1a17a83e311aa3aa0faff83483b67537e7" compoundref="_benchmark_8h" startline="190">runTable</references>
-        <references refid="namespaceId_1a767aceb9bc5d27527f647a9935420ee1">Id::samples</references>
-        <references refid="class_benchmark_1a462aeef6e3aa34999d64fc5f7ec8443c" compoundref="_benchmark_8h" startline="164">samplesFile</references>
-        <references refid="class_benchmark_1a297f53f732ae4d2d79d474359af97fe6" compoundref="_benchmark_8h" startline="193">tableType</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <referencedby refid="class_benchmark_1a8b4bab8a038fba5d18366ba23e32923f" compoundref="_benchmark_8cpp" startline="124" endline="156">runEpoch</referencedby>
+        <references refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef">jam::File::getFullPathName</references>
+        <references refid="structjam_1_1File_1a73119464171b20d6169a5f6ecc602169">jam::File::loadFileAsString</references>
+        <references refid="classjam_1_1Result_1ab24d9a3daa51c4f5e81edc6f3bd39f99">jam::Result::ok</references>
+        <references refid="class_benchmark_1a8c4edb7922c140bf6eb81871665da702" compoundref="_benchmark_8h" startline="235">runTable</references>
+        <references refid="class_benchmark_1a7d1419827b76997b5e9a136aa09c608d" compoundref="_benchmark_8h" startline="209">samplesFile</references>
+        <references refid="class_benchmark_1a28fff96ca1e1838645aef0143e26a94a" compoundref="_benchmark_8h" startline="238">tableType</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <referencedby refid="class_benchmark_1a7df0f7ff8f18e496f77cbbe278043bc3" compoundref="_benchmark_8cpp" startline="113" endline="146">runEpoch</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_benchmark_1a4000af069c3a73c0bd9b109e6cb20f24" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_benchmark_1ae590c56e860fa66dfbfef70730ee3eac" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void Benchmark::addRow</definition>
-        <argsstring>(const juce::Identifier &amp;rowKey, double nanoseconds)</argsstring>
+        <argsstring>(const jam::Identifier &amp;rowKey, double nanoseconds)</argsstring>
         <name>addRow</name>
         <qualifiedname>Benchmark::addRow</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref> &amp;</type>
           <declname>rowKey</declname>
         </param>
         <param>
@@ -502,16 +534,16 @@
           <declname>nanoseconds</declname>
         </param>
         <briefdescription>
-<para>Adds one sample to a row of the table type of the samples file. </para>
+<para>Adds a time that scout measured itself, in the shape of a zone row. </para>
         </briefdescription>
         <detaileddescription>
-<para>The function also sets the calls of the row to the calls of one epoch, and its unit to <computeroutput>ns</computeroutput>.</para>
+<para>The report then needs no special case for <computeroutput>epoch</computeroutput>, <computeroutput>user</computeroutput> and <computeroutput>system</computeroutput>. One epoch gives one such value, so the row reports one call.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>rowKey</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Type of the row. </para>
+<para>The name of the row. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -519,7 +551,7 @@
 <parametername>nanoseconds</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Value of the sample, in ns. </para>
+<para>The time, in ns. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -527,16 +559,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="105" column="10" bodyfile="Benchmark.cpp" bodystart="42" bodyend="47"/>
-        <references refid="class_benchmark_1af843221703119c4195591fcaa79dd710" compoundref="_benchmark_8h" startline="184">calls</references>
+        <location file="Benchmark.h" line="140" column="10" bodyfile="Benchmark.cpp" bodystart="45" bodyend="50"/>
+        <references refid="class_benchmark_1a7a30c0594b6f3a2056013d4bd7d8b640" compoundref="_benchmark_8h" startline="229">calls</references>
         <references refid="classjam_1_1Profiler_1a74c72bf936fb05a35b752350d5233b30">jam::Profiler::callsPerEpoch</references>
-        <references refid="class_benchmark_1a6dcde8e7cf962cf169f8aa7ffc01d299" compoundref="_benchmark_8h" startline="178">epochSamples</references>
-        <references refid="classjam_1_1Strings_1aca02ec79e3d857bca6f9647dce6415fc">jam::Strings::fromView</references>
+        <references refid="class_benchmark_1a8348da552a03a28fbc7db440b07a334f" compoundref="_benchmark_8h" startline="223">epochSamples</references>
         <references refid="classjam_1_1Profiler_1a106d11854d5fb23649243715a684286d">jam::Profiler::nanosecondUnit</references>
-        <references refid="class_benchmark_1a297f53f732ae4d2d79d474359af97fe6" compoundref="_benchmark_8h" startline="193">tableType</references>
-        <references refid="class_benchmark_1a44c6335da1ecfc6c06298d0ce4ddd918" compoundref="_benchmark_8h" startline="187">units</references>
-        <referencedby refid="class_benchmark_1a5d20602a03271cc0aa22560a9e64aad9" compoundref="_benchmark_8cpp" startline="58" endline="70">addChildTime</referencedby>
-        <referencedby refid="class_benchmark_1ae59eaa6c1836391353180c17526f1c16" compoundref="_benchmark_8cpp" startline="213" endline="240">addEpoch</referencedby>
+        <references refid="class_benchmark_1a28fff96ca1e1838645aef0143e26a94a" compoundref="_benchmark_8h" startline="238">tableType</references>
+        <references refid="class_benchmark_1a9636427e71fd52d7831cc177241531f8" compoundref="_benchmark_8h" startline="232">units</references>
+        <referencedby refid="class_benchmark_1a5d20602a03271cc0aa22560a9e64aad9" compoundref="_benchmark_8cpp" startline="61" endline="73">addChildTime</referencedby>
+        <referencedby refid="class_benchmark_1a336a16065720e80cbc7f3add3d08be3e" compoundref="_benchmark_8cpp" startline="203" endline="238">addEpoch</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_benchmark_1a95c95a548d6bfafe6e2843a25b7a748e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -545,48 +576,49 @@
         <name>addMissingSamples</name>
         <qualifiedname>Benchmark::addMissingSamples</qualifiedname>
         <briefdescription>
-<para>Adds a zero sample to each row that has fewer samples than the number of epochs. </para>
+<para>Gives each row that this epoch did not touch a zero, so that all rows keep the same length. </para>
         </briefdescription>
         <detaileddescription>
+<para>Call it after the wall time is in place. <ref refid="class_benchmark_1a26d49f7c602ae6c4bc6e97f62fa299d9" kindref="member">addRows()</ref> makes the same correction for the epochs before a new row. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="110" column="10" bodyfile="Benchmark.cpp" bodystart="203" bodyend="211"/>
-        <references refid="namespaceId_1af9d54e8fed53adf7db2cd94d0fb88a08" compoundref="_generated_8cpp" startline="29" endline="29">Id::epoch</references>
-        <references refid="class_benchmark_1a6dcde8e7cf962cf169f8aa7ffc01d299" compoundref="_benchmark_8h" startline="178">epochSamples</references>
-        <references refid="classjam_1_1HashMap_1a85e610745893eb5c944cc480ed1fa719">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::size</references>
-        <references refid="class_benchmark_1a297f53f732ae4d2d79d474359af97fe6" compoundref="_benchmark_8h" startline="193">tableType</references>
-        <referencedby refid="class_benchmark_1a8b4bab8a038fba5d18366ba23e32923f" compoundref="_benchmark_8cpp" startline="124" endline="156">runEpoch</referencedby>
+        <location file="Benchmark.h" line="148" column="10" bodyfile="Benchmark.cpp" bodystart="193" bodyend="201"/>
+        <references refid="namespace_id_1ab1920089dc4473723ba8bb802b6a4067" compoundref="_generated_8cpp" startline="29" endline="29">Id::epoch</references>
+        <references refid="class_benchmark_1a8348da552a03a28fbc7db440b07a334f" compoundref="_benchmark_8h" startline="223">epochSamples</references>
+        <references refid="classjam_1_1HashMap_1a8e8904cc7388a6807e25697020ca7dc5">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::size</references>
+        <references refid="class_benchmark_1a28fff96ca1e1838645aef0143e26a94a" compoundref="_benchmark_8h" startline="238">tableType</references>
+        <referencedby refid="class_benchmark_1a7df0f7ff8f18e496f77cbbe278043bc3" compoundref="_benchmark_8cpp" startline="113" endline="146">runEpoch</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_benchmark_1a5afe24f9edd3f12d45bd6519a91081b7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_benchmark_1a77ba0e012564e56bab5fe1cce5358537" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void Benchmark::addBins</definition>
-        <argsstring>(const juce::Identifier &amp;benchmarkType, const juce::Identifier &amp;rowKey, const juce::String &amp;binsText)</argsstring>
+        <argsstring>(const jam::Identifier &amp;benchmarkType, const jam::Identifier &amp;rowKey, std::string_view binsText)</argsstring>
         <name>addBins</name>
         <qualifiedname>Benchmark::addBins</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref> &amp;</type>
           <declname>benchmarkType</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref> &amp;</type>
           <declname>rowKey</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>std::string_view</type>
           <declname>binsText</declname>
         </param>
         <briefdescription>
-<para>Adds the bin counts of a row to the merged bins of the row. </para>
+<para>Merges the bins of one epoch into the bins of all epochs. </para>
         </briefdescription>
         <detaileddescription>
-<para>The function parses the text and adds each count to the bin of the same index. The text holds <computeroutput><ref refid="classjam_1_1Profiler_1ac8f84a83b58a637ff244f7b901853202" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Profiler::numBins</ref></computeroutput> counts (jassert).</para>
+<para>The bins of two epochs add without a loss, because each epoch uses the same bin edges. The medians of two epochs do not. Thus the median of one call comes from the merged bins.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>benchmarkType</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Table type of the row. </para>
+<para>The table type of the row. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -594,7 +626,7 @@
 <parametername>rowKey</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Type of the row. </para>
+<para>The name of the row. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -602,7 +634,7 @@
 <parametername>binsText</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Text of the <computeroutput><ref refid="class_benchmark_1a4c5a8ec7ebbf0123f159d5fb3bd11e40" kindref="member">bins</ref></computeroutput> column of the row. </para>
+<para>The <computeroutput><ref refid="class_benchmark_1ae3203d7523fd367eff37c05c96021030" kindref="member">bins</ref></computeroutput> cell. It holds <computeroutput><ref refid="classjam_1_1Profiler_1ac8f84a83b58a637ff244f7b901853202" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Profiler::numBins</ref></computeroutput> counts, which <ref refid="classjam_1_1Profiler" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Profiler</ref> wrote. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -610,15 +642,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="121" column="10" bodyfile="Benchmark.cpp" bodystart="158" bodyend="174"/>
-        <references refid="class_benchmark_1a4c5a8ec7ebbf0123f159d5fb3bd11e40" compoundref="_benchmark_8h" startline="181">bins</references>
-        <references refid="structjam_1_1Function_1_1Map_1af9fdde9da6fe4521cb50e87d02c974be">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::get</references>
-        <references refid="structjam_1_1ConfigDocument_1acc4a4bd17ebea36ebccd3f10c05eec16">jam::ConfigDocument::getValueTypes</references>
-        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="namespaceId_1a6400ea8d50b06976a79c5594a7c7c11d">Id::numbers</references>
+        <location file="Benchmark.h" line="161" column="10" bodyfile="Benchmark.cpp" bodystart="148" bodyend="164"/>
+        <references refid="class_benchmark_1ae3203d7523fd367eff37c05c96021030" compoundref="_benchmark_8h" startline="226">bins</references>
         <references refid="classjam_1_1Profiler_1ac8f84a83b58a637ff244f7b901853202">jam::Profiler::numBins</references>
-        <references refid="classjam_1_1HashMap_1af3ef015438ac55ee2401cb66441ae4f5">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::try_emplace</references>
-        <referencedby refid="class_benchmark_1a9dc60998270d40efabd9739f299bd86d" compoundref="_benchmark_8cpp" startline="176" endline="201">addRows</referencedby>
+        <references refid="structjam_1_1Codec_1_1Decimal_1a5bea0f02bd5beeb96b47d0264c526f63">jam::Codec::Decimal::parseInteger</references>
+        <references refid="classjam_1_1HashMap_1a06a10b00d36b054d25a908695c1ebc95">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::try_emplace</references>
+        <referencedby refid="class_benchmark_1a26d49f7c602ae6c4bc6e97f62fa299d9" compoundref="_benchmark_8cpp" startline="166" endline="191">addRows</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_benchmark_1aa5aa26f8ee900c49cf276b76765c98f7" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>rusage</type>
@@ -627,17 +656,18 @@
         <name>getChildUsage</name>
         <qualifiedname>Benchmark::getChildUsage</qualifiedname>
         <briefdescription>
-<para>Returns the resource usage of all children that ended. </para>
+<para>Reads the CPU time of all children that ended. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>Resource usage of the children. </para>
+<para>The system gives only a sum over all children, and the toolchain rows are children too. Thus <ref refid="class_benchmark_1a7df0f7ff8f18e496f77cbbe278043bc3" kindref="member">runEpoch()</ref> reads it before and after the command, and the difference belongs to the epoch.</para>
+<para><simplesect kind="return"><para>The sum of the resource usage. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="128" column="12" bodyfile="Benchmark.cpp" bodystart="50" bodyend="56"/>
-        <referencedby refid="class_benchmark_1a8b4bab8a038fba5d18366ba23e32923f" compoundref="_benchmark_8cpp" startline="124" endline="156">runEpoch</referencedby>
+        <location file="Benchmark.h" line="172" column="12" bodyfile="Benchmark.cpp" bodystart="53" bodyend="59"/>
+        <referencedby refid="class_benchmark_1a7df0f7ff8f18e496f77cbbe278043bc3" compoundref="_benchmark_8cpp" startline="113" endline="146">runEpoch</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_benchmark_1a5d20602a03271cc0aa22560a9e64aad9" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -654,16 +684,15 @@
           <declname>after</declname>
         </param>
         <briefdescription>
-<para>Adds the user and system time that the children used between two readings. </para>
+<para>Adds the CPU time of the epoch, which shows if a change moved work or only the wait. </para>
         </briefdescription>
         <detaileddescription>
-<para>The function adds the <computeroutput>user</computeroutput> and <computeroutput>system</computeroutput> rows, in ns.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>before</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Resource usage of the children before the epoch. </para>
+<para>The sum before the command. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -671,7 +700,7 @@
 <parametername>after</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Resource usage of the children after the epoch. </para>
+<para>The sum after the command. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -679,19 +708,20 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Benchmark.h" line="138" column="10" bodyfile="Benchmark.cpp" bodystart="58" bodyend="70"/>
-        <references refid="class_benchmark_1a4000af069c3a73c0bd9b109e6cb20f24" compoundref="_benchmark_8cpp" startline="42" endline="47">addRow</references>
+        <location file="Benchmark.h" line="180" column="10" bodyfile="Benchmark.cpp" bodystart="61" bodyend="73"/>
+        <references refid="class_benchmark_1ae590c56e860fa66dfbfef70730ee3eac" compoundref="_benchmark_8cpp" startline="45" endline="50">addRow</references>
         <references refid="classjam_1_1Profiler_1aa9e891a866b8f43439334c0a2ce893b1">jam::Profiler::nanosecondsPerSecond</references>
-        <references refid="namespaceId_1ab274a2ba05a0f74a439c1cf693818875" compoundref="_generated_8cpp" startline="34" endline="34">Id::system</references>
-        <references refid="namespaceId_1a95266ab2c2716c12f3e3487cd080ad06">Id::user</references>
-        <referencedby refid="class_benchmark_1a8b4bab8a038fba5d18366ba23e32923f" compoundref="_benchmark_8cpp" startline="124" endline="156">runEpoch</referencedby>
+        <references refid="namespace_id_1afd3bcda2a5b76b9289d8e9e55df6a5cc" compoundref="_generated_8cpp" startline="33" endline="33">Id::system</references>
+        <referencedby refid="class_benchmark_1a7df0f7ff8f18e496f77cbbe278043bc3" compoundref="_benchmark_8cpp" startline="113" endline="146">runEpoch</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Runs a command once for each epoch and collects its samples. </para>
+<para>Collects the samples of all epochs of one command, so that each statistic sees the complete run. </para>
     </briefdescription>
     <detaileddescription>
-<para>Each epoch runs the command and reads the samples file that the command writes. When the manifest has a <computeroutput>## sample</computeroutput> table, each epoch also runs a <ref refid="class_sampler" kindref="compound">Sampler</ref>. The object keeps one set of data for each table type: the table type of the samples file, <computeroutput>sample</computeroutput> and <computeroutput>cswitch</computeroutput>. For each table type it keeps the epoch samples, the calls, the units and the merged bins of each row. The <computeroutput>epoch</computeroutput>, <computeroutput>user</computeroutput> and <computeroutput>system</computeroutput> rows belong to the table type of the samples file. <computeroutput><ref refid="class_benchmark_1ac2758e9667d09cca4fa1c7d0845c7413" kindref="member">getProfiles</ref></computeroutput> builds the profiles from them. </para>
+<para>One epoch says nothing about noise. Thus the object runs the command again for each epoch and keeps every sample until the last one. <ref refid="class_benchmark_1acc65fb3975b95cf5527a74c1b971c27a" kindref="member">getProfiles()</ref> then builds the complete tables one time.</para>
+<para>Three sources give samples: the file that the command writes, the clock of this process, and the <ref refid="class_sampler" kindref="compound">Sampler</ref>. The first source gives the table type, and the time rows of the clock go to the same table. The <ref refid="class_sampler" kindref="compound">Sampler</ref> gives its own table types, because its values are counts and not times.</para>
+<para>Each row holds exactly one sample for each epoch. A row can be absent in an epoch, when the command did not enter that zone. That epoch counts as zero, because the zone used no time. </para>
     </detaileddescription>
     <collaborationgraph>
       <node id="1">
@@ -702,81 +732,138 @@
           <edgelabel>manifestFile</edgelabel>
           <edgelabel>samplesFile</edgelabel>
         </childnode>
-        <childnode refid="3" relation="usage">
+        <childnode refid="6" relation="usage">
+          <edgelabel>job</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
           <edgelabel>runTable</edgelabel>
           <edgelabel>sampleTable</edgelabel>
         </childnode>
-        <childnode refid="4" relation="usage">
+        <childnode refid="9" relation="usage">
           <edgelabel>epochSamples</edgelabel>
         </childnode>
-        <childnode refid="5" relation="usage">
+        <childnode refid="12" relation="usage">
           <edgelabel>bins</edgelabel>
         </childnode>
-        <childnode refid="6" relation="usage">
+        <childnode refid="13" relation="usage">
           <edgelabel>calls</edgelabel>
         </childnode>
-        <childnode refid="7" relation="usage">
+        <childnode refid="14" relation="usage">
           <edgelabel>units</edgelabel>
         </childnode>
-        <childnode refid="8" relation="usage">
+        <childnode refid="15" relation="usage">
           <edgelabel>tableType</edgelabel>
         </childnode>
       </node>
-      <node id="6">
-        <label>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, int &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="5">
-        <label>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, jam::Array&lt; juce::int64 &gt; &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="4">
-        <label>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, juce::Array&lt; juce::var &gt; &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="7">
-        <label>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, juce::String &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="2">
-        <label>juce::File</label>
-        <link refid="classjuce_1_1File" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="8">
-        <label>juce::Identifier</label>
-        <link refid="classjuce_1_1Identifier" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="8" relation="usage">
-          <edgelabel>null</edgelabel>
+      <node id="10">
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="public-inheritance">
         </childnode>
       </node>
+      <node id="11">
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="2">
+        <label>jam::File</label>
+        <link refid="structjam_1_1File" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>fullPath</edgelabel>
+        </childnode>
+      </node>
+      <node id="13">
+        <label>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, int &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="10" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="12">
+        <label>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, jam::Array&lt; int64_t &gt; &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="10" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, jam::Array&lt; jam::PropertyValue &gt; &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="10" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="14">
+        <label>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, jam::String &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="10" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="15">
+        <label>jam::Identifier</label>
+        <link refid="classjam_1_1Identifier" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="15" relation="usage">
+          <edgelabel>null</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>entry</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>jam::Properties</label>
+        <link refid="classjam_1_1Properties" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="8" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>jam::SharedObject&lt; Data &gt;</label>
+        <link refid="classjam_1_1SharedObject" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
       <node id="3">
-        <label>juce::ValueTree</label>
-        <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <label>jam::String</label>
+        <link refid="classjam_1_1String" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>storage</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>std::basic_string&lt; Char &gt;</label>
+      </node>
+      <node id="4">
+        <label>std::string</label>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>std::unique_ptr&lt; void, BOOL(*)(HANDLE)&gt;</label>
       </node>
     </collaborationgraph>
-    <location file="Benchmark.h" line="19" column="1" bodyfile="Benchmark.h" bodystart="20" bodyend="196"/>
+    <location file="Benchmark.h" line="24" column="1" bodyfile="Benchmark.h" bodystart="25" bodyend="241"/>
     <listofallmembers>
-      <member refid="class_benchmark_1a5afe24f9edd3f12d45bd6519a91081b7" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>addBins</name></member>
+      <member refid="class_benchmark_1a77ba0e012564e56bab5fe1cce5358537" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>addBins</name></member>
       <member refid="class_benchmark_1a5d20602a03271cc0aa22560a9e64aad9" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>addChildTime</name></member>
-      <member refid="class_benchmark_1ae59eaa6c1836391353180c17526f1c16" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>addEpoch</name></member>
+      <member refid="class_benchmark_1a336a16065720e80cbc7f3add3d08be3e" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>addEpoch</name></member>
       <member refid="class_benchmark_1a95c95a548d6bfafe6e2843a25b7a748e" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>addMissingSamples</name></member>
-      <member refid="class_benchmark_1a4000af069c3a73c0bd9b109e6cb20f24" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>addRow</name></member>
-      <member refid="class_benchmark_1a9dc60998270d40efabd9739f299bd86d" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>addRows</name></member>
-      <member refid="class_benchmark_1ae13345fa615923b519e370921cb70a32" prot="public" virt="non-virtual"><scope>Benchmark</scope><name>Benchmark</name></member>
-      <member refid="class_benchmark_1a4c5a8ec7ebbf0123f159d5fb3bd11e40" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>bins</name></member>
-      <member refid="class_benchmark_1af843221703119c4195591fcaa79dd710" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>calls</name></member>
-      <member refid="class_benchmark_1a55df5d956a4f1ed943a8b73142dcb509" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>commandFile</name></member>
-      <member refid="class_benchmark_1a6dcde8e7cf962cf169f8aa7ffc01d299" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>epochSamples</name></member>
+      <member refid="class_benchmark_1ae590c56e860fa66dfbfef70730ee3eac" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>addRow</name></member>
+      <member refid="class_benchmark_1a26d49f7c602ae6c4bc6e97f62fa299d9" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>addRows</name></member>
+      <member refid="class_benchmark_1addca63fa418001261c0f34754bf2a6e0" prot="public" virt="non-virtual"><scope>Benchmark</scope><name>Benchmark</name></member>
+      <member refid="class_benchmark_1ae3203d7523fd367eff37c05c96021030" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>bins</name></member>
+      <member refid="class_benchmark_1a7a30c0594b6f3a2056013d4bd7d8b640" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>calls</name></member>
+      <member refid="class_benchmark_1aca2e5158aa56b96bdfb161bf179ae5b5" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>commandFile</name></member>
+      <member refid="class_benchmark_1a8348da552a03a28fbc7db440b07a334f" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>epochSamples</name></member>
       <member refid="class_benchmark_1aa5aa26f8ee900c49cf276b76765c98f7" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>getChildUsage</name></member>
-      <member refid="class_benchmark_1ac2758e9667d09cca4fa1c7d0845c7413" prot="public" virt="non-virtual"><scope>Benchmark</scope><name>getProfiles</name></member>
-      <member refid="class_benchmark_1a14f464a6bc7b395ccb9bba782a301661" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>manifestFile</name></member>
-      <member refid="class_benchmark_1a4f8bafb7b4939b3398f3ba59f198010a" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>runCommand</name></member>
-      <member refid="class_benchmark_1a8b4bab8a038fba5d18366ba23e32923f" prot="public" virt="non-virtual"><scope>Benchmark</scope><name>runEpoch</name></member>
-      <member refid="class_benchmark_1a17a83e311aa3aa0faff83483b67537e7" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>runTable</name></member>
-      <member refid="class_benchmark_1a462aeef6e3aa34999d64fc5f7ec8443c" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>samplesFile</name></member>
-      <member refid="class_benchmark_1a49275f57b8c34e8d204a673e1bd48746" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>sampleTable</name></member>
-      <member refid="class_benchmark_1a297f53f732ae4d2d79d474359af97fe6" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>tableType</name></member>
-      <member refid="class_benchmark_1a44c6335da1ecfc6c06298d0ce4ddd918" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>units</name></member>
+      <member refid="class_benchmark_1acc65fb3975b95cf5527a74c1b971c27a" prot="public" virt="non-virtual"><scope>Benchmark</scope><name>getProfiles</name></member>
+      <member refid="class_benchmark_1a995f88da3850f35605f2b511e6b11eea" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>job</name></member>
+      <member refid="class_benchmark_1aecc62653b68f2e4e96278360bd0525b2" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>manifestFile</name></member>
+      <member refid="class_benchmark_1a516690585cb7dc0e281d1ef130f181cf" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>runCommand</name></member>
+      <member refid="class_benchmark_1a7df0f7ff8f18e496f77cbbe278043bc3" prot="public" virt="non-virtual"><scope>Benchmark</scope><name>runEpoch</name></member>
+      <member refid="class_benchmark_1a8c4edb7922c140bf6eb81871665da702" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>runTable</name></member>
+      <member refid="class_benchmark_1a7d1419827b76997b5e9a136aa09c608d" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>samplesFile</name></member>
+      <member refid="class_benchmark_1a275f091ec8725c312a57a30fdb10c978" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>sampleTable</name></member>
+      <member refid="class_benchmark_1a28fff96ca1e1838645aef0143e26a94a" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>tableType</name></member>
+      <member refid="class_benchmark_1a9636427e71fd52d7831cc177241531f8" prot="private" virt="non-virtual"><scope>Benchmark</scope><name>units</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

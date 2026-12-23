@@ -114,6 +114,71 @@
 <!-- The entry format is in /log (commands/log.md). It is the only source. -->
 <!-- Sprint entries go here, written by PRIMARY agents -->
 
+## Sprint 8: scout Free from JUCE, and Declared MCP Guidance ✅
+
+**Date:** 2026-12-23
+**Duration:** not recorded
+
+This sprint ran `PLAN-scout-juce-free.md` to its end: Part A (Steps 37.0 to 38) and Part B (Step 38.1). The plan and `RFC-mcp-usage-guidance.md` are deleted. This is Stage 7 of `jam/PLAN-jam-clean-room-juce.md`.
+
+### Agents Participated
+- Primary: CONDUCTOR — planned each step, validated each Engineer return, filtered the audit, wrote the doxygen of all headers and of `Main.cpp` (ARCHITECT: *"YOU write the documentation (not housekeeper)"*), ran the conformance test, and wrote this log.
+- Engineer (haiku) — the suite, the sources, the tables, the audit fixes, and the file deletions.
+- Auditor (opus) — six slices after the code was complete.
+- Instrumentalist (`caroline --mcp`) — Debug, unsigned Release and signed Release builds, and the kernel sample profiles.
+
+### Files Modified (125 total, 37 of them new, 3 deleted; `docs/` holds 47 of them)
+- `Source/Main.cpp` — the command line on `jam::Strings`. The Windows path reads the wide command line. A plain run starts no message loop.
+- `Source/ToolServer.{h,cpp}` — `jam::ApplicationBase` server. A run stores its reads and its exit in atomic slots (`jam::Parameters`). The model row holds no output text. A closed run is destroyed from the message loop.
+- `Source/Sampler.{h,cpp}`, `Source/Symbolizer.{h,cpp}` — `jam` types on macOS, Linux and Windows. The Windows sampler stops its trace when a later start step fails.
+- `Source/{Benchmark,Processor,ProfileReport,Statistics,Toolchain,Validator}.{h,cpp}` — `jam::Properties`, `jam::PropertyValue` and `jam::Result` in place of `ValueTree`, `var` and `juce::Result`.
+- `Source/HELP.md`, `cast/tools.cast` (new), `Source/tools.json` (generated) — the manifest format in the description of the tool `run`. `HELP.md` is the one source of both texts.
+- `help/HelpFrames.cpp` — the help program with no JUCE.
+- `cast/{spell.md,cmake.cast,source.cast,identifiers.md,text.md}`, `project-info.md`, `CMakeLists.txt`, `Source/generated/*` — the zero-JUCE tables and templates, with `saw` as the model.
+- `test/{lanes,cases}.ts`, `test/{run,mcp}.test.ts`, `test/baseline/*`, `test/fixture/*` (new) — the Bun suite. It runs each case on the candidate and on the JUCE binary, and compares them. `test/mcp.lua` is deleted.
+- `benchmark/mcp.ts` (new), `benchmark/mcp.md` — the MCP benchmark. `benchmark/mcp.sh` is deleted.
+- `docs/` — generated again.
+- `CLAUDE.md` — layout, sprint and document rows.
+- `.project` — modified before this sprint. This sprint did not touch it.
+- **`jam` repository** — `jam_markdown/document/jam_ConfigDocument.cpp:104-111` (a wrapped number list is read as one list), `jam_profiler/profiler/jam_Profiler.h:46-47` (the `bins` column width is a fraction of the line width), `jam_tui/page/style.css:152`, and the number list of `jam::MermaidDiagram`.
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+- [x] Doxygen: 0 warnings, and 0 warnings in a coverage run (`EXTRACT_ALL = NO`, `WARN_IF_UNDOCUMENTED`, `WARN_NO_PARAMDOC`) with the macOS, Linux and Windows blocks parsed. `scout` has no `doxygen` ninja target. The run used `~/.config/nvim/doxygen/Doxyfile.project`.
+- [x] Audit: each finding was read and named against a clause. The accepted findings are resolved. Rejected:
+  - Slice 2 finding 4 (a signal during the toolchain stage leaves the child running). A separate process group stops a row that reads the terminal.
+  - Slice 3 finding 4 (the byte cap can cut a UTF-8 character). The proposed `getPrefix` can lose a full chunk.
+  - Slice 5 finding 5 (the `releaseConfig` row). The plan orders the row.
+  - Slice 6 finding 2, main part (`JAM_DISABLE_VERSION_PRINTING`). It changes the locked test method.
+
+### Problems Solved
+- **JUCE is gone from `scout`.** No `juce::`, `JUCE_` or `JuceHeader.h` remains in `Source/`, `help/`, `cast/`, `project-info.md` and `CMakeLists.txt`.
+- **No regression against the JUCE binary.** The suite gives 31 pass, 0 fail on the unsigned Release and on the installed signed binary. The raw reports have the same tables, values and columns. Only measured times differ.
+- **An agent had to call `--help` to learn the manifest.** The description of `run` now declares the keys, the epoch sequence and one example.
+- **The kernel profile is equal.** `test/fixture/sample.md`: the top functions are the same, 0 records are dropped, and the median is 11,053 ms. The JUCE binary gave 10,778 ms, with a range from 10,750 to 11,184 ms.
+- **The macOS `Sampler` destructor could read without an end.** The thread reads until the buffer is empty. The session now stops before the thread. This changes the reason that the plan gave for the other order.
+- **A manifest that names itself as its samples file is destroyed**, because `scout` deletes the samples file before each epoch. Two fixtures had this defect. They now name separate files.
+- **The printed guide wrapped a key** (`baselin` / `e`). The table in `HELP.md` is narrower.
+
+### State for Continuation
+- Installed: signed and notarized `scout 0.0.1 (3c61f89)`. The hash is the commit before this sprint, because the build ran before the commit. The rollback binary is `jam/cli-backup/scout`.
+- Restart each MCP client, `caroline` included, to load the new `scout --mcp`. A running client keeps the old server process.
+- Version: `project-info.md:69` has `buildVersion` 0.1.0 and `versionString` is 0.0.1. `RELEASE.md` says v0.1.0, and the GitHub release is `v0.0.1`. ARCHITECT rules on it.
+- Debug suite: 28 pass, 3 fail with `SCOUT_STRIP_DEBUG_BANNER=1`. The three come from the Debug build: the banner uses part of the capped MCP output, `jam_ChildProcess_posix.cpp:120` asserts for a command that does not exist, and one debug log line comes before a message.
+- The Linux and Windows blocks are corrected by a read only. No build of this sprint compiled them. The Linux MCP lane needs a Linux form of `jam::StdioClient`.
+- An MCP cancel kills the direct child only (`jam_terminal/tty/native/jam_StdioClient_mac.cpp:126-142`). The measured command can continue. The owner is `jam`.
+- The longest wait of the macOS `Sampler` destructor (`stopTimeoutMilliseconds`, 60 s) was not measured.
+- The `jam` changes of this sprint in `jam_ConfigDocument.cpp` and `jam_Profiler.h` are not committed. A `scout` build needs them.
+- Never run a manifest in `test/fixture/` directly. `scout` deletes and writes files beside it. Use a copy.
+- `PLAN-sampling-gaps.md` is not started. Its citations name the JUCE form of the sources.
+
+### Debts Paid
+- None
+
+### Debts Deferred
+- None
 ## Sprint 7: MCP Server Mode (`scout --mcp`) ✅
 
 **Date:** 2026-11-22
@@ -309,223 +374,6 @@
 ### Debts Deferred
 - None
 
-## Sprint 3: Report Date — run date as front matter through the JAM markdown API ✅
-
-**Date:** 2026-10-29
-**Duration:** not recorded
-
-### Agents Participated
-- COUNSELOR — read the RFC, the scout report path and the JAM metadata-block path. Took the six rulings R1-R6 from ARCHITECT, then wrote and locked `PLAN-report-date.md`. Wrote each Engineer brief and validated each return with a Read. Fixed `jam_MarkdownWriter.cpp:586` (ambiguous `add`), filtered the audit into Amendment A, and wrote this log.
-- Pathfinder — read the scout pipeline (`ProfileReport`, `Processor`, `Benchmark`), the JAM metadata-block parse and write paths, `ConfigDocument`, `juce::Time` and the cast lexicons. Gave the git state for the commit message.
-- Engineer — Steps 1-5, the Step 6.1 build, the audit corrections (#1, #3, #5, #7, #11, #12a, #12d) and the Step 6.4 doxygen pass. Ran cast for `Id::date`.
-- Auditor — one sweep over Steps 1-5. It gave 14 findings. The dispositions are in `PLAN-report-date.md` Amendment A.
-
-### Files Modified (14 total)
-- **JAM**
-  - `jam_markdown/document/jam_MarkdownDocument.h:453-472` — new public `addProperties (const juce::NamedValueSet&)` and public static `getFirstProperty`. `:641` private `addProperties` takes the property set. `:647` new private `getMetadataBlock() const`. `:2075` new `BlockParser::addLines`. The `getVersion` prose now matches its body.
-  - `jam_markdown/document/jam_MarkdownDocument.cpp:355-377` — `build` calls `blocks.addLines (tokens)` and `addProperties (*block, getProperties (*block))`. `:1350-1380` both `addProperties` bodies. The private body asserts one-line, non-empty values. The public body asserts that no metadata block exists, and inserts the block as the first root child in the parse shape. `:1395-1428` `getMetadataBlock`, `getFirstProperty`, `getProperties() const` and `getVersion` read the block through the two new functions. `:896-904` `isEnabled (key)` does the same. `addPropertyLines` walks through `getFirstProperty`.
-  - `jam_markdown/document/jam_MarkdownBlockParser.cpp:2489-2515` — `addLines`: the token-to-line split, moved out of `build` (audit #12a).
-  - `jam_markdown/document/jam_MarkdownWriter.h:526-535` — `getMetadataBlockText` and its doxygen. The `getBlocks` brief names the new renderer.
-  - `jam_markdown/document/jam_MarkdownWriter.cpp:567-589` — `getMetadataBlockText` writes `---`, then `key: value` or `key:` + `- item` from the property elements, then `---`. `:1005-1006` the `metadataBlock` entry uses it (ruling R2).
-- **scout**
-  - `Source/Processor.cpp:92-95` — `writeReport` reads the clock once and passes `{ Id::date, "%d-%m-%Y %H:%M" }` to `ProfileReport::toFile` (rulings R3, R4, R5).
-  - `Source/Processor.h:88` — the `writeReport` doc names the `date` front matter.
-  - `Source/ProfileReport.h:9`, `:16-28` — `toFile` takes `properties`. The class and function docs name the front matter.
-  - `Source/ProfileReport.cpp:4`, `:11` — `document.addProperties (properties)` before the write.
-  - `cast/identifiers.md:44-45` — the `date` row. Cast regenerated `Source/generated/Identifiers.h:43` and `Source/generated/Generated.cpp:39`.
-  - `Source/HELP.md:104-105` — scout reads the baseline after the epochs, so a self-baseline compares with the previous run (ruling R6). `:114-115` — the report starts with front matter that holds `date` as `DD-MM-YYYY HH:MM`.
-  - `PLAN-report-date.md` (new) — the locked plan, rulings R1-R6, and Amendment A.
-
-### Alignment Check
-- [x] BLESSED principles followed
-  - S: scout writes no `---` text. JAM writes the block from its property elements (R1, R2).
-  - E: the date reaches `toFile` as a parameter. Preconditions use `jassert` at the owner.
-  - L: `build` went from 46 lines to 24.
-- [x] NAMES.md adhered: each new name comes from a family. `getMetadataBlockText` (from `getHtmlBlockText`), `addProperties` (overload), `addLines` (from `addLine`), `getFirstProperty` and `getMetadataBlock` (from `getProperties`, `isMetadataBlock`), `dateTimeFormat` (`jam/cast/markdown.md:48`). `date` is ARCHITECT's ruling R3.
-- [x] MANIFESTO.md principles applied
-- [x] Audit: each finding was read and named against a clause. Accepted findings are resolved. Each rejection cites the refuting read (Amendment A).
-- [x] Doxygen: 0 warnings for scout `Source/` and for `jam_MarkdownDocument.h` and `jam_MarkdownWriter.h`. The check ran through `~/.config/nvim/doxygen/Doxyfile.project` into the scratchpad. scout has no `doxygen` ninja target.
-
-### Problems Solved
-- **A report had no date of its own.** The report now starts with front matter that holds `date` as `DD-MM-YYYY HH:MM`. scout takes the date at report write.
-- **JAM read front matter but could not write it from data.** `MarkdownWriter` only echoed the parsed raw text. It now writes the block from the property elements. A public `addProperties` builds the block.
-- **`lines.add (Chars::tripleDash)` did not compile.** The call matched all four `jam::Strings::add` overloads (`jam_Strings.h:228`, `:239`, `:245`, `:251`). It now calls the `std::string_view` overload.
-- **The metadata-block search and the property walk appeared four and three times.** Each is now one function.
-
-### State for Continuation
-- Builds: the scout Release build with `-DCAST_SIGN=OFF` is clean. ARCHITECT has not run the new binary on a manifest. Check that the report starts with `---`, `date: …`, `---`, and that a report used as a baseline still reads back.
-- Every metadata block now writes from its property elements, parsed blocks included. A parsed line that is not `key: value`, `key:` or `- item` is not written back (`jam_MarkdownDocument.cpp:1330-1345`).
-- JAM types `29-10-2026 14:03` as text, not as a date (`jam_MarkdownDocument.cpp` `getPropertyType`, `dateCharacters` in `jam/cast/markdown.md:45`).
-- `scout/docs/xml` is regenerated with the new `toFile` signature and `dateTimeFormat` (git diff). `jam/docs/xml` shows no change in `git status`. Check it for `getMetadataBlockText`, `getFirstProperty`, `getMetadataBlock` and `addLines` before you rely on it.
-- The cast run rewrote `.project`: `CAST_COMMIT` `1e1ae90` → `2330495`, and `kind` → `type`.
-- The JAM working tree also holds uncommitted changes from outside this sprint: `jam_core/concurrency/jam_AsyncUpdater.*` and `jam_terminal/tty/` (`isRunning` removed). This log does not attribute them.
-- `~/.carol/skills/profile/SKILL.md` (report grammar, `:205-213`) does not mention the front matter. It was outside this sprint's file set.
-
-### Debts Paid
-- None
-
-### Debts Deferred
-- None
-
-## Sprint 2: Profiling — scout identical to cast, one command per profile ✅
-
-**Date:** 2026-10-28
-**Duration:** not recorded
-
-### Agents Participated
-- COUNSELOR — wrote and locked `PLAN-profiling.md` with Amendments A and B, wrote each Engineer brief and each trace spec, validated every return against CONTRACT, filtered the audit, wrote the doxygen run files, and wrote this log.
-- Pathfinder — read the cast sources, the nvim locator, the whatdbg launch handler and EVE. Ran the Step 7 CLI cases, the replay run, the live 100M run with `time seq`, the Step 12 attach probe, the Where-lane epoch, and the git status reads.
-- Engineer — implemented each step and each correction, ran the cast regenerations and the builds, and ran the doxygen and coverage runs.
-- Auditor — one sweep over Steps 1–13. Dispositions are in `PLAN-profiling.md` Amendment B.
-
-### Files Modified (by repository)
-- **scout**
-  - `Source/Main.cpp`: command line only, copied from cast. Banner, `--help`, `--version`, `not found`, `printError`, `Fine.` on a terminal, and the screen erase. An extra argument fails with `failFlagUnknown`. The exits are `EXIT_SUCCESS` and `EXIT_FAILURE`.
-  - `Source/Validator.h/.cpp` (new): `Validator : jam::ConfigValidator`. `addRules` adds the `toolchain` column rule (`failToolchainColumn`).
-  - `Source/Processor.h/.cpp` (new): `generate` validates, runs the `## toolchain` rows (`run`, `runToolchainRow`), then runs the epochs (`runEpochs`) and writes the report (`writeReport`). A missing baseline fails before the first epoch.
-  - `Source/Toolchain.h/.cpp` (new): a verbatim copy of cast's Toolchain (ruling *"Copy into scout"*).
-  - `Source/Help.h/.cpp`: cast's `printHelp (helpText)`, with `files::scoutHelp`.
-  - `Source/Benchmark.h/.cpp`: the `failCommand` and `not found` texts. Each row holds one sample for each epoch, and an absent row adds 0.
-  - `Source/ProfileReport.h/.cpp`: `getText` is replaced by `toFile`, through `jam::MarkdownWriter`, which creates the folder.
-  - `Source/Statistics.h`: documentation only.
-  - `Source/HELP.md`: the guide in cast's shape.
-  - `cast/text.md`, `cast/files.md`, `cast/banner.md` (new). `cast/identifiers.md`, `cast/spell.md`: cast's generated layout. `Source/generated/`: `Identifiers.cpp` deleted. `Generated.h/.cpp`, `Text.h`, `Files.h` and `HashMaps.h` are new.
-  - `project-info.md:261`, `:308`: the `macroRedefined` rows (`-Wno-macro-redefined`, `/wd4005`). `CMakeLists.txt` is regenerated.
-  - `PLAN-live-measurement.md`, `PLAN-mermaid-writer.md` deleted. `CLAUDE.md` lost their rows. `PLAN-profiling.md` is new.
-  - `docs/` (new): the project doxygen XML.
-- **JAM**
-  - `jam_subprocess/subprocess/jam_ChildProcess.h` and `native/jam_ChildProcess_posix.cpp`, `native/jam_ChildProcess_windows.cpp` (new): a native launch with a working folder for the child only. POSIX uses fork, `chdir` and `execvp`. Windows uses `CreateProcessW` with `lpCurrentDirectory`. A child that a signal killed reports 128 plus the signal number (`getExitStatus`).
-  - `jam_subprocess/subprocess/jam_Subprocess.h/.cpp`: the Worker uses `jam::ChildProcess`. `setAsCurrentWorkingDirectory` is gone.
-  - `jam_subprocess/jam_subprocess.h/.cpp`: the platform includes.
-- **CAROL** (`~/.carol`)
-  - `skills/profile/SKILL.md`: one command, the exit table, `## toolchain`, the lanes, and `## Limits` with the live-run numbers.
-  - `skills/trace/epoch.lua`, `skills/trace/sample` (new): the scout epoch adapter and its wrapper. They write the `## SAMPLE` and `## RUN` tables last.
-  - `skills/trace/sample.lua`, `driver.lua`, `SKILL.md`: `.json` goes to `Driver.main` and `.md` goes to `Epoch.main`. `kind` is renamed to `type`. `Driver.reportSpecErrors` is shared. The `-g` note is updated.
-- **nvim** (`~/.config`)
-  - `nvim/lua/core/project/cast.lua`, `core/project.lua`: the benchmark compile databases (`benchmark/*.md`) win for clangd.
-  - `nvim/lua/core/build.lua`, `nvim/lua/dap/launch.lua`: `kind` is renamed to `type`.
-- **EVE**
-  - `benchmark/live-report.md`, `live-samples.md`, `replay-report.md`, `replay-samples.md`: rewritten by the Step 8 and Step 10 runs.
-
-### Alignment Check
-- [x] BLESSED principles followed
-  - scout reaps each child before it reads the exit code. The child gets its working folder without a change to the parent's folder.
-  - The command line, Validator, Processor and Toolchain each trace to a cast sibling (ruling 2).
-- [x] NAMES.md adhered: each new name comes from a cast or JAM family. `kind` is renamed to `type` (Rule 6).
-- [x] MANIFESTO.md principles applied
-- [x] Audit: each finding was read and named against a clause. The accepted findings are resolved, and the rejections cite the refuting read (`PLAN-profiling.md` Amendment B).
-- [x] Doxygen: the scout project build gives 0 warnings. A coverage run (`EXTRACT_ALL = NO`, `WARN_IF_UNDOCUMENTED`, `WARN_NO_PARAMDOC`) gives 0 warnings for scout. For `jam_subprocess` it gives 0 warnings in headers. The 28 remaining warnings are members defined in `.cpp` files, and CODING.md forbids doxygen there.
-
-### Problems Solved
-- **The profile needed several hand-run commands.** `scout <absolute-manifest-path>` now runs the manifest's `## toolchain` rows, then the epochs, then the report.
-- **The scout command line differed from cast's.** It is now cast's command line, with scout's texts.
-- **Sample keys lost characters in markdown.** `_` became emphasis: `-_NSApplication_run_` read back as `-NSApplicationrun`. The key alphabet is now `[A-Za-z0-9:-]`.
-- **A signal-killed child reported exit 0.** It now reports 128 plus the signal number.
-- **`jam::Subprocess` changed the parent's working folder.** The native launch sets the folder in the child only.
-- **Banner rows lost a leading space.** A CommonMark code span strips one space at each end when both ends hold a space. The trailing spaces of `highVoltage` and `star` were removed (`cast/banner.md:14`, `:17`).
-- **A doxygen tag error at `Main.cpp:118`.** The period inside `` `scout: Fine.` `` ended the auto brief. The literal moved to the detail.
-
-### State for Continuation
-- Builds: scout `--no-sign` is clean. Check `Builds/Release/scout_artefacts/Release/scout --version`.
-- The Windows file `jam_ChildProcess_windows.cpp` has not been built. Build it on a Windows machine before relying on it.
-- tit has no project-info toolchain and has not been built against the new `jam::Subprocess`.
-- `scout-banner.sh` stays at the scout root.
-- Uncommitted work from before this sprint is in the same working trees (`~/.carol/HANDOFF-profiling.md:22-24`, `:57-68`):
-  - `~/.carol`: `CAROL.md`, `agents/oracle.md`, `commands/goplan.md`, `commands/handoff.md`, `commands/rfc.md`, `skills/rfc-writer/`, `skills/handoff-writer/`, `skills/plan-writer/`.
-  - EVE: `project-info.md`, `benchmark/live.md`, `benchmark/replay.md`.
-- `~/.carol/skills/trace/trace.lua` is modified in the working tree. This log does not attribute it.
-- Uncommitted: scout, JAM, EVE, `~/.carol` and `~/.config`.
-
-### Debts Paid
-- None
-
-### Debts Deferred
-- None
-
----
-
-## Sprint 1: Live measurement — scout as the universal runner and statistics lane ✅
-
-**Date:** 2026-10-28
-**Duration:** not recorded
-
-### Agents Participated
-- COUNSELOR — planned (`PLAN-live-measurement.md`, `PLAN-mermaid-writer.md`), wrote each Engineer brief, validated every return against CONTRACT, filtered the audit, and wrote the plan amendments and this log.
-- Pathfinder — read the profiler consumers, the Mermaid parser and writer pattern, and the Document API. Ran the `forkpty` fd probes and the process checks.
-- Engineer — implemented every step and correction. Ran the KANJUT syncs, the builds and the scout runs under the watchdogs, and the documentation pass.
-- Auditor — one sweep over both plans: 45 findings.
-
-### Files Modified (by repository)
-- **scout**
-  - `Source/Main.cpp`: the manifest flow (`runManifest`, `runEpochs`, `writeReport`). The baseline goes into `getProfiles`, and `getText` only renders.
-  - `Source/Benchmark.h/.cpp` (new): runs the command once per epoch through `jam::Subprocess` (`runEpoch`, `runCommand`), times the epoch and reads `getrusage`. Reads the samples file (`addEpoch`, `addRows`) and merges the `bins` of all epochs (`addBins`).
-  - `Source/ProfileReport.h/.cpp` (new): each zone is complete at creation, with one `Statistics`, the percentile, and the baseline comparison. Charts come through `jam::MermaidDiagram::toDocument` and `jam::MermaidWriter`: one median chart per unit, one distribution chart per `_CALLS` zone.
-  - `Source/Statistics.h/.cpp` (new): weighted statistics over (value, count): median, p99.9, error percent, min, max, Mann-Whitney. Built from samples (count 1) or from profiler bins (bin centre).
-  - `cast/identifiers.md`, `project-info.md`: the run vocabulary. `jam_subprocess` added, `jam_unit_test` removed.
-  - `Source/HELP.md`, `CLAUDE.md`: the manifest, the report and the samples-file format.
-  - `PLAN-live-measurement.md` (Amendments A–C, E), `PLAN-mermaid-writer.md` (Amendment D).
-  - Deleted: `Source/TerminalBenchmark.*`, `Source/TerminalMemoryTTY.*` (moved to EVE), `eve.md`, `eve-report.md`.
-- **JAM**
-  - `jam_profiler/profiler/jam_Profiler.h/.cpp`: each zone owns `numBins` log bins (64 per octave, 40 octaves) and a tick sum. `drain` adds 1 to one bin. `writeSamples` writes constant-size rows. Also `dropped`, `callsPerEpoch`, `getBinNanoseconds (double)` and `calls` as `int`.
-  - `jam_profiler/jam_profiler.h/.cpp`, `cast/profiler.md`, `cast/spell.md`, `user-modules-info.md`: the profiler vocabulary (`bins`, `buildType`, `calls`, `dropped`, `manifest`, `run`, `samples`). `jam_unit_test` deleted.
-  - `jam_mermaid_diagram/diagram/jam_MermaidDiagram.h/.cpp`: `toDocument (ValueTree)`, `addProperties`, `addProperty`. This is the inverse of `parse`, with labels as spans over `addSource` text.
-  - `jam_mermaid_diagram/diagram/jam_MermaidWriter.h/.cpp` (new): `MermaidWriter : Document::Writer`. It renders an xychart document as Mermaid source in fixed notation, with `max_digits10` places.
-  - `jam_mermaid_diagram/jam_mermaid_diagram.h/.cpp`: the writer submodule.
-  - `jam_subprocess/subprocess/jam_Subprocess.h/.cpp`:
-    - It reaps the child before the exit code is read.
-    - `terminate` gates on the worker thread, not on `waitpid` from the caller.
-    - `~Subprocess` is defaulted, `launch` asserts there is no worker, and `appendWithCap` has 2 branches.
-  - `jam_terminal/processor/jam_TerminalProcessor.h/.cpp`: the `shellExited` event, the `terminalRead` zone in a private `read`.
-  - `jam_terminal/tty/native/jam_TerminalTTY_posix.h/.cpp`:
-    - `open` uses `forkpty`.
-    - `runChildProcess`, `setEnvironment`, `runLoginShell` and `getLoginCommand` are split out.
-    - The tokens are unquoted for the direct `execvp`, and the `ttyBytesReady` zone is added.
-  - `cast/terminal.md`: `terminalRead`, `ttyBytesReady`.
-- **KANJUT** (`kuassa/user_modules`): mirror through `cast --sync`. `kuassa_unit_test` deleted. `user-modules-info.md` and `spell.md` hand-mirrored.
-- **EVE**
-  - `Source/EVEProcessor.h/.cpp`: the `deviceClock` zone. In the profile standalone build, the destructor stops the device, drains, and writes the samples.
-  - `Source/EVETerminalProcessor.h/.cpp`:
-    - The profile run reads its `## profiler` table and quits on `shellExited`.
-    - There is one message-thread drain per frame, plus `getManifestFile`.
-    - `createTTY` takes the replay TTY under `EVE_USING_REPLAY`.
-  - `Source/ShellIntegration.h/.cpp` (new): the shell integration setup, split out of `EVETerminalProcessor`.
-  - `Source/TerminalMemoryTTY.h/.cpp` (moved from scout): records once, then replays from memory.
-  - `cast/identifiers.md`, `layout/parameters.md`, `project-info.md`: the replay toolchain row, `eveUsingReplay`, the vocabulary and the source rows.
-  - `benchmark/live.md`, `benchmark/replay.md`: the manifests.
-
-### Alignment Check
-- [x] BLESSED principles followed
-  - The profiler transit holds constant-size bins: 0 per-call copies, 0 growing arrays.
-  - Each zone is complete at creation.
-  - The Mermaid grammar has one owner, in JAM, in both directions.
-- [x] NAMES.md adhered: every new name comes from a cited family (`bins`, `octave`, `MermaidWriter`, `toDocument`, `ShellIntegration`, `getLoginCommand`).
-- [x] MANIFESTO.md principles applied
-- [x] Audit: 45 findings.
-  - Each finding was validated by a read, then fixed or rejected with a citation.
-  - The rejections are 2, 3, 4, 7 (the MANIFESTO part), 9, 14, 15, 16, 21, 24 (the D part), 26, 30, 32 (the id part), 34, 35, 36, 38 (the file size), 39, 40, 42, 43, and 44 (`addReadSource`, int narrowing, `clock (0)`).
-  - 3 was first accepted, then rejected after the double-consumer evidence. 40 was first accepted, then rejected after the build evidence.
-
-### Problems Solved
-- **Live run stalled at shutdown.** `writeSamples` rendered every call (about 420,000 per zone at 1M lines) through the markdown writer. The profiler now folds each call into fixed log bins, and the live 100M run completes: 11 epochs, 738 s, median epoch 67 s.
-- **`calls` read as 0.** `ConfigDocument` writes an `int64` var as a hex colour (`jam_ConfigDocument.cpp:141`, `:169-171`). `calls` is now `int`.
-- **Hand-built Mermaid text in scout.** The new JAM `MermaidWriter` with `MermaidDiagram::toDocument` writes the charts. The output uses fixed notation, because the Mermaid lexer reads no exponent (`jam_MermaidDiagram.cpp:912-938`).
-- **Octave labels 129, 257.** `getBinNanoseconds` returned bin centres. It now maps a position, and each caller chooses the centre or the edge.
-- **Empty zone key in the report.** The drain had moved to `onProcessRequest`, which runs on two threads (the message thread and the `AsyncUpdater` queue, `jam_AsyncUpdater.h:18-20`). The drain is back in the message-thread view getter, the single consumer.
-- **Race on the child's exit code.** `Subprocess::terminate` read `waitpid` from the caller's thread (`juce_SharedCode_posix.h:1176-1194`). It now gates on the worker thread state.
-- **Linux argument bug.** Quoted tokens reached `execvp` with their quote characters. The tokens are now unquoted.
-- **Hand-rolled PTY setup.** `forkpty` replaces openpty, fork, setsid, TIOCSCTTY, dup2 and the slave close. A probe confirmed the master is closed in the child.
-
-### State for Continuation
-- Builds: scout `--no-sign`, EVE `--profile` and `--replay`, and cast `--no-sign` are clean. The JAM doxygen gives 0 warnings (`docs/warn.JAM.txt` is 0 bytes). The KANJUT sync is clean: the second run writes nothing.
-- `eve/benchmark/live-report.md`, `replay-report.md`: the latest runs. Live: 11 epochs, `real` 740 s.
-- `dropped` in the live run is about 4.4M of 90M calls per zone (`live-samples.md`). The rings (`defaultCapacity` 65536 per thread) overflow between per-frame drains. The report shows the loss, per the R10 ruling *"Report the drop count"*.
-- Uncommitted: scout, JAM, EVE and KANJUT working trees.
-
-### Debts Paid
-- None
-
-### Debts Deferred
-- None
 
 ---
 

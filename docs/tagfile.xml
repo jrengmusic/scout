@@ -6,6 +6,7 @@
     <filename>_benchmark_8cpp.html</filename>
     <includes id="_benchmark_8h" name="Benchmark.h" local="yes" import="no" module="no" objc="no">Benchmark.h</includes>
     <includes id="_sampler_8h" name="Sampler.h" local="yes" import="no" module="no" objc="no">Sampler.h</includes>
+    <includes id="_toolchain_8h" name="Toolchain.h" local="yes" import="no" module="no" objc="no">Toolchain.h</includes>
     <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">generated/Generated.h</includes>
     <includes id="_profile_report_8h" name="ProfileReport.h" local="yes" import="no" module="no" objc="no">ProfileReport.h</includes>
     <member kind="function" static="yes">
@@ -26,12 +27,16 @@
     <name>Files.h</name>
     <path>generated/</path>
     <filename>_files_8h.html</filename>
+    <namespace>files</namespace>
   </compound>
   <compound kind="file">
     <name>Generated.cpp</name>
     <path>generated/</path>
     <filename>_generated_8cpp.html</filename>
     <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">Generated.h</includes>
+    <namespace>Id</namespace>
+    <namespace>files</namespace>
+    <namespace>map</namespace>
   </compound>
   <compound kind="file">
     <name>Generated.h</name>
@@ -47,11 +52,13 @@
     <name>HashMaps.h</name>
     <path>generated/</path>
     <filename>_hash_maps_8h.html</filename>
+    <namespace>map</namespace>
   </compound>
   <compound kind="file">
     <name>Identifiers.h</name>
     <path>generated/</path>
     <filename>_identifiers_8h.html</filename>
+    <namespace>Id</namespace>
   </compound>
   <compound kind="file">
     <name>ProjectInfo.h</name>
@@ -64,6 +71,7 @@
     <path>generated/</path>
     <filename>_text_8h.html</filename>
     <class kind="struct">text::Diagnostics</class>
+    <namespace>text</namespace>
   </compound>
   <compound kind="file">
     <name>Main.cpp</name>
@@ -83,56 +91,35 @@
       <type>static void</type>
       <name>printError</name>
       <anchorfile>_main_8cpp.html</anchorfile>
-      <anchor>a22583549a7d6409f6524a9c73261ba2d</anchor>
-      <arglist>(const juce::String &amp;message)</arglist>
+      <anchor>aa3c7f4b0f9ab46195b14902f4fae9fba</anchor>
+      <arglist>(std::string_view message)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static const juce::String &amp;</type>
-      <name>getVersionFlag</name>
+      <type>static jam::Strings</type>
+      <name>getCommandLineArguments</name>
       <anchorfile>_main_8cpp.html</anchorfile>
-      <anchor>a99fc9c1dfb80bb56c96c411ab9b24313</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static const juce::String &amp;</type>
-      <name>getHelpFlag</name>
-      <anchorfile>_main_8cpp.html</anchorfile>
-      <anchor>ab90618bcc38cb8962e80a5a729a611b1</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static const juce::String &amp;</type>
-      <name>getMcpFlag</name>
-      <anchorfile>_main_8cpp.html</anchorfile>
-      <anchor>a01f0a17356594162023772c5302b3466</anchor>
-      <arglist>()</arglist>
+      <anchor>a015aad5e1c839f93fa89b5abbd1cadf6</anchor>
+      <arglist>(int, char *[])</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static bool</type>
-      <name>isVersion</name>
+      <name>hasOption</name>
       <anchorfile>_main_8cpp.html</anchorfile>
-      <anchor>a03053d92e25bc6f705c27356cd39d228</anchor>
-      <arglist>(int argc, char *argv[])</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static bool</type>
-      <name>isHelp</name>
-      <anchorfile>_main_8cpp.html</anchorfile>
-      <anchor>a6336581d1e8cbdb8df62474ac9e3fdbb</anchor>
-      <arglist>(int argc, char *argv[])</arglist>
+      <anchor>af5ab42986bd63a9e5bfcb271b7435e41</anchor>
+      <arglist>(const jam::Strings &amp;arguments, const jam::Identifier &amp;option)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static bool</type>
       <name>isMcp</name>
       <anchorfile>_main_8cpp.html</anchorfile>
-      <anchor>a47e046c3d4a1a7bd718544de6da50726</anchor>
-      <arglist>(int argc, char *argv[])</arglist>
+      <anchor>a689d3d8b2e0924b5dd5be6c7d30c424c</anchor>
+      <arglist>(const jam::Strings &amp;arguments)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::JUCEApplicationBase *</type>
+      <type>static std::unique_ptr&lt; jam::ApplicationBase &gt;</type>
       <name>createToolServer</name>
       <anchorfile>_main_8cpp.html</anchorfile>
-      <anchor>a16fa16977fc9ba47db25e3fe2a82021e</anchor>
+      <anchor>a9d1356d32a057f101cf08f52929b40f9</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function" static="yes">
@@ -174,29 +161,29 @@
       <type>static int</type>
       <name>runDocument</name>
       <anchorfile>_main_8cpp.html</anchorfile>
-      <anchor>a739f5ce0b26b14496e6eba6d9cb92356</anchor>
-      <arglist>(const juce::File &amp;documentFile)</arglist>
+      <anchor>a8a8f7608c03eeca74771e92836839137</anchor>
+      <arglist>(const jam::File &amp;documentFile)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static int</type>
       <name>runDocumentNotFound</name>
       <anchorfile>_main_8cpp.html</anchorfile>
-      <anchor>a4787e2058107a19104111d385324e45b</anchor>
-      <arglist>(const juce::File &amp;documentFile)</arglist>
+      <anchor>a4be29f37813a9d72694eeecec9587deb</anchor>
+      <arglist>(const jam::File &amp;documentFile)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::File</type>
+      <type>static jam::File</type>
       <name>getDocumentFile</name>
       <anchorfile>_main_8cpp.html</anchorfile>
-      <anchor>af6dc96d8ea3eaa82f12e5f8dc0dac218</anchor>
-      <arglist>(char *argv[])</arglist>
+      <anchor>acc986865a4df7064721277614db6bbf5</anchor>
+      <arglist>(const jam::Strings &amp;arguments)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static int</type>
       <name>runCommandLine</name>
       <anchorfile>_main_8cpp.html</anchorfile>
-      <anchor>a52f1af656d9670faf7049108bef951b9</anchor>
-      <arglist>(int argc, char *argv[])</arglist>
+      <anchor>ad83f9b788fadd45543813d610ccf37af</anchor>
+      <arglist>(const jam::Strings &amp;arguments, const char *programPath)</arglist>
     </member>
     <member kind="function">
       <type>int</type>
@@ -240,11 +227,11 @@
     <filename>_processor_8cpp.html</filename>
     <includes id="_processor_8h" name="Processor.h" local="yes" import="no" module="no" objc="no">Processor.h</includes>
     <member kind="function" static="yes">
-      <type>static juce::ValueTree</type>
+      <type>static jam::Properties</type>
       <name>getBaseline</name>
       <anchorfile>_processor_8cpp.html</anchorfile>
-      <anchor>a75659085307119553a8c6b4fd6ba0ac4</anchor>
-      <arglist>(const juce::File &amp;baselineFile)</arglist>
+      <anchor>abb43532558256d280ecd8cdc344b5910</anchor>
+      <arglist>(const jam::File &amp;baselineFile)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -285,25 +272,25 @@
       <arglist>(int intervalMs)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::Result</type>
+      <type>static jam::Result</type>
       <name>setKernelValue</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a4eabed153a2a0e1287b4da32b92a2553</anchor>
+      <anchor>ac134c0d4e771747b7dcc0aa2bf2797b2</anchor>
       <arglist>(const char *name, const void *value, size_t size)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::Result</type>
+      <type>static jam::Result</type>
       <name>setKernelValue</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>ac3af7a124b2551881d08b1ed6319b056</anchor>
+      <anchor>a06dc559ea621b3b9cba5d5b8804ddf2f</anchor>
       <arglist>(const char *name, int value)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::Result</type>
+      <type>static jam::Result</type>
       <name>setKernelValue</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>aaa310ba6458201775f679ffb7165bc6d</anchor>
-      <arglist>(const char *name, std::initializer_list&lt; juce::uint64 &gt; values)</arglist>
+      <anchor>a09227187fe65650a1a1c54a3c883905a</anchor>
+      <arglist>(const char *name, std::initializer_list&lt; uint64_t &gt; values)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static int</type>
@@ -313,52 +300,52 @@
       <arglist>(const char *name)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::Result</type>
+      <type>static jam::Result</type>
       <name>setKdebugValue</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a6f2b15a15c50f1e873ffd7c01c613bea</anchor>
+      <anchor>a63f1fda416dac5f18fd0521c5965e6c6</anchor>
       <arglist>(int operation, int value)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::Result</type>
+      <type>static jam::Result</type>
       <name>setTypeFilter</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a3aec3631c5bb7d7943a9c18f98dbc253</anchor>
+      <anchor>a79fefbc07b4fca4b51f6efb40971af84</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::Result</type>
+      <type>static jam::Result</type>
       <name>setSchedulerFilter</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>ae4c0a549f438fc740ce89f8d21ca6f2f</anchor>
+      <anchor>a4e2f77d73b63b3a89bc04fc307ade47d</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::Result</type>
+      <type>static jam::Result</type>
       <name>setActionValues</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a972b0679d7f804a21e25e2328e400993</anchor>
+      <anchor>aa99f8a5bd2b5958e3453279197331306</anchor>
       <arglist>(int stackDepth)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::uint64</type>
+      <type>static uint64_t</type>
       <name>getTimerTicks</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>af2adfed559dd05d21b37c72b44077c45</anchor>
+      <anchor>af8ec3bbf036d612dba44241c9e7460b3</anchor>
       <arglist>(int intervalMs)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::Result</type>
+      <type>static jam::Result</type>
       <name>startSession</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a8896fdd24564457f248e972f7f0cb257</anchor>
+      <anchor>a1839e25594ca1f4bc383f3849ed08bf8</anchor>
       <arglist>(int intervalMs, int stackDepth)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::Result</type>
+      <type>static jam::Result</type>
       <name>stopSession</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>ab0ed5db778141c715359dbcf2f31d1a7</anchor>
+      <anchor>a0dcc560e19a4babc18a57524369aeef4</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function" static="yes">
@@ -369,18 +356,18 @@
       <arglist>(int processId, int ancestorId)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static const juce::Identifier &amp;</type>
+      <type>static const jam::Identifier &amp;</type>
       <name>getActionTable</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a4dd0c2d2ea14e3f4ebca6fc0e586054f</anchor>
-      <arglist>(juce::uint64 action)</arglist>
+      <anchor>a0c0b92aa0b1d74d243aba32af663eee5</anchor>
+      <arglist>(uint64_t action)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static perf_event_attr</type>
       <name>getEventAttributes</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a8f87a394d85308c394da32afedaf4428</anchor>
-      <arglist>(juce::uint32 type, juce::uint64 config, juce::uint64 period, int stackDepth)</arglist>
+      <anchor>a1c39c479ecea1c228686def58f60ed63</anchor>
+      <arglist>(uint32_t type, uint64_t config, uint64_t period, int stackDepth)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static perf_event_attr</type>
@@ -390,18 +377,18 @@
       <arglist>(int intervalMs, int stackDepth)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::File</type>
+      <type>static jam::File</type>
       <name>getSwitchIdFile</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a35091e202cad2e78f4c422680c8d3ac8</anchor>
+      <anchor>ac4af0631bc5d4cec3451dec871ca8e59</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static perf_event_attr</type>
       <name>getSwitchAttributes</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>af359e6a00a0aa031429cc1376dce3ad0</anchor>
-      <arglist>(const juce::File &amp;switchIdFile, int stackDepth)</arglist>
+      <anchor>a3dacf58b39d89729b6090dbe474e4569</anchor>
+      <arglist>(const jam::File &amp;switchIdFile, int stackDepth)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static int</type>
@@ -425,39 +412,88 @@
       <arglist>(int event)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::uint64</type>
+      <type>static uint64_t</type>
       <name>getHead</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>ad938b64cbd675222d4fc77fa46b72a05</anchor>
+      <anchor>ab43a8e0f68733a2dad2468d3bddb3430</anchor>
       <arglist>(const void *ring)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::uint64</type>
+      <type>static uint64_t</type>
       <name>getTail</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a4158933959dea538ff09dc7b911820f2</anchor>
+      <anchor>aed1d55cb644d0f967f805aaa61706735</anchor>
       <arglist>(const void *ring)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static void</type>
       <name>setTail</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a0c153d095cd34eb163f886aa8baae9f1</anchor>
-      <arglist>(void *ring, juce::uint64 position)</arglist>
+      <anchor>a0aec58b4ae2d0e0c1895bbbdce9d5c21</anchor>
+      <arglist>(void *ring, uint64_t position)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static perf_event_header</type>
-      <name>getHeader</name>
+      <type>static Value</type>
+      <name>getRecordValue</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a218ecc09d2ee73b3a32c6ae18ad33bae</anchor>
-      <arglist>(const void *ring, juce::uint64 position)</arglist>
+      <anchor>ae2f19c9385d7883ffb735329ea51923c</anchor>
+      <arglist>(const void *ring, uint64_t position)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::uint64</type>
-      <name>getWord</name>
+      <type>static constexpr uint64_t</type>
+      <name>getEventKey</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a2bea1eaa54c073588149c245378a98de</anchor>
-      <arglist>(const void *ring, juce::uint64 position)</arglist>
+      <anchor>abd4fa3b73ca318e177f2efd610fa38e0</anchor>
+      <arglist>(uint32_t providerData, uint8_t opcode) noexcept</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static jam::MemoryBlock</type>
+      <name>getPropertyData</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a4017f8c44c2dacd7b4f5534c71f1fcd7</anchor>
+      <arglist>(const EVENT_RECORD &amp;record, const wchar_t *propertyName)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static uint64_t</type>
+      <name>getPropertyValue</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>add9db1d2b44bc619f94803f3aebb5eb8</anchor>
+      <arglist>(const EVENT_RECORD &amp;record, const wchar_t *propertyName)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static jam::String</type>
+      <name>getPropertyText</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a86ba5b9c60cd3581389f5fe2ccd9bd4d</anchor>
+      <arglist>(const EVENT_RECORD &amp;record, const wchar_t *propertyName)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static jam::Result</type>
+      <name>setPrivilege</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>aed3abcd40f2b2647064f56574edc1a05</anchor>
+      <arglist>(LPCTSTR privilegeName)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static jam::MemoryBlock</type>
+      <name>getSessionProperties</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a3300e95a16d3221e81a6f1c3674caed9</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static jam::Result</type>
+      <name>setProfileInterval</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>aece65ae78e926d393ca4d1818d748a9d</anchor>
+      <arglist>(int intervalMs)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static jam::Result</type>
+      <name>setStackWalk</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a95f96ee4f0853f6effdfbbffbed0ce72</anchor>
+      <arglist>(TRACEHANDLE sessionHandle)</arglist>
     </member>
     <member kind="variable" static="yes">
       <type>static constexpr int</type>
@@ -488,17 +524,17 @@
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr juce::uint64</type>
+      <type>static constexpr uint64_t</type>
       <name>timerAction</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a07df8a04b63a2ca84a647e04e805e1f3</anchor>
+      <anchor>a5f906e2b69cb47f4ead3e1190a7ad474</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr juce::uint64</type>
+      <type>static constexpr uint64_t</type>
       <name>switchAction</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a39929f2531d02b49c28241b50c0e49f6</anchor>
+      <anchor>a91b361f9e3438eade3d1efded5b250bf</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
@@ -530,10 +566,10 @@
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr juce::uint64</type>
+      <type>static constexpr uint64_t</type>
       <name>userPendFlag</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>abe2fecdda84e03cf162827e025602f01</anchor>
+      <anchor>a951ff08fb1b9cd6772ffc8a45a8d45e3</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
@@ -565,66 +601,80 @@
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr juce::uint32</type>
+      <type>static constexpr const char *</type>
+      <name>kperfResetName</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>ade65a088a86f0f35ad30e01f5b94373b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *</type>
+      <name>kperfSamplingName</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>afd2e97cbee1b09fb738f78f11134f336</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr uint32_t</type>
       <name>sampleStartEvent</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>aa04ae0bbf701fe14df504894f7bb8023</anchor>
+      <anchor>a5adbe2086ea5fde06aa22aeaacf1f0c9</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr juce::uint32</type>
+      <type>static constexpr uint32_t</type>
       <name>sampleEndEvent</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a62b47731b5fe650cdaaa1e97ec7219b8</anchor>
+      <anchor>ae9cf446dbd801a779f8fa33d89ab90b1</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr juce::uint32</type>
+      <type>static constexpr uint32_t</type>
       <name>threadInfoEvent</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a303f096f59b97743fc704ccdf4ca8952</anchor>
+      <anchor>ae42cadd3fa8bec84eff2bb11a58c2163</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr juce::uint32</type>
+      <type>static constexpr uint32_t</type>
       <name>kernelHeaderEvent</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>aaf2c224edf43164b6c5fbe0f857bf758</anchor>
+      <anchor>aa787f129d87343b289547f6d6e6dc2b9</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr juce::uint32</type>
+      <type>static constexpr uint32_t</type>
       <name>kernelFramesEvent</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a091d6cba2f3ecb836d0fca41083588b0</anchor>
+      <anchor>ab27cdad08f10787daa97d4a09372cf11</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr juce::uint32</type>
+      <type>static constexpr uint32_t</type>
       <name>userHeaderEvent</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a70917d118e90dd2f3f4577a417969d20</anchor>
+      <anchor>a2cfb35ee98707edd4c0699bcf6efbb5a</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr juce::uint32</type>
+      <type>static constexpr uint32_t</type>
       <name>userFramesEvent</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a70aee0fb453a81dc647647fe1eaf9765</anchor>
+      <anchor>ad0a51713b8ac128c54d90d3b8b0736a9</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr juce::uint32</type>
+      <type>static constexpr uint32_t</type>
       <name>schedulerEvent</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>af4dee88ad9cb701292850780a07ab76e</anchor>
+      <anchor>ad01d0d0fb9ef8b63eaccdb3b0963e1b3</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr juce::uint32</type>
+      <type>static constexpr uint32_t</type>
       <name>lostEventsEvent</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a2be767ba38171cc9d381b20098b51b05</anchor>
+      <anchor>ac0a4d5581d10f2b78c0048e2adb11d10</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
@@ -670,24 +720,24 @@
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr juce::uint64</type>
+      <type>static constexpr uint64_t</type>
       <name>threadInfoSampler</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>a8e178e1d3ac3aeae5c4e08599c825834</anchor>
+      <anchor>a136a7443cbf2a68cc194d88e16e70064</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr juce::uint64</type>
+      <type>static constexpr uint64_t</type>
       <name>kernelStackSampler</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>aaff1fc32726473d8ec0c7ae9d278196a</anchor>
+      <anchor>aac9ec33452c6fa8284aae4f4e1999d12</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr juce::uint64</type>
+      <type>static constexpr uint64_t</type>
       <name>userStackSampler</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>ab53640ecbcd2394d6b7f17df2513b457</anchor>
+      <anchor>af7110a46d8d99f07df906fca472c4f7d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
@@ -698,10 +748,10 @@
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static constexpr juce::int64</type>
+      <type>static constexpr int64_t</type>
       <name>debugidFilterType</name>
       <anchorfile>_sampler_8cpp.html</anchorfile>
-      <anchor>ad7600a9a7e7343ee905f0845d0500124</anchor>
+      <anchor>ac5975f416dd5024453b6ea59a886771d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
@@ -746,6 +796,209 @@
       <anchor>ab22a68c962b1dedabcf4afc32bc9d088</anchor>
       <arglist></arglist>
     </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr int</type>
+      <name>timestampSlot</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a1e68ca419bc9d1a573d40f84144a9f0b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr int</type>
+      <name>eventSlot</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a4ca8718acecac885801cc67785b49265</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr int</type>
+      <name>stackHeaderBytes</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a5c6942be0503dfbb92d43d45163684fc</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr int</type>
+      <name>kernelAddressBit</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a97f790a58725be71ab24b83adf544b5e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr int</type>
+      <name>bufferSizeKilobytes</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a7aa50c212855aeca6aeb4119d65cac19</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr int</type>
+      <name>minimumBuffersPerCpu</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a4a73edbb3215943b9175c12292ce63bb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr int</type>
+      <name>maximumBuffersPerCpu</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a1c7d6de8c2a764bd04c59b069f1db661</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr int</type>
+      <name>flushTimerSeconds</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>afa89f7c376a1cc3c343c1530683e9c9d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr int</type>
+      <name>hundredNanosecondsPerMillisecond</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a1c2b4fe792e8b852fd59b69a02d03f86</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const wchar_t *</type>
+      <name>processIdName</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>ab705e549e14ddfb64306888507490862</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *</type>
+      <name>controlTraceName</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a208b8f304f77ddfd0db4e8c1be521eec</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *</type>
+      <name>traceSetInformationName</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a6ab80919d81b66029d0c7064e360cb40</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr GUID</type>
+      <name>threadGuid</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a1596944e7ace63c5eb4744dd1425278d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr GUID</type>
+      <name>perfInfoGuid</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>ad129fa1e17071d524dfba2f3cbdec1d8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr uint32_t</type>
+      <name>threadProvider</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>ad2cd1dddce5d2be6826312403a167572</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr uint32_t</type>
+      <name>perfInfoProvider</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a5eaf799103071991c2b0bf261c1e137e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr uint32_t</type>
+      <name>stackWalkProvider</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a1c29b104068121bd375eadabf9a43983</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr uint32_t</type>
+      <name>processProvider</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>ae0a596fe530080f335799a65bfd6d215</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr uint32_t</type>
+      <name>imageProvider</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a75718be503ec34d18ccc9f4dd4ba60d3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr uint8_t</type>
+      <name>cswitchOpcode</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a01429ea8e2dc40909ad3e6235753377f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr uint8_t</type>
+      <name>sampledProfileOpcode</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a7b2a4e0fe20f3f28ab0fec1b1b40b5af</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr uint8_t</type>
+      <name>stackWalkOpcode</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a28cba44537ae9cb1ca192eff4b297c63</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr uint8_t</type>
+      <name>processStartOpcode</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>af1a6f5fdce83f9385b907c5734ba9ce4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr uint8_t</type>
+      <name>imageLoadOpcode</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a4a346b28c532917f54fa0e3c24c4c428</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr uint64_t</type>
+      <name>cswitchEvent</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a5a7ee1d97308816af8b8be00a9df6b04</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr uint64_t</type>
+      <name>sampledProfileEvent</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a2ac9f4b7574a7d6c42d5ce683ea67519</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr uint64_t</type>
+      <name>stackWalkEvent</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a1da99c05fe38a6532a1e1dde2f5eec64</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr uint64_t</type>
+      <name>processStartEvent</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a169cbc1c4636b55b4c34bcd3843dfec1</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr uint64_t</type>
+      <name>imageLoadEvent</name>
+      <anchorfile>_sampler_8cpp.html</anchorfile>
+      <anchor>a2ace21cf4fcf62679f55ad08690a8697</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="file">
     <name>Sampler.h</name>
@@ -773,117 +1026,153 @@
     <path></path>
     <filename>_symbolizer_8cpp.html</filename>
     <includes id="_symbolizer_8h" name="Symbolizer.h" local="yes" import="no" module="no" objc="no">Symbolizer.h</includes>
+    <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">generated/Generated.h</includes>
     <member kind="function" static="yes">
-      <type>static juce::Identifier</type>
+      <type>static jam::Identifier</type>
       <name>getFrameKey</name>
       <anchorfile>_symbolizer_8cpp.html</anchorfile>
-      <anchor>abfa13e4f476116d740885b6f20f226ed</anchor>
-      <arglist>(const juce::String &amp;frameName)</arglist>
+      <anchor>ab6e5eec9c83ef0dda77739996332b699</anchor>
+      <arglist>(std::string_view frameName)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::String</type>
+      <type>static jam::String</type>
       <name>getDemangledName</name>
       <anchorfile>_symbolizer_8cpp.html</anchorfile>
-      <anchor>a145db63d17cc3de245984d895f279186</anchor>
-      <arglist>(const juce::String &amp;symbolName)</arglist>
+      <anchor>a00267a066fa931c34c125f5d01c0944c</anchor>
+      <arglist>(const jam::String &amp;symbolName)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::Identifier</type>
+      <type>static jam::Array&lt; std::pair&lt; uint64_t, jam::String &gt; &gt;</type>
+      <name>getSortedSymbols</name>
+      <anchorfile>_symbolizer_8cpp.html</anchorfile>
+      <anchor>a3f81d9c93667e2973917a2d1264c91a0</anchor>
+      <arglist>(jam::Array&lt; std::pair&lt; uint64_t, jam::String &gt; &gt; symbols)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static const std::pair&lt; uint64_t, jam::String &gt; *</type>
+      <name>getPrecedingSymbol</name>
+      <anchorfile>_symbolizer_8cpp.html</anchorfile>
+      <anchor>a3a11fc9fe7bc2c736e8b32e88171fed4</anchor>
+      <arglist>(const jam::Array&lt; std::pair&lt; uint64_t, jam::String &gt; &gt; &amp;symbols, uint64_t address)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static jam::Identifier</type>
       <name>getFrameKey</name>
       <anchorfile>_symbolizer_8cpp.html</anchorfile>
-      <anchor>a4758107c826cb68da40a1fadcb075918</anchor>
-      <arglist>(const std::map&lt; juce::uint64, juce::String &gt; &amp;symbols, juce::uint64 offset, const juce::String &amp;imageName)</arglist>
+      <anchor>a82ffbeec1a7d5782ab66c32b1bfcdae8</anchor>
+      <arglist>(const jam::Array&lt; std::pair&lt; uint64_t, jam::String &gt; &gt; &amp;symbols, uint64_t offset, std::string_view imageName)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::File</type>
+      <type>static jam::File</type>
       <name>getKernelFile</name>
       <anchorfile>_symbolizer_8cpp.html</anchorfile>
-      <anchor>a009e27d586d41607d85756dd5b5924b5</anchor>
+      <anchor>a327173180b80ec0d4dba2350b8418cba</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static const juce::String &amp;</type>
+      <type>static const jam::String &amp;</type>
       <name>getKernelImageName</name>
       <anchorfile>_symbolizer_8cpp.html</anchorfile>
-      <anchor>a2bbe97cab63d267bb647b78930bba995</anchor>
+      <anchor>a90ba75b28609c081d4a8741b71892148</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static const load_command *</type>
       <name>getCommand</name>
       <anchorfile>_symbolizer_8cpp.html</anchorfile>
-      <anchor>a93094f14da77695f31d307333f894236</anchor>
-      <arglist>(const void *data, size_t size, const std::function&lt; bool(const load_command *)&gt; &amp;isMatch)</arglist>
+      <anchor>a11db147f39a8c2716a8a24cc68605131</anchor>
+      <arglist>(const void *data, size_t size, const Matcher &amp;isMatch)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::uint64</type>
+      <type>static uint64_t</type>
       <name>getTextAddress</name>
       <anchorfile>_symbolizer_8cpp.html</anchorfile>
-      <anchor>ae8e7ea2055cca42680f11eaa8a50355d</anchor>
+      <anchor>a77387e179520b0e0bdf0b38a035d9ae5</anchor>
       <arglist>(const load_command *command)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::String</type>
+      <type>static jam::String</type>
       <name>getSymbolName</name>
       <anchorfile>_symbolizer_8cpp.html</anchorfile>
-      <anchor>a9df45c8c29ec6097726c0119a32189e8</anchor>
+      <anchor>afd6dc1aa358a4288362af5b563a0e3d3</anchor>
       <arglist>(const char *text)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static std::map&lt; juce::uint64, juce::String &gt;</type>
+      <type>static jam::Array&lt; std::pair&lt; uint64_t, jam::String &gt; &gt;</type>
       <name>getTableSymbols</name>
       <anchorfile>_symbolizer_8cpp.html</anchorfile>
-      <anchor>a40ae47356db463e3cae21f2dd3f19b78</anchor>
-      <arglist>(const char *base, const symtab_command *table, juce::uint64 textAddress)</arglist>
+      <anchor>a0a8ad7eb7341ce708e182d87af84b0f3</anchor>
+      <arglist>(const char *base, const symtab_command *table, uint64_t textAddress)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static std::map&lt; juce::uint64, juce::String &gt;</type>
+      <type>static jam::Array&lt; std::pair&lt; uint64_t, jam::String &gt; &gt;</type>
       <name>getSliceSymbols</name>
       <anchorfile>_symbolizer_8cpp.html</anchorfile>
-      <anchor>ac40e17ea565816288cd8804e4f203b92</anchor>
+      <anchor>a9a3dfd58395ec5e343770e068aa1b599</anchor>
       <arglist>(const char *data, size_t size)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static std::map&lt; juce::uint64, juce::String &gt;</type>
+      <type>static jam::Array&lt; std::pair&lt; uint64_t, jam::String &gt; &gt;</type>
       <name>getSymbols</name>
       <anchorfile>_symbolizer_8cpp.html</anchorfile>
-      <anchor>a004465734b1e49415c062790c9bf66c4</anchor>
-      <arglist>(const juce::MemoryBlock &amp;image)</arglist>
+      <anchor>a13876a27308c3768242bf79863d991d0</anchor>
+      <arglist>(const jam::MemoryBlock &amp;image)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static bool</type>
       <name>isSymbolImage</name>
       <anchorfile>_symbolizer_8cpp.html</anchorfile>
-      <anchor>a733ecc0717db52fddb3f9451748ca10e</anchor>
-      <arglist>(const juce::File &amp;imageFile)</arglist>
+      <anchor>a47b92a66511bdd3fb42838eaabf8489a</anchor>
+      <arglist>(const jam::File &amp;imageFile)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static const std::map&lt; juce::uint64, juce::String &gt; &amp;</type>
+      <type>static const jam::Array&lt; std::pair&lt; uint64_t, jam::String &gt; &gt; &amp;</type>
       <name>getKernelSymbols</name>
       <anchorfile>_symbolizer_8cpp.html</anchorfile>
-      <anchor>adbad68e25810cc84775de2ecc3eb0459</anchor>
+      <anchor>af8baa0c7bc6d8d953e980ed8f38ff43b</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::uint64</type>
+      <type>static uint64_t</type>
       <name>getKernelTextAddress</name>
       <anchorfile>_symbolizer_8cpp.html</anchorfile>
-      <anchor>a4d24b0b7f777abf1a2d48006ad699fc5</anchor>
+      <anchor>a2abb819ef7ff53881bc8b192e55d5c94</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::uint64</type>
+      <type>static uint64_t</type>
       <name>getFileOffset</name>
       <anchorfile>_symbolizer_8cpp.html</anchorfile>
-      <anchor>ae10c71e882987a11dc17095143362aec</anchor>
-      <arglist>(const juce::MemoryBlock &amp;image, juce::uint64 address)</arglist>
+      <anchor>a28fbe6b5fc769cf489f3a920c45f6f6e</anchor>
+      <arglist>(const jam::MemoryBlock &amp;image, uint64_t address)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static std::map&lt; juce::uint64, juce::String &gt;</type>
+      <type>static jam::Array&lt; std::pair&lt; uint64_t, jam::String &gt; &gt;</type>
       <name>getRegions</name>
       <anchorfile>_symbolizer_8cpp.html</anchorfile>
-      <anchor>a6afae428d2f657f0f291c71b3f2abd44</anchor>
+      <anchor>ac3ab1a14ec44b7ac85f6d80155f3573d</anchor>
       <arglist>(int processId)</arglist>
+    </member>
+    <member kind="function">
+      <type>jam::Result</type>
+      <name>getResult</name>
+      <anchorfile>_symbolizer_8cpp.html</anchorfile>
+      <anchor>a4b0c6686d1b7f643f9f25d9ee1a489ce</anchor>
+      <arglist>(const char *name, ULONG status)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static jam::String</type>
+      <name>getDosPath</name>
+      <anchorfile>_symbolizer_8cpp.html</anchorfile>
+      <anchor>a8f683f6794093f8bccc9283e62184bdf</anchor>
+      <arglist>(std::string_view ntPath)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static jam::Identifier</type>
+      <name>getFrameKey</name>
+      <anchorfile>_symbolizer_8cpp.html</anchorfile>
+      <anchor>a7cf957302fa10c8c8c284a7027e42c4b</anchor>
+      <arglist>(HANDLE symbolHandle, uint64_t address)</arglist>
     </member>
     <member kind="variable" static="yes">
       <type>static constexpr int</type>
@@ -912,6 +1201,13 @@
     <path></path>
     <filename>_symbolizer_8h.html</filename>
     <class kind="class">Symbolizer</class>
+    <member kind="function">
+      <type>jam::Result</type>
+      <name>getResult</name>
+      <anchorfile>_symbolizer_8h.html</anchorfile>
+      <anchor>a4b0c6686d1b7f643f9f25d9ee1a489ce</anchor>
+      <arglist>(const char *name, ULONG status)</arglist>
+    </member>
   </compound>
   <compound kind="file">
     <name>Toolchain.cpp</name>
@@ -931,6 +1227,13 @@
     <path></path>
     <filename>_tool_server_8cpp.html</filename>
     <includes id="_tool_server_8h" name="ToolServer.h" local="yes" import="no" module="no" objc="no">ToolServer.h</includes>
+    <member kind="function" static="yes">
+      <type>static std::string_view</type>
+      <name>getLatestLine</name>
+      <anchorfile>_tool_server_8cpp.html</anchorfile>
+      <anchor>a4afe8133e7f4f296629a247e4ce05998</anchor>
+      <arglist>(std::string_view chunk)</arglist>
+    </member>
   </compound>
   <compound kind="file">
     <name>ToolServer.h</name>
@@ -961,50 +1264,50 @@
       <type></type>
       <name>Benchmark</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>ae13345fa615923b519e370921cb70a32</anchor>
-      <arglist>(const juce::File &amp;newCommandFile, const juce::File &amp;newSamplesFile, const juce::File &amp;newManifestFile, const juce::ValueTree &amp;newSampleTable)</arglist>
+      <anchor>addca63fa418001261c0f34754bf2a6e0</anchor>
+      <arglist>(const jam::File &amp;newCommandFile, const jam::File &amp;newSamplesFile, const jam::File &amp;newManifestFile, const jam::Properties &amp;newSampleTable)</arglist>
     </member>
     <member kind="function">
-      <type>juce::Result</type>
+      <type>jam::Result</type>
       <name>runEpoch</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>a8b4bab8a038fba5d18366ba23e32923f</anchor>
+      <anchor>a7df0f7ff8f18e496f77cbbe278043bc3</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
-      <type>juce::ValueTree</type>
+      <type>jam::Properties</type>
       <name>getProfiles</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>ac2758e9667d09cca4fa1c7d0845c7413</anchor>
-      <arglist>(const juce::ValueTree &amp;baseline) const</arglist>
+      <anchor>acc65fb3975b95cf5527a74c1b971c27a</anchor>
+      <arglist>(const jam::Properties &amp;baseline) const</arglist>
     </member>
     <member kind="function" protection="private">
       <type>int</type>
       <name>runCommand</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>a4f8bafb7b4939b3398f3ba59f198010a</anchor>
-      <arglist>()</arglist>
+      <anchor>a516690585cb7dc0e281d1ef130f181cf</anchor>
+      <arglist>() const</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
       <name>addRows</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>a9dc60998270d40efabd9739f299bd86d</anchor>
-      <arglist>(const juce::Identifier &amp;benchmarkType, const juce::ValueTree &amp;table)</arglist>
+      <anchor>a26d49f7c602ae6c4bc6e97f62fa299d9</anchor>
+      <arglist>(const jam::Identifier &amp;benchmarkType, const jam::Properties &amp;table)</arglist>
     </member>
     <member kind="function" protection="private">
-      <type>juce::Result</type>
+      <type>jam::Result</type>
       <name>addEpoch</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>ae59eaa6c1836391353180c17526f1c16</anchor>
-      <arglist>(double epochNanoseconds, const juce::ValueTree &amp;samplerSamples)</arglist>
+      <anchor>a336a16065720e80cbc7f3add3d08be3e</anchor>
+      <arglist>(double epochNanoseconds, const jam::Properties &amp;samplerSamples)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
       <name>addRow</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>a4000af069c3a73c0bd9b109e6cb20f24</anchor>
-      <arglist>(const juce::Identifier &amp;rowKey, double nanoseconds)</arglist>
+      <anchor>ae590c56e860fa66dfbfef70730ee3eac</anchor>
+      <arglist>(const jam::Identifier &amp;rowKey, double nanoseconds)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
@@ -1017,8 +1320,8 @@
       <type>void</type>
       <name>addBins</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>a5afe24f9edd3f12d45bd6519a91081b7</anchor>
-      <arglist>(const juce::Identifier &amp;benchmarkType, const juce::Identifier &amp;rowKey, const juce::String &amp;binsText)</arglist>
+      <anchor>a77ba0e012564e56bab5fe1cce5358537</anchor>
+      <arglist>(const jam::Identifier &amp;benchmarkType, const jam::Identifier &amp;rowKey, std::string_view binsText)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>rusage</type>
@@ -1035,73 +1338,80 @@
       <arglist>(const rusage &amp;before, const rusage &amp;after)</arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>const juce::File</type>
+      <type>const jam::File</type>
       <name>commandFile</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>a55df5d956a4f1ed943a8b73142dcb509</anchor>
+      <anchor>aca2e5158aa56b96bdfb161bf179ae5b5</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>const juce::File</type>
+      <type>const jam::File</type>
       <name>samplesFile</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>a462aeef6e3aa34999d64fc5f7ec8443c</anchor>
+      <anchor>a7d1419827b76997b5e9a136aa09c608d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>const juce::File</type>
+      <type>const jam::File</type>
       <name>manifestFile</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>a14f464a6bc7b395ccb9bba782a301661</anchor>
+      <anchor>aecc62653b68f2e4e96278360bd0525b2</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>const juce::ValueTree</type>
+      <type>std::unique_ptr&lt; void, BOOL(*)(HANDLE)&gt;</type>
+      <name>job</name>
+      <anchorfile>class_benchmark.html</anchorfile>
+      <anchor>a995f88da3850f35605f2b511e6b11eea</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>const jam::Properties</type>
       <name>sampleTable</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>a49275f57b8c34e8d204a673e1bd48746</anchor>
+      <anchor>a275f091ec8725c312a57a30fdb10c978</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, juce::Array&lt; juce::var &gt; &gt; &gt;</type>
+      <type>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, jam::Array&lt; jam::PropertyValue &gt; &gt; &gt;</type>
       <name>epochSamples</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>a6dcde8e7cf962cf169f8aa7ffc01d299</anchor>
+      <anchor>a8348da552a03a28fbc7db440b07a334f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, jam::Array&lt; juce::int64 &gt; &gt; &gt;</type>
+      <type>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, jam::Array&lt; int64_t &gt; &gt; &gt;</type>
       <name>bins</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>a4c5a8ec7ebbf0123f159d5fb3bd11e40</anchor>
+      <anchor>ae3203d7523fd367eff37c05c96021030</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, int &gt; &gt;</type>
+      <type>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, int &gt; &gt;</type>
       <name>calls</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>af843221703119c4195591fcaa79dd710</anchor>
+      <anchor>a7a30c0594b6f3a2056013d4bd7d8b640</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, juce::String &gt; &gt;</type>
+      <type>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, jam::String &gt; &gt;</type>
       <name>units</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>a44c6335da1ecfc6c06298d0ce4ddd918</anchor>
+      <anchor>a9636427e71fd52d7831cc177241531f8</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>juce::ValueTree</type>
+      <type>jam::Properties</type>
       <name>runTable</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>a17a83e311aa3aa0faff83483b67537e7</anchor>
+      <anchor>a8c4edb7922c140bf6eb81871665da702</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>juce::Identifier</type>
+      <type>jam::Identifier</type>
       <name>tableType</name>
       <anchorfile>class_benchmark.html</anchorfile>
-      <anchor>a297f53f732ae4d2d79d474359af97fe6</anchor>
+      <anchor>a28fff96ca1e1838645aef0143e26a94a</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -1138,6 +1448,13 @@
     </member>
     <member kind="variable" static="yes">
       <type>static constexpr const char *const</type>
+      <name>failRunRange</name>
+      <anchorfile>structtext_1_1_diagnostics.html</anchorfile>
+      <anchor>a2b68bfd2fdd99c23e329ae5b18e4080b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
       <name>failOutputWrite</name>
       <anchorfile>structtext_1_1_diagnostics.html</anchorfile>
       <anchor>a17a0efaa59e3489e8242be054d6280f5</anchor>
@@ -1148,6 +1465,20 @@
       <name>failCommand</name>
       <anchorfile>structtext_1_1_diagnostics.html</anchorfile>
       <anchor>a67a3d4524798361c7272cca4ff5d19ad</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>failLaunch</name>
+      <anchorfile>structtext_1_1_diagnostics.html</anchorfile>
+      <anchor>afeb2d9163c154c44649ac4e7ae3bc95e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>failManifestPath</name>
+      <anchorfile>structtext_1_1_diagnostics.html</anchorfile>
+      <anchor>a9362be36a50f45d2bc884a7930495c91</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
@@ -1239,49 +1570,49 @@
       <type></type>
       <name>Processor</name>
       <anchorfile>struct_processor.html</anchorfile>
-      <anchor>abe5471b3c8a21dfe9bc8e7683eb4868c</anchor>
-      <arglist>(const juce::File &amp;newDocumentFile)</arglist>
+      <anchor>a5e8630a2c610e02403fda8647c182940</anchor>
+      <arglist>(const jam::File &amp;newDocumentFile)</arglist>
     </member>
     <member kind="function">
-      <type>juce::Result</type>
+      <type>jam::Result</type>
       <name>generate</name>
       <anchorfile>struct_processor.html</anchorfile>
-      <anchor>ac2f8ddc17ef15f47f03fa71ce3d381c6</anchor>
+      <anchor>a2304be1fe37c4199a46afdc2d19e1a2e</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function" protection="private">
-      <type>juce::Result</type>
+      <type>jam::Result</type>
       <name>run</name>
       <anchorfile>struct_processor.html</anchorfile>
-      <anchor>a6ace9660425275f32080160c0ae88b2b</anchor>
+      <anchor>a503394b559502599565ed35ce7f77775</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function" protection="private">
-      <type>juce::Result</type>
+      <type>jam::Result</type>
       <name>runToolchainRow</name>
       <anchorfile>struct_processor.html</anchorfile>
-      <anchor>a83804663c3ddec5019aad5fa2673bada</anchor>
+      <anchor>abcc4681d836a347ff2eaf817429f367b</anchor>
       <arglist>(const jam::ConfigDocument::Element &amp;row)</arglist>
     </member>
     <member kind="function" protection="private">
-      <type>juce::Result</type>
+      <type>jam::Result</type>
       <name>runEpochs</name>
       <anchorfile>struct_processor.html</anchorfile>
-      <anchor>acec35c543c65ed5dc6618fe7e79ef835</anchor>
-      <arglist>(const juce::ValueTree &amp;runTable, const juce::ValueTree &amp;sampleTable)</arglist>
+      <anchor>a4462075d94e9bc1aea18c2af0dca75ca</anchor>
+      <arglist>(const jam::Properties &amp;runTable, const jam::Properties &amp;sampleTable)</arglist>
     </member>
     <member kind="function" protection="private">
-      <type>juce::Result</type>
+      <type>jam::Result</type>
       <name>writeReport</name>
       <anchorfile>struct_processor.html</anchorfile>
-      <anchor>aa277929ee4d6480d62fa48d2dd5f2a6c</anchor>
-      <arglist>(const juce::ValueTree &amp;runTable, const juce::ValueTree &amp;profiles)</arglist>
+      <anchor>ad8a5fbf6b7092b8269a455a615a76235</anchor>
+      <arglist>(const jam::Properties &amp;runTable, const jam::Properties &amp;profiles)</arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>const juce::File</type>
+      <type>const jam::File</type>
       <name>documentFile</name>
       <anchorfile>struct_processor.html</anchorfile>
-      <anchor>a8dbadccb605c3a32f0e5af688b43d652</anchor>
+      <anchor>a9b328eddfe9728f2d82065db9d435c80</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
@@ -1299,71 +1630,71 @@
       <type>static bool</type>
       <name>toFile</name>
       <anchorfile>class_profile_report.html</anchorfile>
-      <anchor>a7d27ee8611bb27c7248defc82b510100</anchor>
-      <arglist>(const juce::ValueTree &amp;profiles, const juce::NamedValueSet &amp;properties, const juce::File &amp;outputFile)</arglist>
+      <anchor>a4797b2087f1d1efc6683d246b61d3890</anchor>
+      <arglist>(const jam::Properties &amp;profiles, const jam::HashMap&lt; jam::Identifier, jam::PropertyValue &gt; &amp;properties, const jam::File &amp;outputFile)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::ValueTree</type>
+      <type>static jam::Properties</type>
       <name>getProfile</name>
       <anchorfile>class_profile_report.html</anchorfile>
-      <anchor>a3963d7e774a47639d9b3e42d41d6b8e6</anchor>
-      <arglist>(const juce::Identifier &amp;benchmarkType, const jam::HashMap&lt; juce::Identifier, juce::Array&lt; juce::var &gt; &gt; &amp;samples, const jam::HashMap&lt; juce::Identifier, int &gt; &amp;calls, const jam::HashMap&lt; juce::Identifier, juce::String &gt; &amp;units, const juce::ValueTree &amp;baselineProfile)</arglist>
+      <anchor>a5859b8902eb5abf4225395d837537844</anchor>
+      <arglist>(const jam::Identifier &amp;benchmarkType, const jam::HashMap&lt; jam::Identifier, jam::Array&lt; jam::PropertyValue &gt; &gt; &amp;samples, const jam::HashMap&lt; jam::Identifier, int &gt; &amp;calls, const jam::HashMap&lt; jam::Identifier, jam::String &gt; &amp;units, const jam::Properties &amp;baselineProfile)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::ValueTree</type>
+      <type>static jam::Properties</type>
       <name>getProfile</name>
       <anchorfile>class_profile_report.html</anchorfile>
-      <anchor>ab5d472be1a71894bfb4280711959ba11</anchor>
-      <arglist>(const juce::Identifier &amp;benchmarkType, const jam::HashMap&lt; juce::Identifier, jam::Array&lt; juce::int64 &gt; &gt; &amp;bins, const jam::HashMap&lt; juce::Identifier, juce::String &gt; &amp;units, const juce::ValueTree &amp;baselineProfile)</arglist>
+      <anchor>ada02bbce16ffa95cfc197bc7a5b6174b</anchor>
+      <arglist>(const jam::Identifier &amp;benchmarkType, const jam::HashMap&lt; jam::Identifier, jam::Array&lt; int64_t &gt; &gt; &amp;bins, const jam::HashMap&lt; jam::Identifier, jam::String &gt; &amp;units, const jam::Properties &amp;baselineProfile)</arglist>
     </member>
     <member kind="function" protection="private" static="yes">
-      <type>static juce::ValueTree</type>
+      <type>static jam::Properties</type>
       <name>getZone</name>
       <anchorfile>class_profile_report.html</anchorfile>
-      <anchor>a7b882e2ebfe719b1e06329583c2f697c</anchor>
-      <arglist>(const juce::Identifier &amp;zoneKey, const Statistics &amp;statistics, int calls, const juce::String &amp;unit)</arglist>
+      <anchor>ae2760c12064d7aba69c31fc42b077058</anchor>
+      <arglist>(const jam::Identifier &amp;zoneKey, const Statistics &amp;statistics, int calls, std::string_view unit)</arglist>
     </member>
     <member kind="function" protection="private" static="yes">
       <type>static Statistics</type>
       <name>getStatistics</name>
       <anchorfile>class_profile_report.html</anchorfile>
-      <anchor>abaca06739e9b769dcea902484108b834</anchor>
-      <arglist>(const juce::ValueTree &amp;baselineZone)</arglist>
+      <anchor>a08e54bfbd1af12296f7ff0d3ccfef260</anchor>
+      <arglist>(const jam::Properties &amp;baselineZone)</arglist>
     </member>
     <member kind="function" protection="private" static="yes">
       <type>static void</type>
       <name>addComparison</name>
       <anchorfile>class_profile_report.html</anchorfile>
-      <anchor>a9e7a7ae53d95a8e5be64b31fdbbec3a9</anchor>
-      <arglist>(juce::ValueTree &amp;zone, const Statistics &amp;statistics, const juce::ValueTree &amp;baselineZone)</arglist>
+      <anchor>a89fc49ec7c73d4cb4e3fb0a9fbf0407b</anchor>
+      <arglist>(jam::Properties &amp;zone, const Statistics &amp;statistics, const jam::Properties &amp;baselineProfile)</arglist>
     </member>
     <member kind="function" protection="private" static="yes">
       <type>static void</type>
       <name>addChart</name>
       <anchorfile>class_profile_report.html</anchorfile>
-      <anchor>ab4226f150edd1b0c3f1908b716323a0f</anchor>
-      <arglist>(jam::ConfigDocument &amp;document, const juce::ValueTree &amp;benchmark)</arglist>
+      <anchor>aabb9384a67f27991dcb0cbac5442e78e</anchor>
+      <arglist>(jam::ConfigDocument &amp;document, const jam::Properties &amp;benchmark)</arglist>
     </member>
     <member kind="function" protection="private" static="yes">
       <type>static void</type>
       <name>addChart</name>
       <anchorfile>class_profile_report.html</anchorfile>
-      <anchor>aaac495eb6a95882f0d63173e45c8971a</anchor>
-      <arglist>(jam::ConfigDocument &amp;document, const juce::ValueTree &amp;benchmark, const juce::Identifier &amp;unit)</arglist>
+      <anchor>a67ffc325a34cc727e5afcdb5ad5d137a</anchor>
+      <arglist>(jam::ConfigDocument &amp;document, const jam::Properties &amp;benchmark, const jam::Identifier &amp;unit)</arglist>
     </member>
     <member kind="function" protection="private" static="yes">
       <type>static void</type>
       <name>addChart</name>
       <anchorfile>class_profile_report.html</anchorfile>
-      <anchor>ae35c099a06e99ee2989270e98473d4e7</anchor>
-      <arglist>(jam::ConfigDocument &amp;document, const juce::String &amp;title, const juce::Array&lt; juce::var &gt; &amp;categories, const juce::String &amp;yAxisLabel, const juce::Array&lt; juce::var &gt; &amp;values)</arglist>
+      <anchor>a23ef378ed3678ada75b6e7d60f1a49f4</anchor>
+      <arglist>(jam::ConfigDocument &amp;document, std::string_view title, const jam::Strings &amp;categories, std::string_view yAxisLabel, const jam::Array&lt; double &gt; &amp;values)</arglist>
     </member>
     <member kind="function" protection="private" static="yes">
       <type>static void</type>
       <name>addDistribution</name>
       <anchorfile>class_profile_report.html</anchorfile>
-      <anchor>a996b7005c13fdd2d877931aaa1dfb223</anchor>
-      <arglist>(jam::ConfigDocument &amp;document, const juce::ValueTree &amp;zone)</arglist>
+      <anchor>ae1122fc2b2f35040e6054aa25904b06f</anchor>
+      <arglist>(jam::ConfigDocument &amp;document, const jam::Properties &amp;zone)</arglist>
     </member>
   </compound>
   <compound kind="struct">
@@ -1373,49 +1704,70 @@
       <type></type>
       <name>Run</name>
       <anchorfile>struct_tool_server_1_1_run.html</anchorfile>
-      <anchor>a6a731af0afca8c517da6066ec63bfe5c</anchor>
-      <arglist>(jam::Model &amp;newModel, const juce::String &amp;newRequestId)</arglist>
+      <anchor>aca5e94a6bc30043f47813c391f9db4cd</anchor>
+      <arglist>(jam::Model &amp;newModel, const jam::String &amp;newRequestId)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~Run</name>
+      <anchorfile>struct_tool_server_1_1_run.html</anchorfile>
+      <anchor>ad5c9eddf8bc8685e27bf4bf60afc6e4b</anchor>
+      <arglist>()</arglist>
     </member>
     <member kind="variable">
-      <type>juce::ValueTree</type>
+      <type>jam::Properties</type>
       <name>row</name>
       <anchorfile>struct_tool_server_1_1_run.html</anchorfile>
-      <anchor>a1d64254890e9f8f54e4d6d8aca621004</anchor>
+      <anchor>aaac5e0f5fbb0f535f4338f274f098250</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
-      <type>jam::Parameter&lt; int &gt;</type>
-      <name>numMessages</name>
+      <type>jam::Parameters</type>
+      <name>parameters</name>
       <anchorfile>struct_tool_server_1_1_run.html</anchorfile>
-      <anchor>a6ed1ddc7440147c9c5c15ccac18e0e8e</anchor>
+      <anchor>addfb392d32e1c027b3eeafcd837713fe</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
-      <type>jam::Parameter&lt; int &gt;</type>
-      <name>exitCode</name>
+      <type>const int</type>
+      <name>numMessagesSlot</name>
       <anchorfile>struct_tool_server_1_1_run.html</anchorfile>
-      <anchor>a555dcee1c3c480e6e51b927e6fc243bc</anchor>
+      <anchor>a26b4d79d0ef66bbc03202c545ef33b8f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
-      <type>jam::Parameter&lt; int &gt;</type>
-      <name>isOpen</name>
+      <type>const int</type>
+      <name>exitCodeSlot</name>
       <anchorfile>struct_tool_server_1_1_run.html</anchorfile>
-      <anchor>a022826a569c9bc1d60cd91a6b0e8b258</anchor>
+      <anchor>aea98103bfe88f3c8e5e40d730a8a9040</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
-      <type>jam::Model::ParameterAttachment</type>
+      <type>const int</type>
+      <name>isOpenSlot</name>
+      <anchorfile>struct_tool_server_1_1_run.html</anchorfile>
+      <anchor>ab5f939623b5f322957529fcca0b2089a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>jam::MemoryBlock</type>
+      <name>capture</name>
+      <anchorfile>struct_tool_server_1_1_run.html</anchorfile>
+      <anchor>a4bed2c10e37b29bbc44c0aa1e481d5ff</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>jam::Parameters::Attachment</type>
       <name>numMessagesAttachment</name>
       <anchorfile>struct_tool_server_1_1_run.html</anchorfile>
-      <anchor>ae5f1c2cd126cccdfe3fd8ec58a38bff7</anchor>
+      <anchor>a66aa8383a41822dd963a283ced1eccf5</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
-      <type>jam::Model::ParameterAttachment</type>
+      <type>jam::Parameters::Attachment</type>
       <name>isOpenAttachment</name>
       <anchorfile>struct_tool_server_1_1_run.html</anchorfile>
-      <anchor>a3d7cad0e8066af44fb44b9aa1d7521a9</anchor>
+      <anchor>a9f5ea633536b3b552c648253f5fa91db</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
@@ -1429,13 +1781,13 @@
   <compound kind="class">
     <name>Sampler</name>
     <filename>class_sampler.html</filename>
-    <base protection="private">juce::Thread</base>
+    <base protection="private">jam::Thread</base>
     <member kind="function">
       <type></type>
       <name>Sampler</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>ae2758b1ba8727dc22fdf5a80572e5872</anchor>
-      <arglist>(const juce::ValueTree &amp;sampleTable)</arglist>
+      <anchor>ac625b6e6566253c918881351ce191181</anchor>
+      <arglist>(const jam::Properties &amp;sampleTable)</arglist>
     </member>
     <member kind="function">
       <type></type>
@@ -1445,17 +1797,17 @@
       <arglist>() override</arglist>
     </member>
     <member kind="function">
-      <type>juce::Result</type>
+      <type>jam::Result</type>
       <name>drain</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>a20473e869862e0950def74238b24bcd7</anchor>
+      <anchor>a784ed6a0db884d62c3431beaf34a3301</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
-      <type>juce::ValueTree</type>
+      <type>jam::Properties</type>
       <name>getSamples</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>a91be2949beb7a32df2e93d205502f4e3</anchor>
+      <anchor>a387333b147f3ffe6551fcbd7c947d90c</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="variable" static="yes">
@@ -1490,8 +1842,8 @@
       <type>void</type>
       <name>addCounts</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>ad8520adf5251edbe4d546f16b548e3bd</anchor>
-      <arglist>(const juce::Identifier &amp;tableType, const jam::HashSet&lt; juce::Identifier &gt; &amp;sampleKeys, int weight)</arglist>
+      <anchor>a253eea42028e99f1a37c07a93b1fe34f</anchor>
+      <arglist>(const jam::Identifier &amp;tableType, const jam::HashSet&lt; jam::Identifier &gt; &amp;sampleKeys, int weight)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
@@ -1539,15 +1891,15 @@
       <type>void</type>
       <name>addKernelSamples</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>a1b0c7a89bc356514777c16a32ed803b7</anchor>
-      <arglist>(const juce::Array&lt; juce::uint64 &gt; &amp;bracket, juce::uint64 metaFlags)</arglist>
+      <anchor>aa863d43e2361486fa27093ae679a18a6</anchor>
+      <arglist>(const jam::Array&lt; uint64_t &gt; &amp;bracket, uint64_t metaFlags)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
       <name>addUserSamples</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>a81a879e06d0a4c952c005aa0512a41fc</anchor>
-      <arglist>(const juce::Array&lt; juce::uint64 &gt; &amp;bracket)</arglist>
+      <anchor>a586814879cb0d6b7252341698398bbc0</anchor>
+      <arglist>(const jam::Array&lt; uint64_t &gt; &amp;bracket)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>int</type>
@@ -1571,10 +1923,59 @@
       <arglist>()</arglist>
     </member>
     <member kind="function" protection="private">
-      <type>juce::Result</type>
+      <type>jam::Result</type>
       <name>startSession</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>a67fd6d27248213e4f9bf5630703d3f18</anchor>
+      <anchor>a2896c10dd2b37339ed4e28b01bcb9bc5</anchor>
+      <arglist>(int intervalMs)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>jam::Result</type>
+      <name>openConsumer</name>
+      <anchorfile>class_sampler.html</anchorfile>
+      <anchor>a2532410f0d20054247126734c39f8b4b</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>addOrigin</name>
+      <anchorfile>class_sampler.html</anchorfile>
+      <anchor>a007c313cdebbce56d281c48675515dd6</anchor>
+      <arglist>(const EVENT_RECORD &amp;record)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>addStack</name>
+      <anchorfile>class_sampler.html</anchorfile>
+      <anchor>af0b1307a2d93cf990fe2f1856694c73a</anchor>
+      <arglist>(const EVENT_RECORD &amp;record)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>addFrames</name>
+      <anchorfile>class_sampler.html</anchorfile>
+      <anchor>af5ef839922088419f6be306774519d55</anchor>
+      <arglist>(const jam::Identifier &amp;tableType, int processId, const void *stack, int frameCount)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>addDescendant</name>
+      <anchorfile>class_sampler.html</anchorfile>
+      <anchor>aee93a9b5c7d66e6dd365a4414f55fd2e</anchor>
+      <arglist>(const EVENT_RECORD &amp;record)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>addImage</name>
+      <anchorfile>class_sampler.html</anchorfile>
+      <anchor>ac6dd7e7b422a1175a6b06b8c384b4e54</anchor>
+      <arglist>(const EVENT_RECORD &amp;record)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>jam::Result</type>
+      <name>startSession</name>
+      <anchorfile>class_sampler.html</anchorfile>
+      <anchor>a95db7ff0b63efe47054c77b97799f511</anchor>
       <arglist>(int intervalMs, int stackDepth)</arglist>
     </member>
     <member kind="function" protection="private">
@@ -1595,29 +1996,36 @@
       <type>void</type>
       <name>addRecords</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>a74c644f7d95b29dfa4bd1ccbaaedd5c6</anchor>
-      <arglist>(void *ring, const juce::Identifier &amp;tableType)</arglist>
+      <anchor>a9945bdc0cd3c2302d11dfe1c261e9642</anchor>
+      <arglist>(void *ring, const jam::Identifier &amp;tableType)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
       <name>addSample</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>ae86cd2f041fc30f659c9d4474a4d903c</anchor>
-      <arglist>(const void *ring, juce::uint64 position, const juce::Identifier &amp;tableType)</arglist>
+      <anchor>a21b1d6876d80ea760a995d35d79b2b9c</anchor>
+      <arglist>(const void *ring, uint64_t position, const jam::Identifier &amp;tableType)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
       <name>addLost</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>aa8da20ec1df14aa97e4333e217cb7e99</anchor>
-      <arglist>(const void *ring, juce::uint64 position, const juce::Identifier &amp;tableType)</arglist>
+      <anchor>a49527d3653d2fd938184e4f790164062</anchor>
+      <arglist>(const void *ring, uint64_t position, const jam::Identifier &amp;tableType)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
       <name>addFrames</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>a1c44e35adce2ea951252ec1b8cab1891</anchor>
-      <arglist>(const void *ring, juce::uint64 position, int processId, const juce::Identifier &amp;tableType)</arglist>
+      <anchor>a8403ea15b7bd4adcef29c8c329ce1b04</anchor>
+      <arglist>(const void *ring, uint64_t position, int processId, const jam::Identifier &amp;tableType)</arglist>
+    </member>
+    <member kind="function" protection="private" static="yes">
+      <type>static void</type>
+      <name>addRecord</name>
+      <anchorfile>class_sampler.html</anchorfile>
+      <anchor>a221cbe644c8b215806761deb51d34088</anchor>
+      <arglist>(PEVENT_RECORD record)</arglist>
     </member>
     <member kind="variable" protection="private">
       <type>Symbolizer</type>
@@ -1634,66 +2042,87 @@
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::HashMap&lt; juce::uint32, juce::Array&lt; juce::uint64 &gt; &gt;</type>
+      <type>jam::HashMap&lt; uint32_t, jam::Array&lt; uint64_t &gt; &gt;</type>
       <name>brackets</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>ae3f2dd6abb219dd46c795c7edf35db8d</anchor>
+      <anchor>a29658ea8743ac63a38cc69b1d67f9852</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::HashMap&lt; juce::uint64, jam::HashMap&lt; juce::uint64, int &gt; &gt;</type>
+      <type>jam::HashMap&lt; uint64_t, jam::HashMap&lt; uint64_t, int &gt; &gt;</type>
       <name>pendingUserSamples</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>a4b4efc0c6090ade9a73af95f8d70f827</anchor>
+      <anchor>a05e3aff87940bbe949d28d3be1de51b1</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>juce::Result</type>
+      <type>jam::Result</type>
       <name>reading</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>a3a0bfdc50f13c6b25811cc422fdce419</anchor>
+      <anchor>a6039e294f94b3c61bd0b3198aac4b3e3</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>juce::Array&lt; int &gt;</type>
+      <type>const int</type>
+      <name>stackDepth</name>
+      <anchorfile>class_sampler.html</anchorfile>
+      <anchor>a9deed870c354d38e74ee978e27f24c90</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>PROCESSTRACE_HANDLE</type>
+      <name>consumer</name>
+      <anchorfile>class_sampler.html</anchorfile>
+      <anchor>a4a5971019cc47a97c35c5818cc562820</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::HashMap&lt; uint16_t, jam::Array&lt; uint64_t &gt; &gt;</type>
+      <name>origins</name>
+      <anchorfile>class_sampler.html</anchorfile>
+      <anchor>ab6b2d5dae6fce455927499498111579f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::Array&lt; int &gt;</type>
       <name>clockEvents</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>a56614a0afedf38a2ebe125135f016a9d</anchor>
+      <anchor>a0e4acd441868c8764640a89703a716c4</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>juce::Array&lt; int &gt;</type>
+      <type>jam::Array&lt; int &gt;</type>
       <name>switchEvents</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>adead0ff46c4127293def9741a9abc68d</anchor>
+      <anchor>ad1ac25210e32ee8420fb3e568347c596</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>std::vector&lt; std::unique_ptr&lt; void, void(*)(void *)&gt; &gt;</type>
+      <type>jam::Array&lt; std::unique_ptr&lt; void, void(*)(void *)&gt; &gt;</type>
       <name>clockRings</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>a108f45bb6b7a2c1fa3204ea9a0cc25ad</anchor>
+      <anchor>aabb06fb8aa71032937016df5116cce71</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>std::vector&lt; std::unique_ptr&lt; void, void(*)(void *)&gt; &gt;</type>
+      <type>jam::Array&lt; std::unique_ptr&lt; void, void(*)(void *)&gt; &gt;</type>
       <name>switchRings</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>a8072e26240c9fb945f82d2a5bf2131c4</anchor>
+      <anchor>a4203713d92901a3bff48a40a848ada6d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>const juce::Result</type>
+      <type>const jam::Result</type>
       <name>session</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>a0d033b10e47f10da0cb933a5888d8584</anchor>
+      <anchor>a4722a5280df6a985892fec6ec2df08ae</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, int &gt; &gt;</type>
+      <type>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, int &gt; &gt;</type>
       <name>counts</name>
       <anchorfile>class_sampler.html</anchorfile>
-      <anchor>a5996dbf305228d55bfb3c86ced39b146</anchor>
+      <anchor>a8c9d45598e4ab8b00d301c183e3c9f04</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -1704,15 +2133,15 @@
       <type></type>
       <name>Statistics</name>
       <anchorfile>class_statistics.html</anchorfile>
-      <anchor>acc8df00f61967048aa906224f5da5c70</anchor>
-      <arglist>(const juce::Array&lt; juce::var &gt; &amp;samples)</arglist>
+      <anchor>a954b1894f4da30bbf3f62a1f0cc2ce9b</anchor>
+      <arglist>(const jam::Array&lt; jam::PropertyValue &gt; &amp;samples)</arglist>
     </member>
     <member kind="function">
       <type></type>
       <name>Statistics</name>
       <anchorfile>class_statistics.html</anchorfile>
-      <anchor>abfeb85a3ddf3d7859e0df4a9fb125644</anchor>
-      <arglist>(const jam::Array&lt; juce::int64 &gt; &amp;bins)</arglist>
+      <anchor>acee734d1ccfe08eb271e26d941e2015f</anchor>
+      <arglist>(const jam::Array&lt; int64_t &gt; &amp;bins)</arglist>
     </member>
     <member kind="function">
       <type>double</type>
@@ -1736,10 +2165,10 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>juce::int64</type>
+      <type>int64_t</type>
       <name>getCount</name>
       <anchorfile>class_statistics.html</anchorfile>
-      <anchor>a666e606366dd589b5c287875593571d3</anchor>
+      <anchor>abd2961a0c45c40957742bb37cb91519c</anchor>
       <arglist>() const noexcept</arglist>
     </member>
     <member kind="function">
@@ -1781,8 +2210,8 @@
       <type>static double</type>
       <name>getPercentile</name>
       <anchorfile>class_statistics.html</anchorfile>
-      <anchor>a76bab7c34fa8634f2bb4d9efa0efce8b</anchor>
-      <arglist>(const jam::Array&lt; double &gt; &amp;sortedValues, const jam::Array&lt; juce::int64 &gt; &amp;valueCounts, double rank) noexcept</arglist>
+      <anchor>a9150af7b0d456987a6d2bfeea3864908</anchor>
+      <arglist>(const jam::Array&lt; double &gt; &amp;sortedValues, const jam::Array&lt; int64_t &gt; &amp;valueCounts, double rank) noexcept</arglist>
     </member>
     <member kind="variable" protection="private">
       <type>jam::Array&lt; double &gt;</type>
@@ -1792,10 +2221,10 @@
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::Array&lt; juce::int64 &gt;</type>
+      <type>jam::Array&lt; int64_t &gt;</type>
       <name>counts</name>
       <anchorfile>class_statistics.html</anchorfile>
-      <anchor>afb462f7a6b0bf07d90d0dc41d4405639</anchor>
+      <anchor>a3b7f40761ba22eb91fb5eae1ec5d5ad4</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private" static="yes">
@@ -1831,45 +2260,87 @@
       <arglist>()</arglist>
     </member>
     <member kind="function">
-      <type>juce::Identifier</type>
+      <type>jam::Identifier</type>
       <name>getOrCreateKernelFrameKey</name>
       <anchorfile>class_symbolizer.html</anchorfile>
-      <anchor>a92eeac9f0e75cec721c3887f3c9528e4</anchor>
-      <arglist>(juce::uint64 address)</arglist>
+      <anchor>a5b354beb717297b5c19b52954e0973f2</anchor>
+      <arglist>(uint64_t address)</arglist>
     </member>
     <member kind="function">
-      <type>juce::Identifier</type>
+      <type>jam::Identifier</type>
       <name>getOrCreateUserFrameKey</name>
       <anchorfile>class_symbolizer.html</anchorfile>
-      <anchor>ac2636a4ed1057b823a39d1e316b7b222</anchor>
-      <arglist>(int processId, juce::uint64 address)</arglist>
+      <anchor>a8640d10f455f63fe99508a7069b124fa</anchor>
+      <arglist>(int processId, uint64_t address)</arglist>
+    </member>
+    <member kind="function">
+      <type>jam::Identifier</type>
+      <name>getOrCreateFrameKey</name>
+      <anchorfile>class_symbolizer.html</anchorfile>
+      <anchor>af8f2a3000059b8039cabd6c791e2b161</anchor>
+      <arglist>(int processId, uint64_t address)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>addImage</name>
+      <anchorfile>class_symbolizer.html</anchorfile>
+      <anchor>a7d92d5f3cf9743a9935f6d9848f27720</anchor>
+      <arglist>(int processId, uint64_t imageBase, uint64_t imageSize, std::string_view imagePath)</arglist>
+    </member>
+    <member kind="function">
+      <type>jam::Result</type>
+      <name>addDrivers</name>
+      <anchorfile>class_symbolizer.html</anchorfile>
+      <anchor>ac6ea9a81da215b81049daaa0e1564f65</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr int</type>
+      <name>kernelProcessId</name>
+      <anchorfile>class_symbolizer.html</anchorfile>
+      <anchor>a24901772ec4b7f62c21fc15b7d738637</anchor>
+      <arglist></arglist>
     </member>
     <member kind="function" protection="private">
-      <type>juce::Identifier</type>
+      <type>jam::Identifier</type>
       <name>getOrCreateImageFrameKey</name>
       <anchorfile>class_symbolizer.html</anchorfile>
-      <anchor>a93cc5155003af3fb204341779e85ec0c</anchor>
-      <arglist>(const juce::String &amp;regionText, juce::uint64 regionStart, juce::uint64 address)</arglist>
+      <anchor>a30b353a7534a991f7b7da2684ccdef33</anchor>
+      <arglist>(std::string_view regionText, uint64_t regionStart, uint64_t address)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>HANDLE</type>
+      <name>getOrCreateSymbolHandle</name>
+      <anchorfile>class_symbolizer.html</anchorfile>
+      <anchor>abad98caaa54f64132a3f8facbd54c402</anchor>
+      <arglist>(int processId)</arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::HashMap&lt; int, jam::HashMap&lt; juce::uint64, juce::Identifier &gt; &gt;</type>
+      <type>jam::HashMap&lt; int, jam::HashMap&lt; uint64_t, jam::Identifier &gt; &gt;</type>
       <name>frameKeys</name>
       <anchorfile>class_symbolizer.html</anchorfile>
-      <anchor>a83cce67295d5e29b117076892225ee14</anchor>
+      <anchor>a5a504475d0b3ad6a9606bf9488b280e7</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::HashMap&lt; juce::String, std::map&lt; juce::uint64, juce::String &gt; &gt;</type>
+      <type>jam::HashMap&lt; jam::String, jam::Array&lt; std::pair&lt; uint64_t, jam::String &gt; &gt; &gt;</type>
       <name>imageSymbols</name>
       <anchorfile>class_symbolizer.html</anchorfile>
-      <anchor>a3a526738f15236d0bbd906f96f0ecddc</anchor>
+      <anchor>a5ac7bb800cab419b888448560d962e3e</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::HashMap&lt; int, std::map&lt; juce::uint64, juce::String &gt; &gt;</type>
+      <type>jam::HashMap&lt; int, jam::Array&lt; std::pair&lt; uint64_t, jam::String &gt; &gt; &gt;</type>
       <name>regions</name>
       <anchorfile>class_symbolizer.html</anchorfile>
-      <anchor>a908dd447303d990afb471232ef7fe4d8</anchor>
+      <anchor>a037e9bf3547d26526331df66bd8e1a07</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::HashMap&lt; int, jam::ErasedScopeGuard &gt;</type>
+      <name>symbolHandles</name>
+      <anchorfile>class_symbolizer.html</anchorfile>
+      <anchor>aeca3c68ff287b3dddd14e9194bd674a9</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -1877,25 +2348,26 @@
     <name>Toolchain</name>
     <filename>struct_toolchain.html</filename>
     <member kind="function" static="yes">
-      <type>static juce::StringArray</type>
+      <type>static jam::Strings</type>
       <name>getToolchainArguments</name>
       <anchorfile>struct_toolchain.html</anchorfile>
-      <anchor>ad96b65cacfb0e4c8d2c1cf75acd01100</anchor>
-      <arglist>(const juce::String &amp;command, const juce::String &amp;flag)</arglist>
+      <anchor>a033f6d3d604404297fed4e9055fa15e2</anchor>
+      <arglist>(std::string_view command, std::string_view flag)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::Result</type>
+      <type>static int</type>
       <name>runProcess</name>
       <anchorfile>struct_toolchain.html</anchorfile>
-      <anchor>a8e82b6e8f1d8d5e72d8f8fb7f5149401</anchor>
-      <arglist>(const juce::StringArray &amp;arguments, const juce::File &amp;workingDirectory, const juce::String &amp;diagnosticLine)</arglist>
+      <anchor>a288bae2b744211f366255d359a102e99</anchor>
+      <arglist>(const jam::Strings &amp;arguments, const jam::File &amp;workingDirectory, jam::Subprocess::Callbacks::Chunk onChunk=nullptr)</arglist>
     </member>
   </compound>
   <compound kind="class">
     <name>ToolServer</name>
     <filename>class_tool_server.html</filename>
-    <base>juce::JUCEApplicationBase</base>
-    <base protection="private">juce::ValueTree::Listener</base>
+    <base>jam::ApplicationBase</base>
+    <base protection="private">jam::Properties::Listener</base>
+    <base protection="private">jam::AsyncUpdater</base>
     <class kind="struct">ToolServer::Run</class>
     <member kind="function">
       <type></type>
@@ -1912,32 +2384,25 @@
       <arglist>() override</arglist>
     </member>
     <member kind="function">
-      <type>const juce::String</type>
+      <type>const jam::String</type>
       <name>getApplicationName</name>
       <anchorfile>class_tool_server.html</anchorfile>
-      <anchor>a31af82354bf12fa6d3a41782429fa064</anchor>
+      <anchor>ac379b0e04a82ed421dc6be317789d555</anchor>
       <arglist>() override</arglist>
     </member>
     <member kind="function">
-      <type>const juce::String</type>
+      <type>const jam::String</type>
       <name>getApplicationVersion</name>
       <anchorfile>class_tool_server.html</anchorfile>
-      <anchor>a1b55a008966cef238db44bc598a9d265</anchor>
-      <arglist>() override</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>moreThanOneInstanceAllowed</name>
-      <anchorfile>class_tool_server.html</anchorfile>
-      <anchor>af43b0e57a737a5674afa04d5d9360e5f</anchor>
+      <anchor>a832d159894d1edd7cd08f1a26cb0d882</anchor>
       <arglist>() override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>initialise</name>
       <anchorfile>class_tool_server.html</anchorfile>
-      <anchor>a739700046b91b0e952eb6110b47ced73</anchor>
-      <arglist>(const juce::String &amp;) override</arglist>
+      <anchor>af5916b10e9169484efd1867b1b3ee479</anchor>
+      <arglist>(const jam::String &amp;) override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -1946,47 +2411,12 @@
       <anchor>a67dfc9edb1a9f5281909593b081771fe</anchor>
       <arglist>() override</arglist>
     </member>
-    <member kind="function">
-      <type>void</type>
-      <name>anotherInstanceStarted</name>
-      <anchorfile>class_tool_server.html</anchorfile>
-      <anchor>a255ce32ecad9581b8b58ac9215b968c3</anchor>
-      <arglist>(const juce::String &amp;) override</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>systemRequestedQuit</name>
-      <anchorfile>class_tool_server.html</anchorfile>
-      <anchor>a8b5d6f747e68809ff4f242232e5294d3</anchor>
-      <arglist>() override</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>suspended</name>
-      <anchorfile>class_tool_server.html</anchorfile>
-      <anchor>a1d4d56a6a9d996a22275de87f8d2ad16</anchor>
-      <arglist>() override</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>resumed</name>
-      <anchorfile>class_tool_server.html</anchorfile>
-      <anchor>adf52b030d2835bd4b593fcad5f4b8389</anchor>
-      <arglist>() override</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>unhandledException</name>
-      <anchorfile>class_tool_server.html</anchorfile>
-      <anchor>a1ed4198ef4a64aa94d268aceb7353406</anchor>
-      <arglist>(const std::exception *, const juce::String &amp;, int) override</arglist>
-    </member>
     <member kind="function" protection="private">
       <type>void</type>
       <name>runTool</name>
       <anchorfile>class_tool_server.html</anchorfile>
-      <anchor>a5f2b9b19c86c8ca77a47154adc5e7f50</anchor>
-      <arglist>(const juce::String &amp;requestId, const jam::JsonDocument &amp;document, const jam::Document::Element &amp;arguments)</arglist>
+      <anchor>a346c8275fcae53be3deb2792df66fcd4</anchor>
+      <arglist>(const jam::String &amp;requestId, const jam::JsonDocument &amp;document, const jam::Document::Element &amp;arguments)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
@@ -1997,10 +2427,17 @@
     </member>
     <member kind="function" protection="private">
       <type>void</type>
-      <name>valueTreePropertyChanged</name>
+      <name>propertyChanged</name>
       <anchorfile>class_tool_server.html</anchorfile>
-      <anchor>ad3c7f1c07437d5bcb8c9dba5c37e8fcf</anchor>
-      <arglist>(juce::ValueTree &amp;tree, const juce::Identifier &amp;property) override</arglist>
+      <anchor>a63ccd8cbc5e41e3c7271333d7aa1d766</anchor>
+      <arglist>(jam::Properties &amp;tree, const jam::Identifier &amp;property) override</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>handleAsyncUpdate</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>a62f8578c963ebb3ff5fe1f96d055f6e4</anchor>
+      <arglist>() override</arglist>
     </member>
     <member kind="variable" protection="private">
       <type>jam::Model</type>
@@ -2017,10 +2454,17 @@
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::HashMap&lt; juce::String, std::unique_ptr&lt; Run &gt; &gt;</type>
+      <type>jam::HashMap&lt; jam::String, std::unique_ptr&lt; Run &gt; &gt;</type>
       <name>runs</name>
       <anchorfile>class_tool_server.html</anchorfile>
-      <anchor>a06a7f5f9952e514da2b3e64b9c0ca5e5</anchor>
+      <anchor>a6d3099bdc87485007ee866d65a9f9acd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::Owner&lt; Run &gt;</type>
+      <name>closedRuns</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>a9f197fc9d62ef02a12d5310f15ff87dd</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private" static="yes">
@@ -2041,7 +2485,6 @@
   <compound kind="struct">
     <name>Validator</name>
     <filename>struct_validator.html</filename>
-    <base>jam::ConfigValidator</base>
     <member kind="function">
       <type>const Rules &amp;</type>
       <name>getRules</name>
@@ -2055,6 +2498,179 @@
       <anchorfile>struct_validator.html</anchorfile>
       <anchor>af387720572933d5519b0597814433c17</anchor>
       <arglist>(Rules &amp;rules)</arglist>
+    </member>
+  </compound>
+  <compound kind="namespace">
+    <name>files</name>
+    <filename>namespacefiles.html</filename>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>scoutHelp</name>
+      <anchorfile>namespacefiles.html</anchorfile>
+      <anchor>ae21abd6203c9920cc5931ba3d545f0cc</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>screenErase</name>
+      <anchorfile>namespacefiles.html</anchorfile>
+      <anchor>a922549ba65d850fb231e66c77b78ad70</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>scoutTools</name>
+      <anchorfile>namespacefiles.html</anchorfile>
+      <anchor>afbe16d4a008725798eb2560e1caa1197</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="namespace">
+    <name>Id</name>
+    <filename>namespace_id.html</filename>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>epochs</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>a765863cc66ad96a0880eefd82f38815a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>output</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>a5b287d40a6a804d4820bf11914ae771d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>profile</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>af2190fe5ff854c45296742c6c300bd3c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>epoch</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>ab1920089dc4473723ba8bb802b6a4067</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>errorPercent</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>a8109a406a6b842166456768320c64407</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>probability</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>a10a26e46e2f7727073ca37767c4aef64</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>percentile</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>a231aaafc900bb13df29e9526db4cb03e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>system</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>afd3bcda2a5b76b9289d8e9e55df6a5cc</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>toolchain</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>a0c1ddc5f0266bd4ae819701ebf721995</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>flag</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>aa5c4c6670158309b648010e074dae0ef</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>date</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>a543e85bd5a1884ef2dddfdb73a548390</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>sample</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>a07647f8af2f96c6d7fbb5cb63422a58b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>cswitch</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>ae0323ed3d289a9c562a6f18ea5ead37b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>intervalMs</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>a61555f1a000c40b90794f9f6e8ee2d9f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>stackDepth</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>a395512bacd1f398520808b293551573a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>exitCode</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>a9340d64d9d937729e0ca444fe3f58807</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>helpOption</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>a03f570f91aafd7f260faac1e5f1b3e00</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>versionOption</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>a187c06c15b17c3420a041201489883cd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const jam::Identifier</type>
+      <name>mcpOption</name>
+      <anchorfile>namespace_id.html</anchorfile>
+      <anchor>a696c7637f5f5d82cbb5afd434c833b64</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="namespace">
+    <name>map</name>
+    <filename>namespacemap.html</filename>
+    <member kind="variable">
+      <type>const jam::HashMap&lt; jam::String, jam::String &gt;</type>
+      <name>banner</name>
+      <anchorfile>namespacemap.html</anchorfile>
+      <anchor>af9f46d7284f199e8e8600949129008b2</anchor>
+      <arglist></arglist>
     </member>
   </compound>
   <compound kind="namespace">
@@ -2109,24 +2725,15 @@
       <anchor>a9f61dfba4aab183c0a33c730776e3227</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>presetExtension</name>
-      <anchorfile>namespace_project_info.html</anchorfile>
-      <anchor>a8bc2cb4961d15c8b81888e1dafbeca41</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>presetDefault</name>
-      <anchorfile>namespace_project_info.html</anchorfile>
-      <anchor>aa30ca45a1228a1a11b2ecb2f3177ef06</anchor>
-      <arglist></arglist>
-    </member>
   </compound>
   <compound kind="namespace">
     <name>std</name>
     <filename>namespacestd.html</filename>
+  </compound>
+  <compound kind="namespace">
+    <name>text</name>
+    <filename>namespacetext.html</filename>
+    <class kind="struct">text::Diagnostics</class>
   </compound>
   <compound kind="dir">
     <name>generated</name>

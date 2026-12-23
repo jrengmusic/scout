@@ -17,7 +17,7 @@ static jam::Identifier getFrameKey (std::string_view frameName)
     return key.isEmpty() ? jam::Identifier {} : jam::Identifier { key.c_str() };
 }
 
-#if JUCE_MAC or JUCE_LINUX
+#if JAM_MAC || JAM_LINUX
 #include <cxxabi.h>
 
 static constexpr int kernelProcessId { 0 };
@@ -30,13 +30,47 @@ static jam::String getDemangledName (const jam::String& symbolName)
     return status == 0 ? jam::String { demangled.get() } : symbolName;
 }
 
-static jam::Identifier getFrameKey (const std::map<juce::uint64, jam::String>& symbols, juce::uint64 offset, std::string_view imageName)
+static jam::Array<std::pair<uint64_t, jam::String>> getSortedSymbols (jam::Array<std::pair<uint64_t, jam::String>> symbols)
 {
-    const auto symbol { symbols.upper_bound (offset) };
-
-    if (symbol != symbols.begin())
+    std::stable_sort (symbols.begin(), symbols.end(), [] (const auto& left, const auto& right)
     {
-        const auto& [symbolOffset, symbolName] = *std::prev (symbol);
+        const auto& [leftAddress, leftName] = left;
+        const auto& [rightAddress, rightName] = right;
+
+        return leftAddress < rightAddress;
+    });
+
+    const auto uniqueEnd { std::unique (symbols.begin(), symbols.end(), [] (const auto& left, const auto& right)
+    {
+        const auto& [leftAddress, leftName] = left;
+        const auto& [rightAddress, rightName] = right;
+
+        return leftAddress == rightAddress;
+    }) };
+    symbols.resize (static_cast<int> (uniqueEnd - symbols.begin()));
+
+    return symbols;
+}
+
+static const std::pair<uint64_t, jam::String>* getPrecedingSymbol (const jam::Array<std::pair<uint64_t, jam::String>>& symbols, uint64_t address)
+{
+    const auto symbol { std::upper_bound (symbols.begin(), symbols.end(), address, [] (uint64_t value, const auto& entry)
+    {
+        const auto& [entryAddress, entryName] = entry;
+
+        return value < entryAddress;
+    }) };
+
+    if (symbol != symbols.begin()) return &*std::prev (symbol);
+
+    return nullptr;
+}
+
+static jam::Identifier getFrameKey (const jam::Array<std::pair<uint64_t, jam::String>>& symbols, uint64_t offset, std::string_view imageName)
+{
+    if (const auto* symbol { getPrecedingSymbol (symbols, offset) })
+    {
+        const auto& [symbolOffset, symbolName] = *symbol;
         return getFrameKey (getDemangledName (symbolName));
     }
 
@@ -44,7 +78,7 @@ static jam::Identifier getFrameKey (const std::map<juce::uint64, jam::String>& s
 }
 #endif
 
-#if JUCE_MAC
+#if JAM_MAC
 #include <sys/sysctl.h>
 #include <libproc.h>
 #include <sys/proc_info.h>
@@ -58,7 +92,7 @@ static constexpr cpu_type_t hostCpuType { CPU_TYPE_ARM64 };
 static constexpr cpu_type_t hostCpuType { CPU_TYPE_X86_64 };
 #endif
 
-static juce::File getKernelFile()
+static jam::File getKernelFile()
 {
     static constexpr const char* versionName { "kern.version" };
     static constexpr std::string_view kernelsFolder { "/System/Library/Kernels" };
@@ -69,21 +103,22 @@ static juce::File getKernelFile()
     size_t size {};
     [[maybe_unused]] const auto sizeStatus { sysctlbyname (versionName, nullptr, &size, nullptr, 0) };
 
-    jassert (sizeStatus == 0);
+    EXPECT (sizeStatus == 0);
 
-    juce::HeapBlock<char> version { size };
-    [[maybe_unused]] const auto versionStatus { sysctlbyname (versionName, version.get(), &size, nullptr, 0) };
+    jam::Array<char> version;
+    version.malloc (static_cast<int> (size));
+    [[maybe_unused]] const auto versionStatus { sysctlbyname (versionName, version.getData(), &size, nullptr, 0) };
 
-    jassert (versionStatus == 0);
+    EXPECT (versionStatus == 0);
 
-    const auto kernelsDirectory { juce::File (jam::String { kernelsFolder }.toJuceString()) };
-    const auto versionText { jam::String { version.get() } };
+    const jam::File kernelsDirectory { kernelsFolder };
+    const auto versionText { jam::String { version.getData() } };
     const auto kernelName { versionText.contains (armReleaseToken)
                             ? jam::String { releaseKernelPrefix } + versionText.from (armReleaseToken).toLowerCase()
                             : jam::String { defaultKernelName } };
-    const auto kernelFile { kernelsDirectory.getChildFile (kernelName.toJuceString()) };
+    const auto kernelFile { kernelsDirectory.getChildFile (kernelName) };
 
-    jassert (kernelFile.existsAsFile());
+    EXPECT (kernelFile.existsAsFile());
 
     return kernelFile;
 }
@@ -95,7 +130,8 @@ static const jam::String& getKernelImageName()
     return imageName;
 }
 
-static const load_command* getCommand (const void* data, size_t size, const std::function<bool (const load_command*)>& isMatch)
+template <typename Matcher>
+static const load_command* getCommand (const void* data, size_t size, const Matcher& isMatch)
 {
     const auto* base { static_cast<const char*> (data) };
     const auto* header { static_cast<const mach_header_64*> (data) };
@@ -118,7 +154,7 @@ static const load_command* getCommand (const void* data, size_t size, const std:
     return nullptr;
 }
 
-static juce::uint64 getTextAddress (const load_command* command)
+static uint64_t getTextAddress (const load_command* command)
 {
     const void* location { command };
     const auto* segment { static_cast<const segment_command_64*> (location) };
@@ -136,20 +172,20 @@ static jam::String getSymbolName (const char* text)
     return symbolName.startsWith ('_') ? symbolName.substring (1) : symbolName;
 }
 
-static std::map<juce::uint64, jam::String> getTableSymbols (const char* base, const symtab_command* table, juce::uint64 textAddress)
+static jam::Array<std::pair<uint64_t, jam::String>> getTableSymbols (const char* base, const symtab_command* table, uint64_t textAddress)
 {
-    std::map<juce::uint64, jam::String> symbols;
+    jam::Array<std::pair<uint64_t, jam::String>> symbols;
     const void* entriesLocation { base + table->symoff };
     const auto* entries { static_cast<const nlist_64*> (entriesLocation) };
 
     for (const auto* entry { entries }; entry != entries + table->nsyms; ++entry)
         if ((entry->n_type & (N_STAB | N_TYPE)) == N_SECT)
-            symbols.try_emplace (entry->n_value - textAddress, getSymbolName (base + table->stroff + entry->n_un.n_strx));
+            symbols.add ({ entry->n_value - textAddress, getSymbolName (base + table->stroff + entry->n_un.n_strx) });
 
-    return symbols;
+    return getSortedSymbols (std::move (symbols));
 }
 
-static std::map<juce::uint64, jam::String> getSliceSymbols (const char* data, size_t size)
+static jam::Array<std::pair<uint64_t, jam::String>> getSliceSymbols (const char* data, size_t size)
 {
     const auto* tableCommand { getCommand (data, size, [] (const load_command* command) { return command->cmd == LC_SYMTAB; }) };
     const auto* textCommand { getCommand (data, size, [] (const load_command* command) { return getTextAddress (command) != 0; }) };
@@ -157,7 +193,7 @@ static std::map<juce::uint64, jam::String> getSliceSymbols (const char* data, si
     if (tableCommand != nullptr)
     {
         const void* tableLocation { tableCommand };
-        const juce::uint64 textAddress { textCommand != nullptr ? getTextAddress (textCommand) : 0 };
+        const uint64_t textAddress { textCommand != nullptr ? getTextAddress (textCommand) : 0 };
 
         return getTableSymbols (data, static_cast<const symtab_command*> (tableLocation), textAddress);
     }
@@ -165,7 +201,7 @@ static std::map<juce::uint64, jam::String> getSliceSymbols (const char* data, si
     return {};
 }
 
-static std::map<juce::uint64, jam::String> getSymbols (const juce::MemoryBlock& image)
+static jam::Array<std::pair<uint64_t, jam::String>> getSymbols (const jam::MemoryBlock& image)
 {
     const auto* data { static_cast<const char*> (image.getData()) };
     const auto* header { static_cast<const fat_header*> (image.getData()) };
@@ -187,42 +223,39 @@ static std::map<juce::uint64, jam::String> getSymbols (const juce::MemoryBlock& 
     return getSliceSymbols (data, image.getSize());
 }
 
-static bool isSymbolImage (const juce::File& imageFile)
+static bool isSymbolImage (const jam::File& imageFile)
 {
-    juce::FileInputStream stream { imageFile };
+    jam::FileInputStream stream { imageFile };
 
-    const auto magic { static_cast<juce::uint32> (stream.readInt()) };
+    const auto magic { static_cast<uint32_t> (stream.readInt()) };
 
     return magic == MH_MAGIC_64 or magic == FAT_CIGAM;
 }
 
-static const std::map<juce::uint64, jam::String>& getKernelSymbols()
+static const jam::Array<std::pair<uint64_t, jam::String>>& getKernelSymbols()
 {
     static const auto symbols ([]
     {
-        juce::MemoryBlock image;
-        getKernelFile().loadFileAsData (image);
-
-        return getSymbols (image);
+        return getSymbols (getKernelFile().loadFileAsData());
     }());
 
     return symbols;
 }
 
-static juce::uint64 getKernelTextAddress()
+static uint64_t getKernelTextAddress()
 {
     static const auto textAddress { []
     {
-        const juce::MemoryMappedFile image { getKernelFile(), juce::MemoryMappedFile::readOnly };
+        const jam::MemoryMappedFile image { getKernelFile(), jam::MemoryMappedFile::AccessMode::readOnly };
         const auto* textCommand { getCommand (image.getData(), image.getSize(), [] (const load_command* command) { return getTextAddress (command) != 0; }) };
 
-        return textCommand != nullptr ? getTextAddress (textCommand) : juce::uint64 { 0 };
+        return textCommand != nullptr ? getTextAddress (textCommand) : uint64_t { 0 };
     }() };
 
     return textAddress;
 }
 
-jam::Identifier Symbolizer::getOrCreateUserFrameKey (int processId, juce::uint64 address)
+jam::Identifier Symbolizer::getOrCreateUserFrameKey (int processId, uint64_t address)
 {
     auto [keyEntry, isCreated] = frameKeys[processId].try_emplace (address);
     auto& [keyAddress, frameKey] = *keyEntry;
@@ -230,13 +263,12 @@ jam::Identifier Symbolizer::getOrCreateUserFrameKey (int processId, juce::uint64
 
     if (isCreated and proc_pidinfo (processId, PROC_PIDREGIONPATHINFO, address, &region, sizeof (region)) == static_cast<int> (sizeof (region)) and region.prp_vip.vip_path[0] != '\0')
     {
-        const juce::File imageFile { juce::String::fromUTF8 (region.prp_vip.vip_path) };
+        const jam::File imageFile { std::string_view { region.prp_vip.vip_path } };
         auto [symbolEntry, isSymbolsCreated] = imageSymbols.try_emplace (jam::String { imageFile.getFullPathName() });
         auto& [imagePath, symbols] = *symbolEntry;
-        juce::MemoryBlock image;
 
-        if (isSymbolsCreated and isSymbolImage (imageFile) and imageFile.loadFileAsData (image))
-            symbols = getSymbols (image);
+        if (isSymbolsCreated and isSymbolImage (imageFile))
+            symbols = getSymbols (imageFile.loadFileAsData());
 
         frameKey = getFrameKey (symbols, address - region.prp_prinfo.pri_address, jam::String { imageFile.getFileName() });
     }
@@ -245,12 +277,12 @@ jam::Identifier Symbolizer::getOrCreateUserFrameKey (int processId, juce::uint64
 }
 #endif
 
-#if JUCE_LINUX
+#if JAM_LINUX
 #include <elf.h>
 
 static constexpr std::string_view rangeSeparator { "-" };
 
-static juce::uint64 getFileOffset (const juce::MemoryBlock& image, juce::uint64 address)
+static uint64_t getFileOffset (const jam::MemoryBlock& image, uint64_t address)
 {
     const auto* base { static_cast<const char*> (image.getData()) };
     const auto* header { static_cast<const Elf64_Ehdr*> (image.getData()) };
@@ -267,9 +299,9 @@ static juce::uint64 getFileOffset (const juce::MemoryBlock& image, juce::uint64 
     return address;
 }
 
-static std::map<juce::uint64, jam::String> getSymbols (const juce::MemoryBlock& image)
+static jam::Array<std::pair<uint64_t, jam::String>> getSymbols (const jam::MemoryBlock& image)
 {
-    std::map<juce::uint64, jam::String> symbols;
+    jam::Array<std::pair<uint64_t, jam::String>> symbols;
     const auto* base { static_cast<const char*> (image.getData()) };
     const auto* header { static_cast<const Elf64_Ehdr*> (image.getData()) };
 
@@ -289,17 +321,17 @@ static std::map<juce::uint64, jam::String> getSymbols (const juce::MemoryBlock& 
 
                 for (const auto* entry { entries }; entry != entries + section->sh_size / sizeof (Elf64_Sym); ++entry)
                     if (ELF64_ST_TYPE (entry->st_info) == STT_FUNC and entry->st_shndx != SHN_UNDEF)
-                        symbols.try_emplace (getFileOffset (image, entry->st_value), jam::String { base + names->sh_offset + entry->st_name });
+                        symbols.add ({ getFileOffset (image, entry->st_value), jam::String { base + names->sh_offset + entry->st_name } });
             }
         }
     }
 
-    return symbols;
+    return getSortedSymbols (std::move (symbols));
 }
 
-static bool isSymbolImage (const juce::File& imageFile)
+static bool isSymbolImage (const jam::File& imageFile)
 {
-    juce::FileInputStream stream { imageFile };
+    jam::FileInputStream stream { imageFile };
     char magic[SELFMAG] {};
 
     stream.read (magic, SELFMAG);
@@ -307,7 +339,7 @@ static bool isSymbolImage (const juce::File& imageFile)
     return std::memcmp (magic, ELFMAG, SELFMAG) == 0;
 }
 
-static const std::map<juce::uint64, jam::String>& getKernelSymbols()
+static const jam::Array<std::pair<uint64_t, jam::String>>& getKernelSymbols()
 {
     static const auto symbols ([]
     {
@@ -317,43 +349,49 @@ static const std::map<juce::uint64, jam::String>& getKernelSymbols()
         static constexpr int typeField { 1 };
         static constexpr int nameField { 2 };
 
-        std::map<juce::uint64, jam::String> kernelSymbols;
+        jam::Array<std::pair<uint64_t, jam::String>> kernelSymbols;
 
-        for (const auto& line : jam::Strings::fromLines (jam::String { juce::File (jam::String { kernelSymbolsPath }.toJuceString()).loadFileAsString() }))
+        auto lines (jam::Strings::fromLines (jam::File { kernelSymbolsPath }.loadFileAsString()));
+        lines.removeEmptyStrings();
+
+        for (const auto& line : lines)
         {
-            const auto fields { jam::Strings::fromTokens (line, false) };
+            const auto fields (jam::Strings::fromTokens (line, false));
             const auto addressView { fields.getView (addressField) };
-            juce::uint64 address {};
-            std::from_chars (addressView.data(), addressView.data() + addressView.size(), address, jam::Document::hexadecimalRadix);
+            uint64_t address {};
+            std::from_chars (addressView.data(), addressView.data() + addressView.size(), address, jam::Codec::Hex::radix);
 
             if (address != 0 and fields.getView (typeField).find_first_of (textTypes) != std::string_view::npos)
-                kernelSymbols.try_emplace (address, fields.at (nameField));
+                kernelSymbols.add ({ address, fields.at (nameField) });
         }
 
-        return kernelSymbols;
+        return getSortedSymbols (std::move (kernelSymbols));
     }());
 
     return symbols;
 }
 
-static std::map<juce::uint64, jam::String> getRegions (int processId)
+static jam::Array<std::pair<uint64_t, jam::String>> getRegions (int processId)
 {
     static constexpr std::string_view procPath { "/proc" };
     static constexpr std::string_view mapsName { "maps" };
 
-    std::map<juce::uint64, jam::String> regions;
-    const auto mapsFile { juce::File (jam::String { procPath }.toJuceString()).getChildFile (juce::String (processId)).getChildFile (jam::String { mapsName }.toJuceString()) };
+    jam::Array<std::pair<uint64_t, jam::String>> regions;
+    const auto mapsFile { jam::File { procPath }.getChildFile (jam::String (processId)).getChildFile (mapsName) };
 
-    for (const auto& line : jam::Strings::fromLines (jam::String { mapsFile.loadFileAsString() }))
+    auto lines (jam::Strings::fromLines (mapsFile.loadFileAsString()));
+    lines.removeEmptyStrings();
+
+    for (const auto& line : lines)
     {
-        const auto rangeText { jam::String { line }.upTo (rangeSeparator) };
+        const auto rangeText { line.upTo (rangeSeparator) };
         const auto rangeView { jam::Strings::getView (rangeText) };
-        juce::uint64 startAddress {};
-        std::from_chars (rangeView.data(), rangeView.data() + rangeView.size(), startAddress, jam::Document::hexadecimalRadix);
-        regions.try_emplace (startAddress, line);
+        uint64_t startAddress {};
+        std::from_chars (rangeView.data(), rangeView.data() + rangeView.size(), startAddress, jam::Codec::Hex::radix);
+        regions.add ({ startAddress, jam::String { line } });
     }
 
-    return regions;
+    return getSortedSymbols (std::move (regions));
 }
 
 static const jam::String& getKernelImageName()
@@ -364,7 +402,7 @@ static const jam::String& getKernelImageName()
     return imageName;
 }
 
-jam::Identifier Symbolizer::getOrCreateUserFrameKey (int processId, juce::uint64 address)
+jam::Identifier Symbolizer::getOrCreateUserFrameKey (int processId, uint64_t address)
 {
     auto [keyEntry, isCreated] = frameKeys[processId].try_emplace (address);
     auto& [keyAddress, frameKey] = *keyEntry;
@@ -377,11 +415,9 @@ jam::Identifier Symbolizer::getOrCreateUserFrameKey (int processId, juce::uint64
         if (isRegionsCreated)
             processRegions = getRegions (processId);
 
-        const auto region { processRegions.upper_bound (address) };
-
-        if (region != processRegions.begin())
+        if (const auto* region { getPrecedingSymbol (processRegions, address) })
         {
-            const auto& [regionStart, regionText] = *std::prev (region);
+            const auto& [regionStart, regionText] = *region;
             frameKey = getOrCreateImageFrameKey (regionText, regionStart, address);
         }
     }
@@ -389,33 +425,31 @@ jam::Identifier Symbolizer::getOrCreateUserFrameKey (int processId, juce::uint64
     return frameKey;
 }
 
-jam::Identifier Symbolizer::getOrCreateImageFrameKey (std::string_view regionText, juce::uint64 regionStart, juce::uint64 address)
+jam::Identifier Symbolizer::getOrCreateImageFrameKey (std::string_view regionText, uint64_t regionStart, uint64_t address)
 {
     static constexpr int rangeField { 0 };
     static constexpr int offsetField { 2 };
-    static constexpr int imagePathField { 5 };
-    static constexpr char rootCharacter { '/' };
-    static constexpr std::string_view pathSeparator { " " };
+    static constexpr std::string_view rootText { "/" };
 
-    const auto fields { jam::Strings::fromTokens (regionText, false) };
+    const auto fields (jam::Strings::fromTokens (regionText, false));
     const auto rangeEndText { jam::String { fields.getView (rangeField) }.from (rangeSeparator) };
     const auto rangeEndView { jam::Strings::getView (rangeEndText) };
     const auto offsetView { fields.getView (offsetField) };
-    juce::uint64 regionEnd {};
-    juce::uint64 regionOffset {};
-    std::from_chars (rangeEndView.data(), rangeEndView.data() + rangeEndView.size(), regionEnd, jam::Document::hexadecimalRadix);
-    std::from_chars (offsetView.data(), offsetView.data() + offsetView.size(), regionOffset, jam::Document::hexadecimalRadix);
+    uint64_t regionEnd {};
+    uint64_t regionOffset {};
+    std::from_chars (rangeEndView.data(), rangeEndView.data() + rangeEndView.size(), regionEnd, jam::Codec::Hex::radix);
+    std::from_chars (offsetView.data(), offsetView.data() + offsetView.size(), regionOffset, jam::Codec::Hex::radix);
+    const auto imagePathText { jam::String { regionText }.from (rootText, true) };
     jam::Identifier frameKey;
 
-    if (address < regionEnd and not fields.getView (imagePathField).empty() and fields.getView (imagePathField).front() == rootCharacter)
+    if (address < regionEnd and imagePathText.isNotEmpty())
     {
-        const juce::File imageFile { fields.joinIntoString (pathSeparator, imagePathField).toJuceString() };
+        const jam::File imageFile { imagePathText };
         auto [symbolEntry, isSymbolsCreated] = imageSymbols.try_emplace (jam::String { imageFile.getFullPathName() });
         auto& [imagePath, symbols] = *symbolEntry;
-        juce::MemoryBlock image;
 
-        if (isSymbolsCreated and isSymbolImage (imageFile) and imageFile.loadFileAsData (image))
-            symbols = getSymbols (image);
+        if (isSymbolsCreated and isSymbolImage (imageFile))
+            symbols = getSymbols (imageFile.loadFileAsData());
 
         frameKey = getFrameKey (symbols, address - regionStart + regionOffset, jam::String { imageFile.getFileName() });
     }
@@ -424,15 +458,15 @@ jam::Identifier Symbolizer::getOrCreateImageFrameKey (std::string_view regionTex
 }
 #endif
 
-#if JUCE_MAC or JUCE_LINUX
-jam::Identifier Symbolizer::getOrCreateKernelFrameKey (juce::uint64 address)
+#if JAM_MAC || JAM_LINUX
+jam::Identifier Symbolizer::getOrCreateKernelFrameKey (uint64_t address)
 {
     auto [keyEntry, isCreated] = frameKeys[kernelProcessId].try_emplace (address);
     auto& [keyAddress, frameKey] = *keyEntry;
 
     if (isCreated)
     {
-#if JUCE_MAC
+#if JAM_MAC
         frameKey = getFrameKey (getKernelSymbols(), address - getKernelTextAddress(), getKernelImageName());
 #else
         frameKey = getFrameKey (getKernelSymbols(), address, getKernelImageName());
@@ -443,19 +477,19 @@ jam::Identifier Symbolizer::getOrCreateKernelFrameKey (juce::uint64 address)
 }
 #endif
 
-#if JUCE_WINDOWS
+#if JAM_WINDOWS
 #include "generated/Generated.h"
 #include <dbghelp.h>
 #include <psapi.h>
 
 #pragma comment (lib, "psapi.lib")
 
-juce::Result getResult (const char* name, ULONG status)
+jam::Result getResult (const char* name, ULONG status)
 {
     if (status == ERROR_SUCCESS)
-        return juce::Result::ok();
+        return jam::Result::ok();
 
-    return juce::Result::fail ((jam::String { name } + Id::diagnosticSeparator + std::system_category().message (static_cast<int> (status))).toJuceString());
+    return jam::Result::fail (jam::String { name } + Id::diagnosticSeparator + std::system_category().message (static_cast<int> (status)));
 }
 
 static jam::String getDosPath (std::string_view ntPath)
@@ -465,21 +499,20 @@ static jam::String getDosPath (std::string_view ntPath)
         static constexpr std::string_view deviceNamespace { "??" };
         static constexpr std::string_view systemRootName { "SystemRoot" };
 
-        const jam::String separator { juce::File::getSeparatorString() };
-        juce::Array<juce::File> roots;
+        const jam::String separator { jam::File::getSeparatorString() };
+        const auto roots (jam::File::findFileSystemRoots());
         jam::HashMap<jam::String, jam::String> drivePrefixes;
 
-        juce::File::findFileSystemRoots (roots);
         drivePrefixes.insert ({ separator + deviceNamespace + separator, jam::String {} });
-        drivePrefixes.insert ({ separator + systemRootName + separator, jam::String { juce::File::getSpecialLocation (juce::File::windowsSystemDirectory).getParentDirectory().getFullPathName() } + separator });
+        drivePrefixes.insert ({ separator + systemRootName + separator, jam::String { jam::File::getSpecialLocation (jam::File::SpecialLocationType::windowsSystemDirectory).getParentDirectory().getFullPathName() } + separator });
 
         for (const auto& root : roots)
         {
             wchar_t target[MAX_PATH] {};
             const jam::String rootPath { root.getFullPathName() };
 
-            if (QueryDosDeviceW (rootPath.upTo (separator).toJuceString().toWideCharPointer(), target, MAX_PATH) > 0)
-                drivePrefixes.insert ({ jam::String { juce::String (target) } + separator, rootPath });
+            if (QueryDosDeviceW (jam::Codec::Utf16::toWideString (rootPath.upTo (separator)).c_str(), target, MAX_PATH) > 0)
+                drivePrefixes.insert ({ jam::Codec::Utf16::fromWideString (target) + separator, rootPath });
         }
 
         return drivePrefixes;
@@ -493,9 +526,9 @@ static jam::String getDosPath (std::string_view ntPath)
     return targetPath;
 }
 
-static jam::Identifier getFrameKey (HANDLE symbolHandle, juce::uint64 address)
+static jam::Identifier getFrameKey (HANDLE symbolHandle, uint64_t address)
 {
-    juce::MemoryBlock symbolBlock { sizeof (SYMBOL_INFOW) + MAX_SYM_NAME * sizeof (wchar_t), true };
+    jam::MemoryBlock symbolBlock { sizeof (SYMBOL_INFOW) + MAX_SYM_NAME * sizeof (wchar_t), true };
     auto* symbol { static_cast<SYMBOL_INFOW*> (symbolBlock.getData()) };
     IMAGEHLP_MODULEW64 moduleInfo {};
     DWORD64 displacement {};
@@ -505,49 +538,52 @@ static jam::Identifier getFrameKey (HANDLE symbolHandle, juce::uint64 address)
     moduleInfo.SizeOfStruct = sizeof (moduleInfo);
 
     if (SymFromAddrW (symbolHandle, address, &displacement, symbol))
-        return getFrameKey (jam::String { juce::String (symbol->Name) });
+        return getFrameKey (jam::Codec::Utf16::fromWideString (symbol->Name));
 
     if (SymGetModuleInfoW64 (symbolHandle, address, &moduleInfo))
-        return getFrameKey (jam::String { juce::File (juce::String (moduleInfo.ImageName)).getFileName() });
+        return getFrameKey (jam::File { jam::Codec::Utf16::fromWideString (moduleInfo.ImageName) }.getFileName());
 
     return jam::Identifier();
 }
 
-juce::Result Symbolizer::addDrivers()
+jam::Result Symbolizer::addDrivers()
 {
     DWORD neededBytes {};
     EnumDeviceDrivers (nullptr, 0, &neededBytes);
 
-    juce::HeapBlock<LPVOID> bases { neededBytes / sizeof (LPVOID) };
+    jam::Array<LPVOID> bases;
+    bases.malloc (static_cast<int> (neededBytes / sizeof (LPVOID)));
     DWORD returnedBytes {};
-    const auto isEnumerated { EnumDeviceDrivers (bases.get(), neededBytes, &returnedBytes) };
-    const auto kernelHandle { getOrCreateSymbolHandle (kernelProcessId) };
+    const auto isEnumerated { EnumDeviceDrivers (bases.getData(), neededBytes, &returnedBytes) };
 
     if (isEnumerated)
     {
+        const auto kernelHandle { getOrCreateSymbolHandle (kernelProcessId) };
+
         for (DWORD index { 0 }; index < returnedBytes / sizeof (LPVOID); ++index)
         {
             wchar_t path[MAX_PATH] {};
 
-            [[maybe_unused]] const auto pathLength { GetDeviceDriverFileNameW (bases[index], path, MAX_PATH) };
+            [[maybe_unused]] const auto pathLength { GetDeviceDriverFileNameW (bases.at (static_cast<int> (index)), path, MAX_PATH) };
 
-            jassert (pathLength > 0);
+            EXPECT (pathLength > 0);
 
-            [[maybe_unused]] const auto loadedBase { SymLoadModuleExW (kernelHandle, nullptr, getDosPath (jam::String { juce::String (path) }).toJuceString().toWideCharPointer(), nullptr, reinterpret_cast<DWORD64> (bases[index]), 0, nullptr, 0) };
+            const auto dosPath (jam::Codec::Utf16::toWideString (getDosPath (jam::Codec::Utf16::fromWideString (path))));
+            [[maybe_unused]] const auto loadedBase { SymLoadModuleExW (kernelHandle, nullptr, dosPath.c_str(), nullptr, reinterpret_cast<DWORD64> (bases.at (static_cast<int> (index))), 0, nullptr, 0) };
 
-            jassert (loadedBase != 0 or GetLastError() == ERROR_SUCCESS);
+            EXPECT (loadedBase != 0 or GetLastError() == ERROR_SUCCESS);
         }
     }
 
     return getResult ("EnumDeviceDrivers", isEnumerated ? ERROR_SUCCESS : GetLastError());
 }
 
-void Symbolizer::addImage (int processId, juce::uint64 imageBase, juce::uint64 imageSize, std::string_view imagePath)
+void Symbolizer::addImage (int processId, uint64_t imageBase, uint64_t imageSize, std::string_view imagePath)
 {
-    const auto dosPath { getDosPath (imagePath).toJuceString() };
-    [[maybe_unused]] const auto loadedBase { SymLoadModuleExW (getOrCreateSymbolHandle (processId), nullptr, dosPath.toWideCharPointer(), nullptr, imageBase, static_cast<DWORD> (imageSize), nullptr, 0) };
+    const auto dosPath (jam::Codec::Utf16::toWideString (getDosPath (imagePath)));
+    [[maybe_unused]] const auto loadedBase { SymLoadModuleExW (getOrCreateSymbolHandle (processId), nullptr, dosPath.c_str(), nullptr, imageBase, static_cast<DWORD> (imageSize), nullptr, 0) };
 
-    jassert (loadedBase != 0 or GetLastError() == ERROR_SUCCESS);
+    EXPECT (loadedBase != 0 or GetLastError() == ERROR_SUCCESS);
 }
 
 HANDLE Symbolizer::getOrCreateSymbolHandle (int processId)
@@ -561,13 +597,13 @@ HANDLE Symbolizer::getOrCreateSymbolHandle (int processId)
 
         [[maybe_unused]] const auto isInitialized { SymInitializeW (symbolHandle, nullptr, FALSE) };
 
-        jassert (isInitialized);
+        EXPECT (isInitialized);
     }
 
     return symbolHandle;
 }
 
-jam::Identifier Symbolizer::getOrCreateFrameKey (int processId, juce::uint64 address)
+jam::Identifier Symbolizer::getOrCreateFrameKey (int processId, uint64_t address)
 {
     auto [keyEntry, isCreated] = frameKeys[processId].try_emplace (address);
     auto& [keyAddress, frameKey] = *keyEntry;

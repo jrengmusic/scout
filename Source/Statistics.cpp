@@ -1,23 +1,22 @@
 #include "Statistics.h"
 
-Statistics::Statistics (const juce::Array<juce::var>& samples)
+Statistics::Statistics (const jam::Array<jam::PropertyValue>& samples)
 {
-    static constexpr juce::int64 sampleCount { 1 };
+    static constexpr int64_t sampleCount { 1 };
 
-    jassert (not samples.isEmpty());
+    EXPECT (not samples.isEmpty());
 
     for (const auto& sample : samples)
-        sorted.add (static_cast<double> (sample));
+        sorted.add (jam::PropertyConvert::toDouble (sample));
 
     sorted.sort();
 
-    for (int index { 0 }; index < sorted.size(); ++index)
-        counts.add (sampleCount);
+    counts.insertMultiple (0, sampleCount, sorted.size());
 }
 
-Statistics::Statistics (const jam::Array<juce::int64>& bins)
+Statistics::Statistics (const jam::Array<int64_t>& bins)
 {
-    jassert (bins.size() == jam::Profiler::numBins);
+    EXPECT (bins.size() == jam::Profiler::numBins);
 
     for (int bin { 0 }; bin < jam::Profiler::numBins; ++bin)
     {
@@ -28,20 +27,20 @@ Statistics::Statistics (const jam::Array<juce::int64>& bins)
         }
     }
 
-    jassert (not sorted.isEmpty());
+    EXPECT (not sorted.isEmpty());
 }
 
-double Statistics::getPercentile (const jam::Array<double>& sortedValues, const jam::Array<juce::int64>& valueCounts, double rank) noexcept
+double Statistics::getPercentile (const jam::Array<double>& sortedValues, const jam::Array<int64_t>& valueCounts, double rank) noexcept
 {
-    const auto total { std::accumulate (valueCounts.begin(), valueCounts.end(), juce::int64 { 0 }) };
+    const auto total { std::accumulate (valueCounts.begin(), valueCounts.end(), int64_t { 0 }) };
     const auto position { rank / percentScale * static_cast<double> (total - 1) };
-    const auto lowerIndex { static_cast<juce::int64> (std::floor (position)) };
-    const auto upperIndex { static_cast<juce::int64> (std::ceil (position)) };
+    const auto lowerIndex { static_cast<int64_t> (std::floor (position)) };
+    const auto upperIndex { static_cast<int64_t> (std::ceil (position)) };
     const auto fraction { position - std::floor (position) };
 
-    const auto getSortedValue { [&sortedValues, &valueCounts] (juce::int64 virtualIndex)
+    const auto getSortedValue { [&sortedValues, &valueCounts] (int64_t virtualIndex)
     {
-        juce::int64 cumulative { 0 };
+        int64_t cumulative { 0 };
 
         for (int index { 0 }; index < sortedValues.size(); ++index)
         {
@@ -82,10 +81,10 @@ double Statistics::getErrorPercent() const
     for (int index { 0 }; index < sorted.size(); ++index)
         order.add (index);
 
-    std::sort (order.begin(), order.end(), [&getDeviation] (int first, int second) { return getDeviation (first) < getDeviation (second); });
+    order.sort ([&getDeviation] (int first, int second) { return getDeviation (first) < getDeviation (second); });
 
     jam::Array<double> deviations;
-    jam::Array<juce::int64> deviationCounts;
+    jam::Array<int64_t> deviationCounts;
 
     for (const auto index : order)
     {
@@ -93,13 +92,13 @@ double Statistics::getErrorPercent() const
         deviationCounts.add (counts.at (index));
     }
 
-    if (not jam::Math::exactlyEqual (median, 0.0)) return getPercentile (deviations, deviationCounts, medianRank) / median * percentScale;
+    if (not jam::Utilities::exactlyEqual (median, 0.0)) return getPercentile (deviations, deviationCounts, medianRank) / median * percentScale;
     return 0.0;
 }
 
-juce::int64 Statistics::getCount() const noexcept
+int64_t Statistics::getCount() const noexcept
 {
-    return std::accumulate (counts.begin(), counts.end(), juce::int64 { 0 });
+    return std::accumulate (counts.begin(), counts.end(), int64_t { 0 });
 }
 
 double Statistics::getMinimum() const noexcept
@@ -123,8 +122,8 @@ double Statistics::getProbability (const Statistics& current, const Statistics& 
         const auto firstCount { statistics.counts.begin() + (first - statistics.sorted.begin()) };
         const auto lastCount { statistics.counts.begin() + (last - statistics.sorted.begin()) };
 
-        return std::pair<juce::int64, juce::int64> { std::accumulate (statistics.counts.begin(), firstCount, juce::int64 { 0 }),
-                                                     std::accumulate (firstCount, lastCount, juce::int64 { 0 }) };
+        return std::pair<int64_t, int64_t> { std::accumulate (statistics.counts.begin(), firstCount, int64_t { 0 }),
+                                             std::accumulate (firstCount, lastCount, int64_t { 0 }) };
     } };
 
     const auto currentCount { static_cast<double> (current.getCount()) };
@@ -145,5 +144,5 @@ double Statistics::getProbability (const Statistics& current, const Statistics& 
     const auto deviation { std::sqrt (pairCount * (currentCount + baselineCount + rankOffset) / varianceDivisor) };
     const auto standardScore { (rankSum - currentCount * (currentCount + rankOffset) * half - pairCount * half) / deviation };
 
-    return std::erfc (std::abs (standardScore) / jam::Math::sqrt2<double>);
+    return std::erfc (std::abs (standardScore) / jam::Utilities::sqrt2<double>);
 }

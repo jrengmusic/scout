@@ -1,0 +1,18 @@
+{
+  "resultType": "complete",
+  "supportedVersions": [
+    "2026-07-28"
+  ],
+  "capabilities": {
+    "tools": {}
+  },
+  "ttlMs": 0,
+  "cacheScope": "public",
+  "instructions": "scout measures a program and samples its stacks. One markdown manifest names the build steps, the command, the epochs, the report file and the baseline.\nUse scout in place of a hand-written benchmark harness and in place of a debugger script that measures time.\nOne tool, run. It takes the absolute path of the manifest. The description of run gives the manifest format.\nscout runs each row of each toolchain table, then the epochs of the run table, then it writes the report.\nA manifest with a sample table runs under sudo -n.",
+  "_meta": {
+    "io.modelcontextprotocol/serverInfo": {
+      "name": "scout",
+      "version": "0.0.1"
+    }
+  }
+}

@@ -42,35 +42,41 @@
         <childnode refid="10" relation="include">
         </childnode>
       </node>
-      <node id="12">
+      <node id="11">
+        <label>Symbolizer.cpp</label>
+        <link refid="_symbolizer_8cpp"/>
+      </node>
+      <node id="13">
         <label>ToolServer.cpp</label>
         <link refid="_tool_server_8cpp"/>
       </node>
-      <node id="11">
+      <node id="12">
         <label>ToolServer.h</label>
         <link refid="_tool_server_8h"/>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="13" relation="include">
         </childnode>
       </node>
-      <node id="14">
+      <node id="15">
         <label>Toolchain.cpp</label>
         <link refid="_toolchain_8cpp"/>
       </node>
-      <node id="13">
+      <node id="14">
         <label>Toolchain.h</label>
         <link refid="_toolchain_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
       </node>
       <node id="10">
         <label>Validator.cpp</label>
         <link refid="_validator_8cpp"/>
       </node>
-      <node id="15">
+      <node id="16">
         <label>Validator.h</label>
         <link refid="_validator_8h"/>
         <childnode refid="5" relation="include">
@@ -78,7 +84,7 @@
         <childnode refid="10" relation="include">
         </childnode>
       </node>
-      <node id="16">
+      <node id="17">
         <label>generated/Generated.cpp</label>
         <link refid="_generated_8cpp"/>
       </node>
@@ -97,11 +103,13 @@
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="13" relation="include">
+        <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="14" relation="include">
         </childnode>
         <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -137,11 +145,11 @@
 <codeline lineno="21"><highlight class="normal"></highlight></codeline>
 <codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="23"><highlight class="normal"></highlight></codeline>
-<codeline lineno="24"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacemap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">map</ref></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacemap" kindref="compound">map</ref></highlight></codeline>
 <codeline lineno="25"><highlight class="normal">{</highlight></codeline>
 <codeline lineno="26"><highlight class="normal"></highlight><highlight class="comment">/*_____________________________________________________________________________*/</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="27"><highlight class="normal"></highlight></codeline>
-<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>jam::HashMap&lt;juce::String,<sp/>juce::String&gt;<sp/><ref refid="namespacemap_1a1662c21339f1c14339e65f221d7b126d" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">banner</ref>;</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>jam::HashMap&lt;jam::String,<sp/>jam::String&gt;<sp/><ref refid="namespacemap_1af9f46d7284f199e8e8600949129008b2" kindref="member">banner</ref>;</highlight></codeline>
 <codeline lineno="29"><highlight class="normal"></highlight></codeline>
 <codeline lineno="31"><highlight class="normal">}</highlight><highlight class="comment">//<sp/>namespace<sp/>map</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>

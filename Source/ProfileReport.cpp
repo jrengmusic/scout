@@ -1,11 +1,11 @@
 #include "ProfileReport.h"
 #include "generated/Generated.h"
 
-bool ProfileReport::toFile (const juce::ValueTree& profiles, const jam::Properties<jam::PropertyValue>& properties, const juce::File& outputFile)
+bool ProfileReport::toFile (const jam::Properties& profiles, const jam::HashMap<jam::Identifier, jam::PropertyValue>& properties, const jam::File& outputFile)
 {
     auto document { jam::ConfigDocument::toDocument (profiles) };
 
-    for (const auto& benchmark : profiles)
+    for (const auto benchmark : profiles)
         addChart (document, benchmark);
 
     document.addProperties (properties);
@@ -13,134 +13,146 @@ bool ProfileReport::toFile (const juce::ValueTree& profiles, const jam::Properti
     return jam::MarkdownWriter { jam::MarkdownWriter::defaultLineWrap, { { Id::samples, jam::Profiler::samplesColumnWidth }, { Id::bins, jam::Profiler::samplesColumnWidth } } }.toFile (document, outputFile);
 }
 
-juce::ValueTree ProfileReport::getProfile (const jam::Identifier& benchmarkType,
-                                           const jam::HashMap<jam::Identifier, juce::Array<juce::var>>& samples,
+jam::Properties ProfileReport::getProfile (const jam::Identifier& benchmarkType,
+                                           const jam::HashMap<jam::Identifier, jam::Array<jam::PropertyValue>>& samples,
                                            const jam::HashMap<jam::Identifier, int>& calls,
                                            const jam::HashMap<jam::Identifier, jam::String>& units,
-                                           const juce::ValueTree& baselineProfile)
+                                           const jam::Properties& baselineProfile)
 {
-    juce::ValueTree profile { benchmarkType.toJuceIdentifier() };
+    jam::Properties profile { benchmarkType };
 
     for (const auto& [zoneKey, zoneSamples] : samples)
     {
         const Statistics statistics { zoneSamples };
         auto zone { getZone (zoneKey, statistics, calls.at (zoneKey), units.at (zoneKey)) };
-        zone.setProperty (Id::samples.toJuceIdentifier(), juce::var (zoneSamples), nullptr);
 
-        const auto baselineZone { baselineProfile.getChildWithName (jam::Identifier::toType (zoneKey).toJuceIdentifier()) };
-        if (baselineZone.isValid())
-            addComparison (zone, statistics, baselineZone);
+        jam::Strings sampleTexts;
 
-        profile.appendChild (zone, nullptr);
+        for (const auto& sample : zoneSamples)
+            sampleTexts.add (jam::PropertyConvert::toString (sample));
+
+        zone.setProperty (Id::samples, jam::PropertyValue { std::move (sampleTexts) });
+
+        addComparison (zone, statistics, baselineProfile);
+
+        profile.appendChild (zone);
     }
 
     return profile;
 }
 
-juce::ValueTree ProfileReport::getProfile (const jam::Identifier& benchmarkType,
-                                           const jam::HashMap<jam::Identifier, jam::Array<juce::int64>>& bins,
+jam::Properties ProfileReport::getProfile (const jam::Identifier& benchmarkType,
+                                           const jam::HashMap<jam::Identifier, jam::Array<int64_t>>& bins,
                                            const jam::HashMap<jam::Identifier, jam::String>& units,
-                                           const juce::ValueTree& baselineProfile)
+                                           const jam::Properties& baselineProfile)
 {
-    juce::ValueTree profile { benchmarkType.toJuceIdentifier() };
+    jam::Properties profile { benchmarkType };
 
     for (const auto& [zoneKey, zoneBins] : bins)
     {
-        juce::Array<juce::var> binCounts;
+        jam::Strings binTexts;
 
         for (const auto binCount : zoneBins)
-            binCounts.add (juce::var (binCount));
+            binTexts.add (jam::String { binCount });
 
         const Statistics statistics { zoneBins };
         auto zone { getZone (zoneKey, statistics, static_cast<int> (statistics.getCount()), units.at (zoneKey)) };
-        zone.setProperty (Id::percentile.toJuceIdentifier(), statistics.getPercentile(), nullptr);
-        zone.setProperty (Id::bins.toJuceIdentifier(), juce::var (binCounts), nullptr);
+        zone.setProperty (Id::percentile, jam::PropertyValue { statistics.getPercentile() });
+        zone.setProperty (Id::bins, jam::PropertyValue { std::move (binTexts) });
 
-        const auto baselineZone { baselineProfile.getChildWithName (jam::Identifier::toType (zoneKey).toJuceIdentifier()) };
-        if (baselineZone.isValid())
-            addComparison (zone, statistics, baselineZone);
+        addComparison (zone, statistics, baselineProfile);
 
-        profile.appendChild (zone, nullptr);
+        profile.appendChild (zone);
     }
 
     return profile;
 }
 
-juce::ValueTree ProfileReport::getZone (const jam::Identifier& zoneKey, const Statistics& statistics, int calls, std::string_view unit)
+jam::Properties ProfileReport::getZone (const jam::Identifier& zoneKey, const Statistics& statistics, int calls, std::string_view unit)
 {
-    juce::ValueTree zone { zoneKey.toJuceIdentifier() };
-    zone.setProperty (Id::value.toJuceIdentifier(), statistics.getMedian(), nullptr);
-    zone.setProperty (Id::errorPercent.toJuceIdentifier(), statistics.getErrorPercent(), nullptr);
-    zone.setProperty (Id::min.toJuceIdentifier(), statistics.getMinimum(), nullptr);
-    zone.setProperty (Id::max.toJuceIdentifier(), statistics.getMaximum(), nullptr);
-    zone.setProperty (Id::calls.toJuceIdentifier(), calls, nullptr);
-    zone.setProperty (Id::unit.toJuceIdentifier(), jam::String { unit }.toJuceString(), nullptr);
+    jam::Properties zone { zoneKey };
+    zone.setProperty (Id::value, jam::PropertyValue { statistics.getMedian() });
+    zone.setProperty (Id::errorPercent, jam::PropertyValue { statistics.getErrorPercent() });
+    zone.setProperty (Id::min, jam::PropertyValue { statistics.getMinimum() });
+    zone.setProperty (Id::max, jam::PropertyValue { statistics.getMaximum() });
+    zone.setProperty (Id::calls, jam::PropertyValue { calls });
+    zone.setProperty (Id::unit, jam::PropertyValue { jam::String { unit } });
     return zone;
 }
 
-Statistics ProfileReport::getStatistics (const juce::ValueTree& baselineZone)
+Statistics ProfileReport::getStatistics (const jam::Properties& baselineZone)
 {
-    const auto distributionKey { baselineZone.hasProperty (Id::bins.toJuceIdentifier()) ? Id::bins : Id::samples };
-    const auto distributionText { baselineZone[distributionKey.toJuceIdentifier()].toString() };
-    auto distributionView { jam::Strings::getView (distributionText) };
-    const auto result { jam::ConfigDocument::getValueTypes().get (Id::numbers, distributionView) };
-    const auto& numbers { *result.getArray() };
+    const auto distributionKey { baselineZone.hasProperty (Id::bins) ? Id::bins : Id::samples };
+    const auto distributionText { jam::PropertyConvert::toString (baselineZone.getProperty (distributionKey)) };
+    const auto result { jam::ConfigDocument::getValueTypes().get (Id::numbers, jam::Strings::getView (distributionText)) };
+    const auto* numbers { std::get_if<jam::Strings> (&result) };
 
-    if (baselineZone.hasProperty (Id::bins.toJuceIdentifier()))
+    EXPECT (numbers != nullptr);
+
+    if (baselineZone.hasProperty (Id::bins))
     {
-        jam::Array<juce::int64> zoneBins;
+        jam::Array<int64_t> zoneBins;
 
-        for (const auto& number : numbers)
-            zoneBins.add (static_cast<juce::int64> (number));
+        for (int index { 0 }; index < numbers->size(); ++index)
+            zoneBins.add (jam::Codec::Decimal::parseInteger<int64_t> (numbers->getView (index)));
 
         return Statistics { zoneBins };
     }
 
-    return Statistics { numbers };
+    jam::Array<jam::PropertyValue> zoneSamples;
+
+    for (int index { 0 }; index < numbers->size(); ++index)
+        zoneSamples.add (jam::PropertyValue { jam::String::getDoubleValue (numbers->getView (index)) });
+
+    return Statistics { zoneSamples };
 }
 
-void ProfileReport::addComparison (juce::ValueTree& zone, const Statistics& statistics, const juce::ValueTree& baselineZone)
+void ProfileReport::addComparison (jam::Properties& zone, const Statistics& statistics, const jam::Properties& baselineProfile)
 {
-    const auto median { static_cast<double> (zone[Id::value.toJuceIdentifier()]) };
-    const auto baselineMedian { static_cast<double> (baselineZone[Id::value.toJuceIdentifier()]) };
+    const auto baselineZone { baselineProfile.getChildWithName (jam::Identifier::toType (zone.getType())) };
 
-    zone.setProperty (Id::baseline.toJuceIdentifier(), baselineMedian, nullptr);
+    if (baselineZone.isValid())
+    {
+        const auto median { jam::PropertyConvert::toDouble (zone.getProperty (Id::value)) };
+        const auto baselineMedian { jam::PropertyConvert::toDouble (baselineZone.getProperty (Id::value)) };
 
-    zone.setProperty (Id::change.toJuceIdentifier(),
-                      jam::Math::exactlyEqual (baselineMedian, 0.0)
-                          ? juce::var { juce::String() }
-                          : juce::var { (median - baselineMedian) / baselineMedian * Statistics::percentScale },
-                      nullptr);
+        zone.setProperty (Id::baseline, jam::PropertyValue { baselineMedian });
 
-    zone.setProperty (Id::probability.toJuceIdentifier(), Statistics::getProbability (statistics, getStatistics (baselineZone)), nullptr);
+        zone.setProperty (Id::change,
+                          jam::Utilities::exactlyEqual (baselineMedian, 0.0)
+                              ? jam::PropertyValue { jam::String {} }
+                              : jam::PropertyValue { (median - baselineMedian) / baselineMedian * Statistics::percentScale });
+
+        zone.setProperty (Id::probability, jam::PropertyValue { Statistics::getProbability (statistics, getStatistics (baselineZone)) });
+    }
 }
 
-void ProfileReport::addChart (jam::ConfigDocument& document, const juce::ValueTree& benchmark)
+void ProfileReport::addChart (jam::ConfigDocument& document, const jam::Properties& benchmark)
 {
-    juce::Array<jam::Identifier> units;
+    jam::Array<jam::Identifier> units;
 
-    for (const auto& zone : benchmark)
-        units.addIfNotAlreadyThere (jam::Identifier { jam::String { zone[Id::unit.toJuceIdentifier()].toString() } });
+    for (const auto zone : benchmark)
+        units.addIfNotAlreadyThere (jam::Identifier { jam::PropertyConvert::toString (zone.getProperty (Id::unit)) });
 
     for (const auto& unit : units)
         addChart (document, benchmark, unit);
 
-    for (const auto& zone : benchmark)
-        if (zone.hasProperty (Id::bins.toJuceIdentifier()))
+    for (const auto zone : benchmark)
+        if (zone.hasProperty (Id::bins))
             addDistribution (document, zone);
 }
 
-void ProfileReport::addChart (jam::ConfigDocument& document, const juce::ValueTree& benchmark, const jam::Identifier& unit)
+void ProfileReport::addChart (jam::ConfigDocument& document, const jam::Properties& benchmark, const jam::Identifier& unit)
 {
-    juce::Array<juce::var> zones;
-    juce::Array<juce::var> medians;
+    jam::Strings zones;
+    jam::Array<double> medians;
 
-    for (const auto& zone : benchmark)
+    for (const auto zone : benchmark)
     {
-        if (jam::Identifier { jam::String { zone[Id::unit.toJuceIdentifier()].toString() } } == unit)
+        if (jam::Identifier { jam::PropertyConvert::toString (zone.getProperty (Id::unit)) } == unit)
         {
             zones.add (zone.getType().toString());
-            medians.add (zone[Id::value.toJuceIdentifier()]);
+            medians.add (jam::PropertyConvert::toDouble (zone.getProperty (Id::value)));
         }
     }
 
@@ -149,55 +161,54 @@ void ProfileReport::addChart (jam::ConfigDocument& document, const juce::ValueTr
 
 void ProfileReport::addChart (jam::ConfigDocument& document,
                               std::string_view title,
-                              const juce::Array<juce::var>& categories,
+                              const jam::Strings& categories,
                               std::string_view yAxisLabel,
-                              const juce::Array<juce::var>& values)
+                              const jam::Array<double>& values)
 {
-    static constexpr int fenceWidth { 3 };
-
     static const jam::SharedInstance<map::MermaidDiagramType> diagramTypes { std::in_place };
 
-    const juce::ValueTree chart { diagramTypes->get (map::MermaidDiagramType::xychartBeta).toJuceIdentifier(),
-                                  { { Id::title.toJuceIdentifier(), jam::String { title }.toJuceString() },
-                                    { Id::xAxisCategories.toJuceIdentifier(), juce::var (categories) },
-                                    { Id::yAxisLabel.toJuceIdentifier(), jam::String { yAxisLabel }.toJuceString() } },
-                                  { { Id::node.toJuceIdentifier(),
-                                      { { Id::type.toJuceIdentifier(), int { map::MermaidXy::Keyword::bar } },
-                                        { Id::values.toJuceIdentifier(), juce::var (values) } } } } };
-    jam::String marker;
+    jam::Properties series { Id::node };
+    series.setProperty (Id::type, jam::PropertyValue { int { map::MermaidXy::Keyword::bar } });
+    series.setProperty (Id::values, jam::PropertyValue { std::make_shared<const jam::MemoryBlock> (values.getData(), static_cast<size_t> (values.size()) * sizeof (double)) });
 
-    for (int count { 0 }; count < fenceWidth; ++count)
-        marker.pushBack (static_cast<char> (Chars::backtick));
+    jam::Properties chart { diagramTypes->get (map::MermaidDiagramType::xychartBeta) };
+    chart.setProperty (Id::title, jam::PropertyValue { jam::String { title } });
+    chart.setProperty (Id::xAxisCategories, jam::PropertyValue { categories });
+    chart.setProperty (Id::yAxisLabel, jam::PropertyValue { jam::String { yAxisLabel } });
+    chart.appendChild (series);
 
     auto* block { document.addChild (*document.getRoot(), Id::mermaid) };
     block->add<int> (Id::type, map::BlockType::mermaid);
-    block->add<jam::String> (Id::marker, marker);
     block->add<jam::String> (Id::info, jam::String { Id::mermaid.toString() });
 
     auto* chartText { document.addChild (*block, Id::text) };
     chartText->add<jam::String> (Id::text, jam::MermaidWriter {}.getText (jam::MermaidDiagram::toDocument (chart)));
 }
 
-void ProfileReport::addDistribution (jam::ConfigDocument& document, const juce::ValueTree& zone)
+void ProfileReport::addDistribution (jam::ConfigDocument& document, const jam::Properties& zone)
 {
-    const auto& binCounts { *zone[Id::bins.toJuceIdentifier()].getArray() };
-    std::array<juce::int64, jam::Profiler::numOctaves> octaveCounts {};
+    const auto binsValue { zone.getProperty (Id::bins) };
+    const auto* binCounts { std::get_if<jam::Strings> (&binsValue) };
 
-    for (int bin { 0 }; bin < binCounts.size(); ++bin)
-        octaveCounts.at (static_cast<size_t> (bin / jam::Profiler::binsPerOctave)) += static_cast<juce::int64> (binCounts.getReference (bin));
+    EXPECT (binCounts != nullptr);
 
-    const auto isOccupied { [] (juce::int64 count) { return count > 0; } };
+    std::array<int64_t, jam::Profiler::numOctaves> octaveCounts {};
+
+    for (int bin { 0 }; bin < binCounts->size(); ++bin)
+        octaveCounts.at (static_cast<size_t> (bin / jam::Profiler::binsPerOctave)) += jam::Codec::Decimal::parseInteger<int64_t> (binCounts->getView (bin));
+
+    const auto isOccupied { [] (int64_t count) { return count > 0; } };
     const auto firstOctave { static_cast<int> (std::distance (octaveCounts.begin(), std::find_if (octaveCounts.begin(), octaveCounts.end(), isOccupied))) };
     const auto lastOctave { static_cast<int> (std::distance (octaveCounts.begin(), std::find_if (octaveCounts.rbegin(), octaveCounts.rend(), isOccupied).base())) - 1 };
 
-    jassert (firstOctave <= lastOctave);
+    EXPECT (firstOctave <= lastOctave);
 
-    juce::Array<juce::var> categories;
-    juce::Array<juce::var> counts;
+    jam::Strings categories;
+    jam::Array<double> counts;
 
     for (int octave { firstOctave }; octave <= lastOctave; ++octave)
     {
-        categories.add (jam::String { static_cast<juce::int64> (jam::Profiler::getBinNanoseconds (octave * jam::Profiler::binsPerOctave)) }.toJuceString());
+        categories.add (jam::String { static_cast<int64_t> (jam::Profiler::getBinNanoseconds (octave * jam::Profiler::binsPerOctave)) });
         counts.add (static_cast<double> (octaveCounts.at (static_cast<size_t> (octave))));
     }
 

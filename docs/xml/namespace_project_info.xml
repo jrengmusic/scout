@@ -76,7 +76,7 @@
         <qualifiedname>ProjectInfo::versionNumber</qualifiedname>
         <initializer>{ 0x1                                                }</initializer>
         <briefdescription>
-<para>Product version, JUCE hex encoding. </para>
+<para>Product version, hex encoding. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -115,38 +115,6 @@
         <inbodydescription>
         </inbodydescription>
         <location file="generated/ProjectInfo.h" line="40" column="39" bodyfile="generated/ProjectInfo.h" bodystart="40" bodyend="40"/>
-      </memberdef>
-      <memberdef kind="variable" id="namespace_project_info_1a8bc2cb4961d15c8b81888e1dafbeca41" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>const char *const</type>
-        <definition>const char* const ProjectInfo::presetExtension</definition>
-        <argsstring></argsstring>
-        <name>presetExtension</name>
-        <qualifiedname>ProjectInfo::presetExtension</qualifiedname>
-        <initializer>{ &quot;scout&quot;                                            }</initializer>
-        <briefdescription>
-<para>Preset file extension, without the leading dot. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="generated/ProjectInfo.h" line="41" column="39" bodyfile="generated/ProjectInfo.h" bodystart="41" bodyend="41"/>
-      </memberdef>
-      <memberdef kind="variable" id="namespace_project_info_1aa30ca45a1228a1a11b2ecb2f3177ef06" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>const char *const</type>
-        <definition>const char* const ProjectInfo::presetDefault</definition>
-        <argsstring></argsstring>
-        <name>presetDefault</name>
-        <qualifiedname>ProjectInfo::presetDefault</qualifiedname>
-        <initializer>{ &quot;INIT&quot;                                             }</initializer>
-        <briefdescription>
-<para>Default init preset name, without the extension. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="generated/ProjectInfo.h" line="42" column="39" bodyfile="generated/ProjectInfo.h" bodystart="42" bodyend="42"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

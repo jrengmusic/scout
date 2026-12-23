@@ -4,31 +4,31 @@
     <compoundname>Toolchain</compoundname>
     <includes refid="_toolchain_8h" local="no">Toolchain.h</includes>
     <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="struct_toolchain_1ad96b65cacfb0e4c8d2c1cf75acd01100" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1StringArray" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::StringArray</ref></type>
-        <definition>juce::StringArray Toolchain::getToolchainArguments</definition>
-        <argsstring>(const juce::String &amp;command, const juce::String &amp;flag)</argsstring>
+      <memberdef kind="function" id="struct_toolchain_1a033f6d3d604404297fed4e9055fa15e2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+        <definition>jam::Strings Toolchain::getToolchainArguments</definition>
+        <argsstring>(std::string_view command, std::string_view flag)</argsstring>
         <name>getToolchainArguments</name>
         <qualifiedname>Toolchain::getToolchainArguments</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>std::string_view</type>
           <declname>command</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>std::string_view</type>
           <declname>flag</declname>
         </param>
         <briefdescription>
-<para>Tokenizes <computeroutput>command</computeroutput> and <computeroutput>flag</computeroutput> into one argv array. </para>
+<para>Makes the argument list of a toolchain row, because no shell splits the text. </para>
         </briefdescription>
         <detaileddescription>
-<para>The <computeroutput>flag</computeroutput> text splits on white space. A span in double quotes stays one argument. The function removes the quote marks and drops empty tokens. The <computeroutput>command</computeroutput> text is not split.</para>
+<para>Only the flag text is split. The command text stays one argument, so a path that holds a space needs no quotes. In the flag text, a span in double quotes stays one argument. The quote marks are removed, because the process receives each argument as it is.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>command</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The toolchain row&apos;s own <computeroutput>command</computeroutput>, placed at argument index zero. </para>
+<para>The <computeroutput>command</computeroutput> cell. It becomes the first argument, which names the executable. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -36,51 +36,58 @@
 <parametername>flag</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The toolchain row&apos;s own <computeroutput>flag</computeroutput>, tokenized after <computeroutput>command</computeroutput>. </para>
+<para>The <computeroutput>flag</computeroutput> cell. An empty cell gives no more arguments. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><computeroutput>command</computeroutput> followed by the arguments of <computeroutput>flag</computeroutput>. </para>
+<simplesect kind="return"><para>The command, then each argument of the flag text. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Toolchain.h" line="27" column="30" bodyfile="Toolchain.cpp" bodystart="3" bodyend="13"/>
-        <references refid="classjuce_1_1StringArray_1af979e313d58f2feb4fb0eb4c427bf2c4">juce::StringArray::addTokens</references>
-        <references refid="classjuce_1_1String_1a128e862810bc5e3f16cb70c3c9751867">juce::String::charToString</references>
-        <references refid="structChars_1abe1c5ccbb63b51ed046fdf87b71aaf74">Chars::doubleQuote</references>
-        <references refid="classjuce_1_1StringArray_1a0b4288682d5cb4bc1a66b76d4ec3b1f1">juce::StringArray::removeEmptyStrings</references>
-        <referencedby refid="struct_processor_1a83804663c3ddec5019aad5fa2673bada" compoundref="_processor_8cpp" startline="46" endline="56">Processor::runToolchainRow</referencedby>
+        <location file="Toolchain.h" line="27" column="25" bodyfile="Toolchain.cpp" bodystart="3" bodyend="17"/>
+        <references refid="classjam_1_1Strings_1a39c76fc06c7d29c00294b5673af4df52">jam::Strings::addTokens</references>
+        <references refid="classjam_1_1String_1a766a452ee9fc4e8cf0a477dc8e1ed8a7">jam::String::charToString</references>
+        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
+        <references refid="classjam_1_1Strings_1a05357cd942c85589d44ac30ee0dacc6a">jam::Strings::insert</references>
+        <references refid="classjam_1_1Strings_1a8796b615219e0705a3bd22ed92d9e389">jam::Strings::removeEmptyStrings</references>
+        <references refid="classjam_1_1String_1a515c0e9212134acdd7869ea2084e73e9">jam::String::replace</references>
+        <references refid="classjam_1_1Strings_1ac0883d3e06f478146bed10a693dd1a26">jam::Strings::set</references>
+        <references refid="classjam_1_1Strings_1a6e9725c26e13e395def58defc50d7259">jam::Strings::size</references>
+        <referencedby refid="struct_processor_1abcc4681d836a347ff2eaf817429f367b" compoundref="_processor_8cpp" startline="46" endline="63">Processor::runToolchainRow</referencedby>
       </memberdef>
-      <memberdef kind="function" id="struct_toolchain_1a8e82b6e8f1d8d5e72d8f8fb7f5149401" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1Result" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Result</ref></type>
-        <definition>juce::Result Toolchain::runProcess</definition>
-        <argsstring>(const juce::StringArray &amp;arguments, const juce::File &amp;workingDirectory, const juce::String &amp;diagnosticLine)</argsstring>
+      <memberdef kind="function" id="struct_toolchain_1a288bae2b744211f366255d359a102e99" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int Toolchain::runProcess</definition>
+        <argsstring>(const jam::Strings &amp;arguments, const jam::File &amp;workingDirectory, jam::Subprocess::Callbacks::Chunk onChunk=nullptr)</argsstring>
         <name>runProcess</name>
         <qualifiedname>Toolchain::runProcess</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1StringArray" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::StringArray</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref> &amp;</type>
           <declname>arguments</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref> &amp;</type>
+          <type>const <ref refid="structjam_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::File</ref> &amp;</type>
           <declname>workingDirectory</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
-          <declname>diagnosticLine</declname>
+          <type><ref refid="structjam_1_1Subprocess_1_1Callbacks_1a69be40d6aeba706b670ad1725a2eabc4" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Subprocess::Callbacks::Chunk</ref></type>
+          <declname>onChunk</declname>
+          <defval>nullptr</defval>
         </param>
         <briefdescription>
-<para>Runs <computeroutput>arguments</computeroutput> as a child process in <computeroutput>workingDirectory</computeroutput>, streaming its output to stdout and blocking until it exits. </para>
+<para>Runs a child process and waits for its end, because each step of a run needs the result of the step before it. </para>
         </briefdescription>
         <detaileddescription>
+<para><ref refid="classjam_1_1Subprocess" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Subprocess</ref> reads the output on its own thread. The call waits here without a time limit, because only the author of the manifest knows how long a build or an epoch takes.</para>
+<para>The working folder applies to the child only. The folder of scout does not change, so the paths of the next step stay valid.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>arguments</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The process argv, index zero the executable. </para>
+<para>The executable, then its arguments. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -88,45 +95,42 @@
 <parametername>workingDirectory</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The folder the child process runs in. </para>
+<para>The folder in which the child runs. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>diagnosticLine</parametername>
+<parametername>onChunk</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The command line named in a failure, when the process exits non-zero. </para>
+<para>Receives each part of the output while the child runs. It runs on the thread that reads the output. Give null when nobody reads the output. An epoch does so, and its output does not reach the terminal. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="classjuce_1_1Result_1ac2133128eeba510367bfe1b83383ae0f" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Result::ok()</ref> when the process exits zero, or a failure naming <computeroutput>diagnosticLine</computeroutput>. </para>
+<simplesect kind="return"><para>The exit code of the child, or a value other than zero when the child does not start. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Toolchain.h" line="40" column="25" bodyfile="Toolchain.cpp" bodystart="15" bodyend="41"/>
-        <references refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a">Id::diagnosticSeparator</references>
-        <references refid="classjuce_1_1Result_1a27205a4dc7a973aebd1976270867be80">juce::Result::fail</references>
-        <references refid="structtext_1_1_diagnostics_1af3213d85de76f5051147adf231066b11" compoundref="_text_8h" startline="32" endline="32">text::Diagnostics::failToolchain</references>
-        <references refid="classjam_1_1Subprocess_1a329264adca4e8cfc846af8aceb3713eb">jam::Subprocess::launch</references>
-        <references refid="classjuce_1_1Result_1ac2133128eeba510367bfe1b83383ae0f">juce::Result::ok</references>
-        <references refid="classjuce_1_1WaitableEvent_1aa3a20faa489e012718f6e23690d85a8d">juce::WaitableEvent::signal</references>
-        <references refid="classjuce_1_1WaitableEvent_1ac38aeb80078cc4f3d3b5f32e230d6988">juce::WaitableEvent::wait</references>
-        <referencedby refid="struct_processor_1a83804663c3ddec5019aad5fa2673bada" compoundref="_processor_8cpp" startline="46" endline="56">Processor::runToolchainRow</referencedby>
+        <location file="Toolchain.h" line="48" column="16" bodyfile="Toolchain.cpp" bodystart="19" bodyend="37"/>
+        <references refid="classjam_1_1Subprocess_1acba57c5d83e2b536799076ff04ac21cd">jam::Subprocess::launch</references>
+        <references refid="classjam_1_1WaitableEvent_1a06b37912bc4ddd44d32d10ddf1b72366">jam::WaitableEvent::signal</references>
+        <references refid="classjam_1_1WaitableEvent_1abca6e10f56447cca3bc542d85756361e">jam::WaitableEvent::wait</references>
+        <referencedby refid="class_benchmark_1a516690585cb7dc0e281d1ef130f181cf" compoundref="_benchmark_8cpp" startline="108" endline="111">Benchmark::runCommand</referencedby>
+        <referencedby refid="struct_processor_1abcc4681d836a347ff2eaf817429f367b" compoundref="_processor_8cpp" startline="46" endline="63">Processor::runToolchainRow</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Tokenizes the cells of a <computeroutput>##</computeroutput> toolchain row into an argv array and runs child processes. </para>
+<para>Holds the two process rules that the toolchain rows and the epochs share. </para>
     </briefdescription>
     <detaileddescription>
-<para><ref refid="struct_toolchain" kindref="compound">Toolchain</ref> keeps no state. </para>
+<para>scout starts no shell. A shell would add its own quoting rules, its own start time and its own exit code to each run. Thus this type splits the arguments and starts the process itself. </para>
     </detaileddescription>
-    <location file="Toolchain.h" line="12" column="1" bodyfile="Toolchain.h" bodystart="13" bodyend="43"/>
+    <location file="Toolchain.h" line="13" column="1" bodyfile="Toolchain.h" bodystart="14" bodyend="51"/>
     <listofallmembers>
-      <member refid="struct_toolchain_1ad96b65cacfb0e4c8d2c1cf75acd01100" prot="public" virt="non-virtual"><scope>Toolchain</scope><name>getToolchainArguments</name></member>
-      <member refid="struct_toolchain_1a8e82b6e8f1d8d5e72d8f8fb7f5149401" prot="public" virt="non-virtual"><scope>Toolchain</scope><name>runProcess</name></member>
+      <member refid="struct_toolchain_1a033f6d3d604404297fed4e9055fa15e2" prot="public" virt="non-virtual"><scope>Toolchain</scope><name>getToolchainArguments</name></member>
+      <member refid="struct_toolchain_1a288bae2b744211f366255d359a102e99" prot="public" virt="non-virtual"><scope>Toolchain</scope><name>runProcess</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

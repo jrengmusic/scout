@@ -2,9 +2,10 @@
 
 jam::Strings Toolchain::getToolchainArguments (std::string_view command, std::string_view flag)
 {
-    jam::Strings arguments { command };
+    jam::Strings arguments;
     arguments.addTokens (flag, true);
     arguments.removeEmptyStrings();
+    arguments.insert (0, command);
 
     for (int index { 0 }; index < arguments.size(); ++index)
     {
@@ -15,10 +16,10 @@ jam::Strings Toolchain::getToolchainArguments (std::string_view command, std::st
     return arguments;
 }
 
-juce::Result Toolchain::runProcess (const jam::Strings& arguments, const juce::File& workingDirectory, std::string_view diagnosticLine)
+int Toolchain::runProcess (const jam::Strings& arguments, const jam::File& workingDirectory, jam::Subprocess::Callbacks::Chunk onChunk)
 {
-    juce::WaitableEvent finished;
-    int exitCode { -1 };
+    jam::WaitableEvent finished;
+    int exitCode { EXIT_FAILURE };
 
     jam::Subprocess subprocess;
     subprocess.launch (arguments,
@@ -28,16 +29,9 @@ juce::Result Toolchain::runProcess (const jam::Strings& arguments, const juce::F
                            exitCode = processExitCode;
                            finished.signal();
                        },
-                       [] (std::string_view chunk, bool)
-                       {
-                           fwrite (chunk.data(), 1, chunk.size(), stdout);
-                           fflush (stdout);
-                       });
+                       std::move (onChunk));
 
     finished.wait();
 
-    if (exitCode != 0)
-        return juce::Result::fail ((jam::String { diagnosticLine } + Id::diagnosticSeparator + text::Diagnostics::failToolchain).toJuceString());
-
-    return juce::Result::ok();
+    return exitCode;
 }

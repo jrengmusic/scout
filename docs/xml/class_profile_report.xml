@@ -4,35 +4,37 @@
     <compoundname>ProfileReport</compoundname>
     <includes refid="_profile_report_8h" local="no">ProfileReport.h</includes>
     <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="class_profile_report_1a7d27ee8611bb27c7248defc82b510100" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_profile_report_1a4797b2087f1d1efc6683d246b61d3890" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool ProfileReport::toFile</definition>
-        <argsstring>(const juce::ValueTree &amp;profiles, const juce::NamedValueSet &amp;properties, const juce::File &amp;outputFile)</argsstring>
+        <argsstring>(const jam::Properties &amp;profiles, const jam::HashMap&lt; jam::Identifier, jam::PropertyValue &gt; &amp;properties, const jam::File &amp;outputFile)</argsstring>
         <name>toFile</name>
         <qualifiedname>ProfileReport::toFile</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref> &amp;</type>
           <declname>profiles</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1NamedValueSet" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::NamedValueSet</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, <ref refid="namespacejam_1aaae84a8a10dbcab3487d082ba4159ab5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::PropertyValue</ref> &gt; &amp;</type>
           <declname>properties</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref> &amp;</type>
+          <type>const <ref refid="structjam_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::File</ref> &amp;</type>
           <declname>outputFile</declname>
         </param>
         <briefdescription>
-<para>Writes the report of <computeroutput>profiles</computeroutput> to <computeroutput>outputFile</computeroutput>. </para>
+<para>Writes the complete report. </para>
         </briefdescription>
         <detaileddescription>
-<para>The function builds the report document from <computeroutput>profiles</computeroutput> and adds the charts of each profile table. It writes the document through <computeroutput><ref refid="structjam_1_1MarkdownWriter" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::MarkdownWriter</ref></computeroutput>, which creates the parent folder of <computeroutput>outputFile</computeroutput>. It adds <computeroutput>properties</computeroutput> as the front matter of the document.</para>
+<para>Call it one time, after the last epoch.</para>
+<para>The tables come first and the charts after them, because a chart shows the values of its table and adds none.</para>
+<para>The <computeroutput>samples</computeroutput> and <computeroutput>bins</computeroutput> columns wrap at a part of the line width. A zone can hold thousands of bins, and one such cell would make each row of the table as wide as itself.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>profiles</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Tree of the profile tables that <ref refid="class_benchmark_1ac2758e9667d09cca4fa1c7d0845c7413" kindref="member">Benchmark::getProfiles()</ref> returns. </para>
+<para>The tables of the run, with their comparisons. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -40,7 +42,7 @@
 <parametername>properties</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The front matter properties of the report. </para>
+<para>The front matter of the report. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -48,7 +50,7 @@
 <parametername>outputFile</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>File that receives the report. </para>
+<para>The report file. The writer creates its folder when it does not exist. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -58,53 +60,50 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ProfileReport.h" line="28" column="17" bodyfile="ProfileReport.cpp" bodystart="4" bodyend="14"/>
-        <references refid="class_profile_report_1ab4226f150edd1b0c3f1908b716323a0f" compoundref="_profile_report_8cpp" startline="121" endline="134">addChart</references>
-        <references refid="namespaceId_1ad4f31c41ecbe018ecafe804e5ca9bd38">Id::bins</references>
+        <location file="ProfileReport.h" line="34" column="17" bodyfile="ProfileReport.cpp" bodystart="4" bodyend="14"/>
+        <references refid="class_profile_report_1aabb9384a67f27991dcb0cbac5442e78e" compoundref="_profile_report_8cpp" startline="130" endline="143">addChart</references>
         <references refid="structjam_1_1MarkdownWriter_1ac935356326efa9be5df79224274a91a9">jam::MarkdownWriter::defaultLineWrap</references>
-        <references refid="namespaceId_1a767aceb9bc5d27527f647a9935420ee1">Id::samples</references>
         <references refid="classjam_1_1Profiler_1a9b51f7fb5c42580f67d671843bfcab30">jam::Profiler::samplesColumnWidth</references>
-        <references refid="structjam_1_1ConfigDocument_1aedc295f3d61df70eaddef9a2f3a8a436">jam::ConfigDocument::toDocument</references>
-        <references refid="structjam_1_1Document_1_1Writer_1ae58339bdac6e59b53e090ee6d0705c2b">jam::Document::Writer::toFile</references>
-        <referencedby refid="struct_processor_1aa277929ee4d6480d62fa48d2dd5f2a6c" compoundref="_processor_8cpp" startline="93" endline="102">Processor::writeReport</referencedby>
+        <references refid="structjam_1_1Document_1_1Writer_1aa5ff22ea1b27ec5ad81db6fa3e0eda2c">jam::Document::Writer::toFile</references>
+        <referencedby refid="struct_processor_1ad8a5fbf6b7092b8269a455a615a76235" compoundref="_processor_8cpp" startline="99" endline="111">Processor::writeReport</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_profile_report_1a3963d7e774a47639d9b3e42d41d6b8e6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree ProfileReport::getProfile</definition>
-        <argsstring>(const juce::Identifier &amp;benchmarkType, const jam::HashMap&lt; juce::Identifier, juce::Array&lt; juce::var &gt; &gt; &amp;samples, const jam::HashMap&lt; juce::Identifier, int &gt; &amp;calls, const jam::HashMap&lt; juce::Identifier, juce::String &gt; &amp;units, const juce::ValueTree &amp;baselineProfile)</argsstring>
+      <memberdef kind="function" id="class_profile_report_1a5859b8902eb5abf4225395d837537844" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref></type>
+        <definition>jam::Properties ProfileReport::getProfile</definition>
+        <argsstring>(const jam::Identifier &amp;benchmarkType, const jam::HashMap&lt; jam::Identifier, jam::Array&lt; jam::PropertyValue &gt; &gt; &amp;samples, const jam::HashMap&lt; jam::Identifier, int &gt; &amp;calls, const jam::HashMap&lt; jam::Identifier, jam::String &gt; &amp;units, const jam::Properties &amp;baselineProfile)</argsstring>
         <name>getProfile</name>
         <qualifiedname>ProfileReport::getProfile</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref> &amp;</type>
           <declname>benchmarkType</declname>
         </param>
         <param>
-          <type>const <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, <ref refid="classjuce_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Array</ref>&lt; <ref refid="classjuce_1_1var" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::var</ref> &gt; &gt; &amp;</type>
+          <type>const <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, <ref refid="classjam_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; <ref refid="namespacejam_1aaae84a8a10dbcab3487d082ba4159ab5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::PropertyValue</ref> &gt; &gt; &amp;</type>
           <declname>samples</declname>
         </param>
         <param>
-          <type>const <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, int &gt; &amp;</type>
+          <type>const <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, int &gt; &amp;</type>
           <declname>calls</declname>
         </param>
         <param>
-          <type>const <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &gt; &amp;</type>
+          <type>const <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &gt; &amp;</type>
           <declname>units</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref> &amp;</type>
           <declname>baselineProfile</declname>
         </param>
         <briefdescription>
-<para>Returns one profile table with one row for each zone of <computeroutput>samples</computeroutput>. </para>
+<para>Returns the table that shows the time of each zone in one epoch. </para>
         </briefdescription>
         <detaileddescription>
-<para>Each zone is complete when the function creates it. It holds one <ref refid="class_statistics" kindref="compound">Statistics</ref> of the samples of the zone. Each row holds <computeroutput>value</computeroutput> (the median), <computeroutput>errorPercent</computeroutput>, <computeroutput>min</computeroutput>, <computeroutput>max</computeroutput>, <computeroutput>calls</computeroutput>, <computeroutput>unit</computeroutput>, and <computeroutput>samples</computeroutput>. A row whose zone the baseline profile also holds adds the comparison with the baseline zone of the same type: <computeroutput>baseline</computeroutput>, <computeroutput>change</computeroutput> and <computeroutput>probability</computeroutput>.</para>
+<para>Use it for the rows that hold one value for each epoch. Each row also holds all its samples, so that a later run can use this report as its baseline.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>benchmarkType</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Type of the table. </para>
+<para>The type of the table. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -112,7 +111,7 @@
 <parametername>samples</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Samples of each zone. </para>
+<para>One sample for each epoch, for each zone. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -120,7 +119,7 @@
 <parametername>calls</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Number of calls of each zone. </para>
+<para>The number of calls of each zone in one epoch. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -128,7 +127,7 @@
 <parametername>units</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Unit text of each zone. </para>
+<para>The unit of each zone. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -136,58 +135,57 @@
 <parametername>baselineProfile</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Table of an earlier report. It may be invalid. </para>
+<para>The same table of an earlier report. It is not valid when no such table exists. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The profile table. </para>
+<simplesect kind="return"><para>The complete table. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ProfileReport.h" line="45" column="28" bodyfile="ProfileReport.cpp" bodystart="16" bodyend="39"/>
-        <references refid="class_profile_report_1a9e7a7ae53d95a8e5be64b31fdbbec3a9" compoundref="_profile_report_8cpp" startline="105" endline="119">addComparison</references>
-        <references refid="classjam_1_1HashMap_1a5a46d490ce023d9b1d773eccc23a7904">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::at</references>
-        <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
-        <references refid="class_profile_report_1a7b882e2ebfe719b1e06329583c2f697c" compoundref="_profile_report_8cpp" startline="71" endline="82">getZone</references>
-        <references refid="namespaceId_1a767aceb9bc5d27527f647a9935420ee1">Id::samples</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
-        <referencedby refid="class_benchmark_1ac2758e9667d09cca4fa1c7d0845c7413" compoundref="_benchmark_8cpp" startline="242" endline="261">Benchmark::getProfiles</referencedby>
+        <location file="ProfileReport.h" line="49" column="28" bodyfile="ProfileReport.cpp" bodystart="16" bodyend="42"/>
+        <references refid="classjam_1_1Strings_1a8e3e40b8d0f62af3dae581459534e0f0">jam::Strings::add</references>
+        <references refid="class_profile_report_1a89fc49ec7c73d4cb4e3fb0a9fbf0407b" compoundref="_profile_report_8cpp" startline="110" endline="128">addComparison</references>
+        <references refid="classjam_1_1HashMap_1a851bf0dc13dc3f6564df46ead1eac829">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::at</references>
+        <references refid="class_profile_report_1ae2760c12064d7aba69c31fc42b077058" compoundref="_profile_report_8cpp" startline="71" endline="81">getZone</references>
+        <references refid="namespacejam_1_1PropertyConvert_1a12114cddf02ac961ec61511249b5b155">jam::PropertyConvert::toString</references>
+        <referencedby refid="class_benchmark_1acc65fb3975b95cf5527a74c1b971c27a" compoundref="_benchmark_8cpp" startline="240" endline="260">Benchmark::getProfiles</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_profile_report_1ab5d472be1a71894bfb4280711959ba11" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree ProfileReport::getProfile</definition>
-        <argsstring>(const juce::Identifier &amp;benchmarkType, const jam::HashMap&lt; juce::Identifier, jam::Array&lt; juce::int64 &gt; &gt; &amp;bins, const jam::HashMap&lt; juce::Identifier, juce::String &gt; &amp;units, const juce::ValueTree &amp;baselineProfile)</argsstring>
+      <memberdef kind="function" id="class_profile_report_1ada02bbce16ffa95cfc197bc7a5b6174b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref></type>
+        <definition>jam::Properties ProfileReport::getProfile</definition>
+        <argsstring>(const jam::Identifier &amp;benchmarkType, const jam::HashMap&lt; jam::Identifier, jam::Array&lt; int64_t &gt; &gt; &amp;bins, const jam::HashMap&lt; jam::Identifier, jam::String &gt; &amp;units, const jam::Properties &amp;baselineProfile)</argsstring>
         <name>getProfile</name>
         <qualifiedname>ProfileReport::getProfile</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref> &amp;</type>
           <declname>benchmarkType</declname>
         </param>
         <param>
-          <type>const <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, <ref refid="classjam_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; <ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::int64</ref> &gt; &gt; &amp;</type>
+          <type>const <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, <ref refid="classjam_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; int64_t &gt; &gt; &amp;</type>
           <declname>bins</declname>
         </param>
         <param>
-          <type>const <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &gt; &amp;</type>
+          <type>const <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &gt; &amp;</type>
           <declname>units</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref> &amp;</type>
           <declname>baselineProfile</declname>
         </param>
         <briefdescription>
-<para>Returns one profile table with one row for each zone of <computeroutput>bins</computeroutput>. </para>
+<para>Returns the table that shows the time of one call of each zone. </para>
         </briefdescription>
         <detaileddescription>
-<para>Each zone is complete when the function creates it. It holds one <ref refid="class_statistics" kindref="compound">Statistics</ref> of the bins of the zone. Each row holds <computeroutput>value</computeroutput> (the median), <computeroutput>errorPercent</computeroutput>, <computeroutput>min</computeroutput>, <computeroutput>max</computeroutput>, <computeroutput>calls</computeroutput> (the sum of the bin counts), <computeroutput>unit</computeroutput>, <computeroutput>percentile</computeroutput> and <computeroutput>bins</computeroutput>. A row whose zone the baseline profile also holds adds the comparison with the baseline zone of the same type: <computeroutput>baseline</computeroutput>, <computeroutput>change</computeroutput> and <computeroutput>probability</computeroutput>.</para>
+<para>Use it for the merged bins of all epochs. The <computeroutput>percentile</computeroutput> column exists only here, because the slow calls show only in many calls. Each row also holds its bins, so that a later run can use this report as its baseline.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>benchmarkType</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Type of the table. </para>
+<para>The type of the table. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -195,7 +193,7 @@
 <parametername>bins</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Bin counts of each zone. The bin centres are in ns. </para>
+<para>The merged bins of each zone. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -203,7 +201,7 @@
 <parametername>units</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Unit text of each zone. </para>
+<para>The unit of each zone. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -211,38 +209,35 @@
 <parametername>baselineProfile</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Table of an earlier report. It may be invalid. </para>
+<para>The same table of an earlier report. It is not valid when no such table exists. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The profile table. </para>
+<simplesect kind="return"><para>The complete table. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ProfileReport.h" line="65" column="28" bodyfile="ProfileReport.cpp" bodystart="41" bodyend="69"/>
-        <references refid="classjuce_1_1Array_1a76b59834b9d3d5b654f27dbaf2d6c09f">juce::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse, int minimumAllocatedSize &gt;::add</references>
-        <references refid="class_profile_report_1a9e7a7ae53d95a8e5be64b31fdbbec3a9" compoundref="_profile_report_8cpp" startline="105" endline="119">addComparison</references>
-        <references refid="classjam_1_1HashMap_1a5a46d490ce023d9b1d773eccc23a7904">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::at</references>
-        <references refid="namespaceId_1ad4f31c41ecbe018ecafe804e5ca9bd38">Id::bins</references>
-        <references refid="classjuce_1_1ValueTree_1ac9bbcb6db4464f77b512b9bd8bbb8c3f">juce::ValueTree::getChildWithName</references>
-        <references refid="class_statistics_1a666e606366dd589b5c287875593571d3" compoundref="_statistics_8cpp" startline="100" endline="103">Statistics::getCount</references>
-        <references refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" compoundref="_statistics_8cpp" startline="67" endline="70">Statistics::getPercentile</references>
-        <references refid="class_profile_report_1a7b882e2ebfe719b1e06329583c2f697c" compoundref="_profile_report_8cpp" startline="71" endline="82">getZone</references>
-        <references refid="namespaceId_1a674faf6c4f97d82e2ccc9a9fb84d27de" compoundref="_generated_8cpp" startline="33" endline="33">Id::percentile</references>
-        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <location file="ProfileReport.h" line="68" column="28" bodyfile="ProfileReport.cpp" bodystart="44" bodyend="69"/>
+        <references refid="classjam_1_1Strings_1a8e3e40b8d0f62af3dae581459534e0f0">jam::Strings::add</references>
+        <references refid="class_profile_report_1a89fc49ec7c73d4cb4e3fb0a9fbf0407b" compoundref="_profile_report_8cpp" startline="110" endline="128">addComparison</references>
+        <references refid="classjam_1_1HashMap_1a851bf0dc13dc3f6564df46ead1eac829">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::at</references>
+        <references refid="class_statistics_1abd2961a0c45c40957742bb37cb91519c" compoundref="_statistics_8cpp" startline="99" endline="102">Statistics::getCount</references>
+        <references refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" compoundref="_statistics_8cpp" startline="66" endline="69">Statistics::getPercentile</references>
+        <references refid="class_profile_report_1ae2760c12064d7aba69c31fc42b077058" compoundref="_profile_report_8cpp" startline="71" endline="81">getZone</references>
+        <references refid="namespace_id_1a231aaafc900bb13df29e9526db4cb03e" compoundref="_generated_8cpp" startline="32" endline="32">Id::percentile</references>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="class_profile_report_1a7b882e2ebfe719b1e06329583c2f697c" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree ProfileReport::getZone</definition>
-        <argsstring>(const juce::Identifier &amp;zoneKey, const Statistics &amp;statistics, int calls, const juce::String &amp;unit)</argsstring>
+      <memberdef kind="function" id="class_profile_report_1ae2760c12064d7aba69c31fc42b077058" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref></type>
+        <definition>jam::Properties ProfileReport::getZone</definition>
+        <argsstring>(const jam::Identifier &amp;zoneKey, const Statistics &amp;statistics, int calls, std::string_view unit)</argsstring>
         <name>getZone</name>
         <qualifiedname>ProfileReport::getZone</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref> &amp;</type>
           <declname>zoneKey</declname>
         </param>
         <param>
@@ -254,11 +249,11 @@
           <declname>calls</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>std::string_view</type>
           <declname>unit</declname>
         </param>
         <briefdescription>
-<para>Returns one zone row with <computeroutput>value</computeroutput>, <computeroutput>errorPercent</computeroutput>, <computeroutput>min</computeroutput>, <computeroutput>max</computeroutput>, <computeroutput>calls</computeroutput> and <computeroutput>unit</computeroutput>. </para>
+<para>Returns the columns that both tables share, so that the two tables cannot differ in them. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -266,7 +261,7 @@
 <parametername>zoneKey</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Type of the zone. </para>
+<para>The name of the zone. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -274,7 +269,7 @@
 <parametername>statistics</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><ref refid="class_statistics" kindref="compound">Statistics</ref> of the zone. </para>
+<para>The statistics of the zone. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -282,7 +277,7 @@
 <parametername>calls</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Number of calls of the zone. </para>
+<para>The number of calls behind the row. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -290,80 +285,73 @@
 <parametername>unit</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Unit text of the zone. </para>
+<para>The unit of the values. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The zone row. </para>
+<simplesect kind="return"><para>A row that still needs its source values and its comparison. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ProfileReport.h" line="80" column="28" bodyfile="ProfileReport.cpp" bodystart="71" bodyend="82"/>
-        <references refid="namespaceId_1aabc8e20f92a637e53d57c073ce9e006b">Id::calls</references>
-        <references refid="namespaceId_1a22c89b9587f1b0bb9bc77c17d2a9a4fa" compoundref="_generated_8cpp" startline="30" endline="30">Id::errorPercent</references>
-        <references refid="class_statistics_1ae7a7695e6372fae494655e034e130670" compoundref="_statistics_8cpp" startline="72" endline="98">Statistics::getErrorPercent</references>
-        <references refid="class_statistics_1abc85d18cb8087ef0ce838baa8823185e" compoundref="_statistics_8cpp" startline="110" endline="113">Statistics::getMaximum</references>
-        <references refid="class_statistics_1ac4a886dcd0d268ec21c20a52a645803f" compoundref="_statistics_8cpp" startline="62" endline="65">Statistics::getMedian</references>
-        <references refid="class_statistics_1acf7d7c65ee5f370f467871c89d728690" compoundref="_statistics_8cpp" startline="105" endline="108">Statistics::getMinimum</references>
-        <references refid="namespaceId_1a923cd357080495698a2988f9fe31773d">Id::max</references>
-        <references refid="namespaceId_1a54e6934b30bf418adf39faf09a0997ea">Id::min</references>
-        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
-        <references refid="namespaceId_1a2f82ecee595c8e79d11eff33b0eb735c">Id::unit</references>
-        <references refid="namespaceId_1aa31dd51a36cc1b369f63f498441108e8">Id::value</references>
-        <referencedby refid="class_profile_report_1ab5d472be1a71894bfb4280711959ba11" compoundref="_profile_report_8cpp" startline="41" endline="69">getProfile</referencedby>
-        <referencedby refid="class_profile_report_1a3963d7e774a47639d9b3e42d41d6b8e6" compoundref="_profile_report_8cpp" startline="16" endline="39">getProfile</referencedby>
+        <location file="ProfileReport.h" line="83" column="28" bodyfile="ProfileReport.cpp" bodystart="71" bodyend="81"/>
+        <references refid="namespace_id_1a8109a406a6b842166456768320c64407" compoundref="_generated_8cpp" startline="30" endline="30">Id::errorPercent</references>
+        <references refid="class_statistics_1ae7a7695e6372fae494655e034e130670" compoundref="_statistics_8cpp" startline="71" endline="97">Statistics::getErrorPercent</references>
+        <references refid="class_statistics_1abc85d18cb8087ef0ce838baa8823185e" compoundref="_statistics_8cpp" startline="109" endline="112">Statistics::getMaximum</references>
+        <references refid="class_statistics_1ac4a886dcd0d268ec21c20a52a645803f" compoundref="_statistics_8cpp" startline="61" endline="64">Statistics::getMedian</references>
+        <references refid="class_statistics_1acf7d7c65ee5f370f467871c89d728690" compoundref="_statistics_8cpp" startline="104" endline="107">Statistics::getMinimum</references>
+        <references refid="classjam_1_1Properties_1a69225d9851659b959ce10e69ab912412">jam::Properties::setProperty</references>
+        <referencedby refid="class_profile_report_1ada02bbce16ffa95cfc197bc7a5b6174b" compoundref="_profile_report_8cpp" startline="44" endline="69">getProfile</referencedby>
+        <referencedby refid="class_profile_report_1a5859b8902eb5abf4225395d837537844" compoundref="_profile_report_8cpp" startline="16" endline="42">getProfile</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_profile_report_1abaca06739e9b769dcea902484108b834" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_profile_report_1a08e54bfbd1af12296f7ff0d3ccfef260" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_statistics" kindref="compound">Statistics</ref></type>
         <definition>Statistics ProfileReport::getStatistics</definition>
-        <argsstring>(const juce::ValueTree &amp;baselineZone)</argsstring>
+        <argsstring>(const jam::Properties &amp;baselineZone)</argsstring>
         <name>getStatistics</name>
         <qualifiedname>ProfileReport::getStatistics</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref> &amp;</type>
           <declname>baselineZone</declname>
         </param>
         <briefdescription>
-<para>Returns the <ref refid="class_statistics" kindref="compound">Statistics</ref> of a baseline zone. </para>
+<para>Reads the source values of a baseline row again, because its median alone cannot show if a change is noise. </para>
         </briefdescription>
         <detaileddescription>
-<para>The function reads the <computeroutput>bins</computeroutput> property when the zone holds it. Otherwise it reads the <computeroutput>samples</computeroutput> property.</para>
+<para>A row holds bins or samples, and never both. The function takes the bins when they exist.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>baselineZone</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Zone of the baseline. </para>
+<para>The row of the earlier report. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The <ref refid="class_statistics" kindref="compound">Statistics</ref> of <computeroutput>baselineZone</computeroutput>. </para>
+<simplesect kind="return"><para>The statistics of that row. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ProfileReport.h" line="90" column="23" bodyfile="ProfileReport.cpp" bodystart="84" bodyend="103"/>
+        <location file="ProfileReport.h" line="93" column="23" bodyfile="ProfileReport.cpp" bodystart="83" bodyend="108"/>
         <references refid="classjam_1_1Array_1a11f82d383b72419d9e9624cbe63f7767">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::add</references>
-        <references refid="namespaceId_1ad4f31c41ecbe018ecafe804e5ca9bd38">Id::bins</references>
-        <references refid="structjam_1_1Function_1_1Map_1af9fdde9da6fe4521cb50e87d02c974be">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::get</references>
-        <references refid="structjam_1_1ConfigDocument_1acc4a4bd17ebea36ebccd3f10c05eec16">jam::ConfigDocument::getValueTypes</references>
+        <references refid="classjam_1_1Properties_1ac64d3d821ee2f156309487b44e5020f7">jam::Properties::getProperty</references>
         <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="classjuce_1_1ValueTree_1afa89ceabad600c371dc13c96b6167d91">juce::ValueTree::hasProperty</references>
-        <references refid="namespaceId_1a6400ea8d50b06976a79c5594a7c7c11d">Id::numbers</references>
-        <references refid="namespaceId_1a767aceb9bc5d27527f647a9935420ee1">Id::samples</references>
-        <referencedby refid="class_profile_report_1a9e7a7ae53d95a8e5be64b31fdbbec3a9" compoundref="_profile_report_8cpp" startline="105" endline="119">addComparison</referencedby>
+        <references refid="classjam_1_1Properties_1a920518c5f58177700936f66941097e0f">jam::Properties::hasProperty</references>
+        <references refid="structjam_1_1Codec_1_1Decimal_1a5bea0f02bd5beeb96b47d0264c526f63">jam::Codec::Decimal::parseInteger</references>
+        <references refid="namespacejam_1_1PropertyConvert_1a12114cddf02ac961ec61511249b5b155">jam::PropertyConvert::toString</references>
+        <referencedby refid="class_profile_report_1a89fc49ec7c73d4cb4e3fb0a9fbf0407b" compoundref="_profile_report_8cpp" startline="110" endline="128">addComparison</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_profile_report_1a9e7a7ae53d95a8e5be64b31fdbbec3a9" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_profile_report_1a89fc49ec7c73d4cb4e3fb0a9fbf0407b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void ProfileReport::addComparison</definition>
-        <argsstring>(juce::ValueTree &amp;zone, const Statistics &amp;statistics, const juce::ValueTree &amp;baselineZone)</argsstring>
+        <argsstring>(jam::Properties &amp;zone, const Statistics &amp;statistics, const jam::Properties &amp;baselineProfile)</argsstring>
         <name>addComparison</name>
         <qualifiedname>ProfileReport::addComparison</qualifiedname>
         <param>
-          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <type><ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref> &amp;</type>
           <declname>zone</declname>
         </param>
         <param>
@@ -371,19 +359,21 @@
           <declname>statistics</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
-          <declname>baselineZone</declname>
+          <type>const <ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref> &amp;</type>
+          <declname>baselineProfile</declname>
         </param>
         <briefdescription>
-<para>Adds <computeroutput>baseline</computeroutput>, <computeroutput>change</computeroutput> and <computeroutput>probability</computeroutput> to a zone. </para>
+<para>Adds the change from the baseline and the probability that the change is noise. </para>
         </briefdescription>
         <detaileddescription>
+<para>The two values belong together. A large change with a high probability proves nothing.</para>
+<para>A zone that the baseline does not hold gets no comparison. This is normal for a new zone, and it is not a failure. When the median of the baseline is 0, the change stays empty, because a percentage of 0 does not exist. The probability is still valid then.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>zone</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Zone of the current run. </para>
+<para>The row of this run. It receives the columns. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -391,15 +381,15 @@
 <parametername>statistics</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><ref refid="class_statistics" kindref="compound">Statistics</ref> of the zone. </para>
+<para>The statistics of the row. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>baselineZone</parametername>
+<parametername>baselineProfile</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Zone of the baseline with the same type. </para>
+<para>The same table of an earlier report. It is not valid when no such table exists. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -407,44 +397,46 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ProfileReport.h" line="99" column="17" bodyfile="ProfileReport.cpp" bodystart="105" bodyend="119"/>
-        <references refid="namespaceId_1a6f000170fabbf731e725a54a1682b99e">Id::baseline</references>
-        <references refid="namespaceId_1a483df25d168ac28ba770d1f103a37065" compoundref="_identifiers_8h" startline="35">Id::change</references>
-        <references refid="namespacejuce_1a4b6bf8164808416cb5c5639b17cb019f">juce::exactlyEqual</references>
-        <references refid="class_statistics_1a145cae352e7a57083eddf7c56a13efe1" compoundref="_statistics_8cpp" startline="115" endline="149">Statistics::getProbability</references>
-        <references refid="class_profile_report_1abaca06739e9b769dcea902484108b834" compoundref="_profile_report_8cpp" startline="84" endline="103">getStatistics</references>
-        <references refid="class_statistics_1ac1be2f46ec2507b9e8bf4bd2e3f677df" compoundref="_statistics_8h" startline="15" endline="15">Statistics::percentScale</references>
-        <references refid="namespaceId_1abdeffd71861b09b9a07a2f20b9d2d53e" compoundref="_generated_8cpp" startline="32" endline="32">Id::probability</references>
-        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
-        <references refid="namespaceId_1aa31dd51a36cc1b369f63f498441108e8">Id::value</references>
-        <referencedby refid="class_profile_report_1ab5d472be1a71894bfb4280711959ba11" compoundref="_profile_report_8cpp" startline="41" endline="69">getProfile</referencedby>
-        <referencedby refid="class_profile_report_1a3963d7e774a47639d9b3e42d41d6b8e6" compoundref="_profile_report_8cpp" startline="16" endline="39">getProfile</referencedby>
+        <location file="ProfileReport.h" line="110" column="17" bodyfile="ProfileReport.cpp" bodystart="110" bodyend="128"/>
+        <references refid="structjam_1_1Utilities_1a39372a3a18c7016df736df6fb2f358af">jam::Utilities::exactlyEqual</references>
+        <references refid="classjam_1_1Properties_1adffb1d57a18fa2795bae002cb3a53aa1">jam::Properties::getChildWithName</references>
+        <references refid="class_statistics_1a145cae352e7a57083eddf7c56a13efe1" compoundref="_statistics_8cpp" startline="114" endline="148">Statistics::getProbability</references>
+        <references refid="classjam_1_1Properties_1ac64d3d821ee2f156309487b44e5020f7">jam::Properties::getProperty</references>
+        <references refid="class_profile_report_1a08e54bfbd1af12296f7ff0d3ccfef260" compoundref="_profile_report_8cpp" startline="83" endline="108">getStatistics</references>
+        <references refid="classjam_1_1Properties_1a27be561a993e67cdcb9459ec046ef04c">jam::Properties::getType</references>
+        <references refid="class_statistics_1ac1be2f46ec2507b9e8bf4bd2e3f677df" compoundref="_statistics_8h" startline="21" endline="21">Statistics::percentScale</references>
+        <references refid="namespace_id_1a10a26e46e2f7727073ca37767c4aef64" compoundref="_generated_8cpp" startline="31" endline="31">Id::probability</references>
+        <references refid="classjam_1_1Properties_1a69225d9851659b959ce10e69ab912412">jam::Properties::setProperty</references>
+        <references refid="namespacejam_1_1PropertyConvert_1ac446bf8fe3cc638f572affd68467cb8f">jam::PropertyConvert::toDouble</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <referencedby refid="class_profile_report_1ada02bbce16ffa95cfc197bc7a5b6174b" compoundref="_profile_report_8cpp" startline="44" endline="69">getProfile</referencedby>
+        <referencedby refid="class_profile_report_1a5859b8902eb5abf4225395d837537844" compoundref="_profile_report_8cpp" startline="16" endline="42">getProfile</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_profile_report_1ab4226f150edd1b0c3f1908b716323a0f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_profile_report_1aabb9384a67f27991dcb0cbac5442e78e" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void ProfileReport::addChart</definition>
-        <argsstring>(jam::ConfigDocument &amp;document, const juce::ValueTree &amp;benchmark)</argsstring>
+        <argsstring>(jam::ConfigDocument &amp;document, const jam::Properties &amp;benchmark)</argsstring>
         <name>addChart</name>
         <qualifiedname>ProfileReport::addChart</qualifiedname>
         <param>
-          <type><ref refid="structjam_1_1ConfigDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ConfigDocument</ref> &amp;</type>
+          <type>jam::ConfigDocument &amp;</type>
           <declname>document</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref> &amp;</type>
           <declname>benchmark</declname>
         </param>
         <briefdescription>
-<para>Adds the charts of one profile table. </para>
+<para>Adds all charts of one table. </para>
         </briefdescription>
         <detaileddescription>
-<para>The function adds one median chart for each unit that the zones of <computeroutput>benchmark</computeroutput> use. It then adds one distribution chart for each zone that holds bins.</para>
+<para>The rows of one table can have different units. A time and a count share no axis, so each unit gets its own chart. A zone that holds bins also gets a chart of its calls, because two groups of calls do not show in a median.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>document</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Document that receives the charts. </para>
+<para>The report. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -452,7 +444,7 @@
 <parametername>benchmark</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Profile table. </para>
+<para>The table. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -460,46 +452,44 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ProfileReport.h" line="110" column="17" bodyfile="ProfileReport.cpp" bodystart="121" bodyend="134"/>
-        <references refid="class_profile_report_1ab4226f150edd1b0c3f1908b716323a0f" compoundref="_profile_report_8cpp" startline="121" endline="134">addChart</references>
-        <references refid="class_profile_report_1a996b7005c13fdd2d877931aaa1dfb223" compoundref="_profile_report_8cpp" startline="180" endline="204">addDistribution</references>
-        <references refid="classjuce_1_1Array_1acd07cb4a7668f73eee67b022f96cd6fb">juce::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse, int minimumAllocatedSize &gt;::addIfNotAlreadyThere</references>
-        <references refid="namespaceId_1ad4f31c41ecbe018ecafe804e5ca9bd38">Id::bins</references>
-        <references refid="namespaceId_1a2f82ecee595c8e79d11eff33b0eb735c">Id::unit</references>
-        <referencedby refid="class_profile_report_1ab4226f150edd1b0c3f1908b716323a0f" compoundref="_profile_report_8cpp" startline="121" endline="134">addChart</referencedby>
-        <referencedby refid="class_profile_report_1aaac495eb6a95882f0d63173e45c8971a" compoundref="_profile_report_8cpp" startline="136" endline="151">addChart</referencedby>
-        <referencedby refid="class_profile_report_1a996b7005c13fdd2d877931aaa1dfb223" compoundref="_profile_report_8cpp" startline="180" endline="204">addDistribution</referencedby>
-        <referencedby refid="class_profile_report_1a7d27ee8611bb27c7248defc82b510100" compoundref="_profile_report_8cpp" startline="4" endline="14">toFile</referencedby>
+        <location file="ProfileReport.h" line="122" column="17" bodyfile="ProfileReport.cpp" bodystart="130" bodyend="143"/>
+        <references refid="class_profile_report_1aabb9384a67f27991dcb0cbac5442e78e" compoundref="_profile_report_8cpp" startline="130" endline="143">addChart</references>
+        <references refid="class_profile_report_1ae1122fc2b2f35040e6054aa25904b06f" compoundref="_profile_report_8cpp" startline="188" endline="216">addDistribution</references>
+        <references refid="classjam_1_1Array_1a5d44cedd6a4435dfd5750c720bff6ee1">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::addIfNotAlreadyThere</references>
+        <references refid="namespacejam_1_1PropertyConvert_1a12114cddf02ac961ec61511249b5b155">jam::PropertyConvert::toString</references>
+        <referencedby refid="class_profile_report_1aabb9384a67f27991dcb0cbac5442e78e" compoundref="_profile_report_8cpp" startline="130" endline="143">addChart</referencedby>
+        <referencedby refid="class_profile_report_1a67ffc325a34cc727e5afcdb5ad5d137a" compoundref="_profile_report_8cpp" startline="145" endline="160">addChart</referencedby>
+        <referencedby refid="class_profile_report_1ae1122fc2b2f35040e6054aa25904b06f" compoundref="_profile_report_8cpp" startline="188" endline="216">addDistribution</referencedby>
+        <referencedby refid="class_profile_report_1a4797b2087f1d1efc6683d246b61d3890" compoundref="_profile_report_8cpp" startline="4" endline="14">toFile</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_profile_report_1aaac495eb6a95882f0d63173e45c8971a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_profile_report_1a67ffc325a34cc727e5afcdb5ad5d137a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void ProfileReport::addChart</definition>
-        <argsstring>(jam::ConfigDocument &amp;document, const juce::ValueTree &amp;benchmark, const juce::Identifier &amp;unit)</argsstring>
+        <argsstring>(jam::ConfigDocument &amp;document, const jam::Properties &amp;benchmark, const jam::Identifier &amp;unit)</argsstring>
         <name>addChart</name>
         <qualifiedname>ProfileReport::addChart</qualifiedname>
         <param>
-          <type><ref refid="structjam_1_1ConfigDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ConfigDocument</ref> &amp;</type>
+          <type>jam::ConfigDocument &amp;</type>
           <declname>document</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref> &amp;</type>
           <declname>benchmark</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref> &amp;</type>
           <declname>unit</declname>
         </param>
         <briefdescription>
-<para>Adds one mermaid bar chart of the zones that have <computeroutput>unit</computeroutput>. </para>
+<para>Adds the chart that compares the medians of the zones of one unit. </para>
         </briefdescription>
         <detaileddescription>
-<para>The bars are the <computeroutput>value</computeroutput> of each zone. The chart title is the type of <computeroutput>benchmark</computeroutput>. The y axis is <computeroutput>unit</computeroutput>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>document</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Document that receives the chart. </para>
+<para>The report. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -507,7 +497,7 @@
 <parametername>benchmark</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Profile table. </para>
+<para>The table. Its type is the title of the chart. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -515,7 +505,7 @@
 <parametername>unit</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Unit of the zones to chart. </para>
+<para>The unit of the zones to compare. It is the label of the y axis. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -523,51 +513,54 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ProfileReport.h" line="121" column="17" bodyfile="ProfileReport.cpp" bodystart="136" bodyend="151"/>
-        <references refid="classjuce_1_1Array_1a76b59834b9d3d5b654f27dbaf2d6c09f">juce::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse, int minimumAllocatedSize &gt;::add</references>
-        <references refid="class_profile_report_1ab4226f150edd1b0c3f1908b716323a0f" compoundref="_profile_report_8cpp" startline="121" endline="134">addChart</references>
-        <references refid="classjuce_1_1ValueTree_1ac7027d954636d660784dcf930caa89ca">juce::ValueTree::getType</references>
-        <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <references refid="namespaceId_1a2f82ecee595c8e79d11eff33b0eb735c">Id::unit</references>
-        <references refid="namespaceId_1aa31dd51a36cc1b369f63f498441108e8">Id::value</references>
+        <location file="ProfileReport.h" line="131" column="17" bodyfile="ProfileReport.cpp" bodystart="145" bodyend="160"/>
+        <references refid="classjam_1_1Array_1a11f82d383b72419d9e9624cbe63f7767">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::add</references>
+        <references refid="classjam_1_1Strings_1a8e3e40b8d0f62af3dae581459534e0f0">jam::Strings::add</references>
+        <references refid="class_profile_report_1aabb9384a67f27991dcb0cbac5442e78e" compoundref="_profile_report_8cpp" startline="130" endline="143">addChart</references>
+        <references refid="classjam_1_1Properties_1a27be561a993e67cdcb9459ec046ef04c">jam::Properties::getType</references>
+        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
+        <references refid="namespacejam_1_1PropertyConvert_1ac446bf8fe3cc638f572affd68467cb8f">jam::PropertyConvert::toDouble</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+        <references refid="namespacejam_1_1PropertyConvert_1a12114cddf02ac961ec61511249b5b155">jam::PropertyConvert::toString</references>
       </memberdef>
-      <memberdef kind="function" id="class_profile_report_1ae35c099a06e99ee2989270e98473d4e7" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_profile_report_1a23ef378ed3678ada75b6e7d60f1a49f4" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void ProfileReport::addChart</definition>
-        <argsstring>(jam::ConfigDocument &amp;document, const juce::String &amp;title, const juce::Array&lt; juce::var &gt; &amp;categories, const juce::String &amp;yAxisLabel, const juce::Array&lt; juce::var &gt; &amp;values)</argsstring>
+        <argsstring>(jam::ConfigDocument &amp;document, std::string_view title, const jam::Strings &amp;categories, std::string_view yAxisLabel, const jam::Array&lt; double &gt; &amp;values)</argsstring>
         <name>addChart</name>
         <qualifiedname>ProfileReport::addChart</qualifiedname>
         <param>
-          <type><ref refid="structjam_1_1ConfigDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ConfigDocument</ref> &amp;</type>
+          <type>jam::ConfigDocument &amp;</type>
           <declname>document</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>std::string_view</type>
           <declname>title</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Array</ref>&lt; <ref refid="classjuce_1_1var" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::var</ref> &gt; &amp;</type>
+          <type>const <ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref> &amp;</type>
           <declname>categories</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>std::string_view</type>
           <declname>yAxisLabel</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Array</ref>&lt; <ref refid="classjuce_1_1var" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::var</ref> &gt; &amp;</type>
+          <type>const <ref refid="classjam_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; double &gt; &amp;</type>
           <declname>values</declname>
         </param>
         <briefdescription>
-<para>Adds one mermaid bar chart. </para>
+<para>Adds one bar chart. </para>
         </briefdescription>
         <detaileddescription>
-<para>The chart text comes from <computeroutput><ref refid="structjam_1_1MermaidWriter" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::MermaidWriter</ref></computeroutput> over <computeroutput><ref refid="structjam_1_1MermaidDiagram_1aa401634b6cfe0509898329d61549f009" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::MermaidDiagram::toDocument</ref></computeroutput>. The document holds the text in a mermaid code block.</para>
+<para>It is the one place that knows how a chart becomes text.</para>
+<para>The function builds a mermaid document and lets the writer of <computeroutput><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref></computeroutput> make the text. The report thus holds only text that the parser of <computeroutput><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref></computeroutput> can read, and no text that scout joined by hand.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>document</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Document that receives the chart. </para>
+<para>The report. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -575,7 +568,7 @@
 <parametername>title</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Title of the chart. </para>
+<para>The title of the chart. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -583,7 +576,7 @@
 <parametername>categories</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Label of each bar on the x axis. </para>
+<para>The label of each bar. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -591,7 +584,7 @@
 <parametername>yAxisLabel</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Label of the y axis. </para>
+<para>The label of the y axis. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -599,7 +592,7 @@
 <parametername>values</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Height of each bar, in the order of <computeroutput>categories</computeroutput>. </para>
+<para>The height of each bar, in the order of <computeroutput>categories</computeroutput>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -607,55 +600,39 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ProfileReport.h" line="135" column="17" bodyfile="ProfileReport.cpp" bodystart="153" bodyend="178"/>
-        <references refid="structjam_1_1Document_1a87e5c7f223cfbd94cb3694520e71e30a">jam::Document::addChild</references>
-        <references refid="structChars_1a4a3f4b872152babe1590d69a00035da8">Chars::backtick</references>
-        <references refid="structmap_1_1MermaidXy_1_1Keyword_1aa6c87503632f98a901d172506d44e148aa52e3aa3ab7622605de4fb843cb2ee4f">map::MermaidXy::Keyword::bar</references>
-        <references refid="classjuce_1_1String_1a128e862810bc5e3f16cb70c3c9751867">juce::String::charToString</references>
+        <location file="ProfileReport.h" line="146" column="17" bodyfile="ProfileReport.cpp" bodystart="162" bodyend="186"/>
+        <references refid="classjam_1_1Properties_1a482730f72fb2aaba4fdbaecff69f458a">jam::Properties::appendChild</references>
         <references refid="classjam_1_1SharedInstance_1aa40090df6ebded23ecbed9e567b6332d">jam::SharedInstance&lt; typename ObjectType &gt;::get</references>
-        <references refid="structjam_1_1Document_1afa15c06a56937a7195814a2aa2c7521d">jam::Document::getRoot</references>
-        <references refid="structjam_1_1MermaidWriter_1ae97b8a3bd3243e4b437f5d60fb8f556e">jam::MermaidWriter::getText</references>
-        <references refid="namespaceId_1a801830a930f3c05b5e4a68a1f2ae9a69">Id::info</references>
-        <references refid="namespaceId_1ac50980facff3e3b7cfd4ab89955545e2">Id::marker</references>
-        <references refid="namespaceId_1a86cb8d77a4f19d63a2fe4dc0143760cc">Id::mermaid</references>
-        <references refid="structmap_1_1BlockType_1a73b3648a394d904b71757c82b14547d7ad71bcb4c5b4690c32ee471067e73d902">map::BlockType::mermaid</references>
-        <references refid="namespaceId_1a9985ab04c0f055962466c3e765ae4513">Id::node</references>
-        <references refid="classjuce_1_1String_1a8be513249fec0835c416b63631d399dd">juce::String::repeatedString</references>
-        <references refid="namespaceId_1a287c150cdfda5a8e2deb30b6d987d638">Id::text</references>
-        <references refid="namespaceId_1a80c055f9c3035a307918e0cb1407bf9e">Id::title</references>
-        <references refid="structjam_1_1MermaidDiagram_1aa401634b6cfe0509898329d61549f009">jam::MermaidDiagram::toDocument</references>
-        <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <references refid="namespaceId_1ab4956db6d5e735af8b4e202830ac73f7">Id::type</references>
-        <references refid="namespaceId_1ac037f7b69c455c061f72f05d9c9fd663">Id::values</references>
-        <references refid="namespaceId_1a3618b79093237d61e9ae88454033c064">Id::xAxisCategories</references>
-        <references refid="structmap_1_1MermaidDiagramType_1a939f25badc9d4e475a99f8c48df30b18a8a7785a603889f1777a885d03d7a55f8">map::MermaidDiagramType::xychartBeta</references>
-        <references refid="namespaceId_1a3e5cf9ca47e997300474c6e06c0fbdd0">Id::yAxisLabel</references>
+        <references refid="classjam_1_1Array_1a01cbfb1bde51fbdd9dd448e126269060">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::getData</references>
+        <references refid="structjam_1_1MermaidWriter_1a75a4f144b8e99933fef2c30a627147b0">jam::MermaidWriter::getText</references>
+        <references refid="classjam_1_1Properties_1a69225d9851659b959ce10e69ab912412">jam::Properties::setProperty</references>
+        <references refid="classjam_1_1Array_1a15af995542610b93595677080ed7672e">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::size</references>
       </memberdef>
-      <memberdef kind="function" id="class_profile_report_1a996b7005c13fdd2d877931aaa1dfb223" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_profile_report_1ae1122fc2b2f35040e6054aa25904b06f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void ProfileReport::addDistribution</definition>
-        <argsstring>(jam::ConfigDocument &amp;document, const juce::ValueTree &amp;zone)</argsstring>
+        <argsstring>(jam::ConfigDocument &amp;document, const jam::Properties &amp;zone)</argsstring>
         <name>addDistribution</name>
         <qualifiedname>ProfileReport::addDistribution</qualifiedname>
         <param>
-          <type><ref refid="structjam_1_1ConfigDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ConfigDocument</ref> &amp;</type>
+          <type>jam::ConfigDocument &amp;</type>
           <declname>document</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref> &amp;</type>
           <declname>zone</declname>
         </param>
         <briefdescription>
-<para>Adds one bar chart of the calls of a zone for each octave. </para>
+<para>Adds the chart that shows where the calls of a zone are on the time axis. </para>
         </briefdescription>
         <detaileddescription>
-<para>The function sums the bins of each octave. The chart runs from the first to the last octave that holds a call. The x axis is the lower edge of each octave, in ns. The y axis is <computeroutput>calls</computeroutput>. The title is the type of <computeroutput>zone</computeroutput>.</para>
+<para>The chart has one bar for each octave, because one bar for each bin would be too many bars to read. It starts at the first octave with a call and ends at the last one, because the empty octaves on both sides show nothing. An empty octave between them stays, because the gap is a result.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>document</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Document that receives the chart. </para>
+<para>The report. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -663,7 +640,7 @@
 <parametername>zone</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Zone of a <computeroutput>_CALLS</computeroutput> table. It holds the <computeroutput>bins</computeroutput> property. </para>
+<para>A row that holds bins with one call or more. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -671,36 +648,39 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ProfileReport.h" line="150" column="17" bodyfile="ProfileReport.cpp" bodystart="180" bodyend="204"/>
-        <references refid="classjuce_1_1Array_1a76b59834b9d3d5b654f27dbaf2d6c09f">juce::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse, int minimumAllocatedSize &gt;::add</references>
-        <references refid="class_profile_report_1ab4226f150edd1b0c3f1908b716323a0f" compoundref="_profile_report_8cpp" startline="121" endline="134">addChart</references>
-        <references refid="namespaceId_1ad4f31c41ecbe018ecafe804e5ca9bd38">Id::bins</references>
+        <location file="ProfileReport.h" line="163" column="17" bodyfile="ProfileReport.cpp" bodystart="188" bodyend="216"/>
+        <references refid="classjam_1_1Array_1a11f82d383b72419d9e9624cbe63f7767">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::add</references>
+        <references refid="classjam_1_1Strings_1a8e3e40b8d0f62af3dae581459534e0f0">jam::Strings::add</references>
+        <references refid="class_profile_report_1aabb9384a67f27991dcb0cbac5442e78e" compoundref="_profile_report_8cpp" startline="130" endline="143">addChart</references>
         <references refid="classjam_1_1Profiler_1a2b9f76dda3f0fb993619304a9501b095">jam::Profiler::binsPerOctave</references>
-        <references refid="namespaceId_1aabc8e20f92a637e53d57c073ce9e006b">Id::calls</references>
         <references refid="classjam_1_1Profiler_1a071c3a28d491048673d2fc62812c7d65">jam::Profiler::getBinNanoseconds</references>
-        <references refid="classjuce_1_1ValueTree_1ac7027d954636d660784dcf930caa89ca">juce::ValueTree::getType</references>
-        <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <referencedby refid="class_profile_report_1ab4226f150edd1b0c3f1908b716323a0f" compoundref="_profile_report_8cpp" startline="121" endline="134">addChart</referencedby>
+        <references refid="classjam_1_1Properties_1ac64d3d821ee2f156309487b44e5020f7">jam::Properties::getProperty</references>
+        <references refid="classjam_1_1Properties_1a27be561a993e67cdcb9459ec046ef04c">jam::Properties::getType</references>
+        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
+        <references refid="structjam_1_1Codec_1_1Decimal_1a5bea0f02bd5beeb96b47d0264c526f63">jam::Codec::Decimal::parseInteger</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+        <referencedby refid="class_profile_report_1aabb9384a67f27991dcb0cbac5442e78e" compoundref="_profile_report_8cpp" startline="130" endline="143">addChart</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Builds the profile trees and the report text of a scout run. </para>
+<para>Turns the samples of a run into a report that a person reads and that a later run reads as its baseline. </para>
     </briefdescription>
     <detaileddescription>
-<para>A profile is a table. Its rows are zones. The report writes each profile as a markdown table. The report starts with front matter. It adds one mermaid median chart for each unit, and one distribution chart for each zone that holds bins. The chart text comes from <computeroutput><ref refid="structjam_1_1MermaidWriter" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::MermaidWriter</ref></computeroutput> over <computeroutput><ref refid="structjam_1_1MermaidDiagram_1aa401634b6cfe0509898329d61549f009" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::MermaidDiagram::toDocument</ref></computeroutput>. </para>
+<para>The two readers set the format. A person needs the charts and the statistics. A later run needs the samples or the bins, because it must test the two sets against each other. Thus each row holds its source values and not only the result. A markdown document serves both readers.</para>
+<para>The type holds no state. Each function builds a complete table or adds a complete part of the document. </para>
     </detaileddescription>
-    <location file="ProfileReport.h" line="13" column="1" bodyfile="ProfileReport.h" bodystart="14" bodyend="151"/>
+    <location file="ProfileReport.h" line="16" column="1" bodyfile="ProfileReport.h" bodystart="17" bodyend="164"/>
     <listofallmembers>
-      <member refid="class_profile_report_1ab4226f150edd1b0c3f1908b716323a0f" prot="private" virt="non-virtual"><scope>ProfileReport</scope><name>addChart</name></member>
-      <member refid="class_profile_report_1aaac495eb6a95882f0d63173e45c8971a" prot="private" virt="non-virtual"><scope>ProfileReport</scope><name>addChart</name></member>
-      <member refid="class_profile_report_1ae35c099a06e99ee2989270e98473d4e7" prot="private" virt="non-virtual"><scope>ProfileReport</scope><name>addChart</name></member>
-      <member refid="class_profile_report_1a9e7a7ae53d95a8e5be64b31fdbbec3a9" prot="private" virt="non-virtual"><scope>ProfileReport</scope><name>addComparison</name></member>
-      <member refid="class_profile_report_1a996b7005c13fdd2d877931aaa1dfb223" prot="private" virt="non-virtual"><scope>ProfileReport</scope><name>addDistribution</name></member>
-      <member refid="class_profile_report_1a3963d7e774a47639d9b3e42d41d6b8e6" prot="public" virt="non-virtual"><scope>ProfileReport</scope><name>getProfile</name></member>
-      <member refid="class_profile_report_1ab5d472be1a71894bfb4280711959ba11" prot="public" virt="non-virtual"><scope>ProfileReport</scope><name>getProfile</name></member>
-      <member refid="class_profile_report_1abaca06739e9b769dcea902484108b834" prot="private" virt="non-virtual"><scope>ProfileReport</scope><name>getStatistics</name></member>
-      <member refid="class_profile_report_1a7b882e2ebfe719b1e06329583c2f697c" prot="private" virt="non-virtual"><scope>ProfileReport</scope><name>getZone</name></member>
-      <member refid="class_profile_report_1a7d27ee8611bb27c7248defc82b510100" prot="public" virt="non-virtual"><scope>ProfileReport</scope><name>toFile</name></member>
+      <member refid="class_profile_report_1aabb9384a67f27991dcb0cbac5442e78e" prot="private" virt="non-virtual"><scope>ProfileReport</scope><name>addChart</name></member>
+      <member refid="class_profile_report_1a67ffc325a34cc727e5afcdb5ad5d137a" prot="private" virt="non-virtual"><scope>ProfileReport</scope><name>addChart</name></member>
+      <member refid="class_profile_report_1a23ef378ed3678ada75b6e7d60f1a49f4" prot="private" virt="non-virtual"><scope>ProfileReport</scope><name>addChart</name></member>
+      <member refid="class_profile_report_1a89fc49ec7c73d4cb4e3fb0a9fbf0407b" prot="private" virt="non-virtual"><scope>ProfileReport</scope><name>addComparison</name></member>
+      <member refid="class_profile_report_1ae1122fc2b2f35040e6054aa25904b06f" prot="private" virt="non-virtual"><scope>ProfileReport</scope><name>addDistribution</name></member>
+      <member refid="class_profile_report_1a5859b8902eb5abf4225395d837537844" prot="public" virt="non-virtual"><scope>ProfileReport</scope><name>getProfile</name></member>
+      <member refid="class_profile_report_1ada02bbce16ffa95cfc197bc7a5b6174b" prot="public" virt="non-virtual"><scope>ProfileReport</scope><name>getProfile</name></member>
+      <member refid="class_profile_report_1a08e54bfbd1af12296f7ff0d3ccfef260" prot="private" virt="non-virtual"><scope>ProfileReport</scope><name>getStatistics</name></member>
+      <member refid="class_profile_report_1ae2760c12064d7aba69c31fc42b077058" prot="private" virt="non-virtual"><scope>ProfileReport</scope><name>getZone</name></member>
+      <member refid="class_profile_report_1a4797b2087f1d1efc6683d246b61d3890" prot="public" virt="non-virtual"><scope>ProfileReport</scope><name>toFile</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

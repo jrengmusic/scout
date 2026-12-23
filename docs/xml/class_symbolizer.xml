@@ -3,56 +3,98 @@
   <compounddef id="class_symbolizer" kind="class" language="C++" prot="public">
     <compoundname>Symbolizer</compoundname>
     <includes refid="_symbolizer_8h" local="no">Symbolizer.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_symbolizer_1a24901772ec4b7f62c21fc15b7d738637" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>int</type>
+        <definition>int Symbolizer::kernelProcessId</definition>
+        <argsstring></argsstring>
+        <name>kernelProcessId</name>
+        <qualifiedname>Symbolizer::kernelProcessId</qualifiedname>
+        <initializer>{ 4 }</initializer>
+        <briefdescription>
+<para>The process that owns the kernel on Windows. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>All drivers load their symbols into it. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Symbolizer.h" line="65" column="26" bodyfile="Symbolizer.h" bodystart="65" bodyend="65"/>
+        <referencedby refid="class_symbolizer_1ac6ea9a81da215b81049daaa0e1564f65" compoundref="_symbolizer_8cpp" startline="549" endline="579">addDrivers</referencedby>
+        <referencedby refid="class_sampler_1af5ef839922088419f6be306774519d55" compoundref="_sampler_8cpp" startline="1002" endline="1016">Sampler::addFrames</referencedby>
+        <referencedby refid="class_symbolizer_1a5b354beb717297b5c19b52954e0973f2" compoundref="_symbolizer_8cpp" startline="462" endline="477">getOrCreateKernelFrameKey</referencedby>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="class_symbolizer_1a83cce67295d5e29b117076892225ee14" prot="private" static="no" mutable="no">
-        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; int, <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="namespacejuce_1a2a831a96019763c93ef9acd9b7d5e975" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::uint64</ref>, <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &gt; &gt;</type>
-        <definition>jam::HashMap&lt;int, jam::HashMap&lt;juce::uint64, juce::Identifier&gt; &gt; Symbolizer::frameKeys</definition>
+      <memberdef kind="variable" id="class_symbolizer_1a5a504475d0b3ad6a9606bf9488b280e7" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; int, <ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; uint64_t, <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref> &gt; &gt;</type>
+        <definition>jam::HashMap&lt;int, jam::HashMap&lt;uint64_t, jam::Identifier&gt; &gt; Symbolizer::frameKeys</definition>
         <argsstring></argsstring>
         <name>frameKeys</name>
         <qualifiedname>Symbolizer::frameKeys</qualifiedname>
         <briefdescription>
-<para>Frame key of each address, for each process. </para>
+<para>The key of each address that was looked up, for each process. </para>
         </briefdescription>
         <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Symbolizer.h" line="97" column="18" bodyfile="Symbolizer.h" bodystart="97" bodyend="-1"/>
-        <referencedby refid="class_symbolizer_1a92eeac9f0e75cec721c3887f3c9528e4" compoundref="_symbolizer_8cpp" startline="411" endline="426">getOrCreateKernelFrameKey</referencedby>
-        <referencedby refid="class_symbolizer_1ac2636a4ed1057b823a39d1e316b7b222" compoundref="_symbolizer_8cpp" startline="221" endline="241">getOrCreateUserFrameKey</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="class_symbolizer_1a3a526738f15236d0bbd906f96f0ecddc" prot="private" static="no" mutable="no">
-        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref>, std::map&lt; <ref refid="namespacejuce_1a2a831a96019763c93ef9acd9b7d5e975" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::uint64</ref>, <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &gt; &gt;</type>
-        <definition>jam::HashMap&lt;juce::String, std::map&lt;juce::uint64, juce::String&gt; &gt; Symbolizer::imageSymbols</definition>
-        <argsstring></argsstring>
-        <name>imageSymbols</name>
-        <qualifiedname>Symbolizer::imageSymbols</qualifiedname>
-        <briefdescription>
-<para>Symbol name of each image offset, for each image path. </para>
-        </briefdescription>
-        <detaileddescription>
+<para>It makes the second look-up of an address cheap. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
         <location file="Symbolizer.h" line="101" column="18" bodyfile="Symbolizer.h" bodystart="101" bodyend="-1"/>
-        <referencedby refid="class_symbolizer_1a93cc5155003af3fb204341779e85ec0c" compoundref="_symbolizer_8cpp" startline="380" endline="407">getOrCreateImageFrameKey</referencedby>
-        <referencedby refid="class_symbolizer_1ac2636a4ed1057b823a39d1e316b7b222" compoundref="_symbolizer_8cpp" startline="221" endline="241">getOrCreateUserFrameKey</referencedby>
+        <referencedby refid="class_symbolizer_1af8f2a3000059b8039cabd6c791e2b161" compoundref="_symbolizer_8cpp" startline="606" endline="615">getOrCreateFrameKey</referencedby>
+        <referencedby refid="class_symbolizer_1a5b354beb717297b5c19b52954e0973f2" compoundref="_symbolizer_8cpp" startline="462" endline="477">getOrCreateKernelFrameKey</referencedby>
+        <referencedby refid="class_symbolizer_1a8640d10f455f63fe99508a7069b124fa" compoundref="_symbolizer_8cpp" startline="258" endline="277">getOrCreateUserFrameKey</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="class_symbolizer_1a908dd447303d990afb471232ef7fe4d8" prot="private" static="no" mutable="no">
-        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; int, std::map&lt; <ref refid="namespacejuce_1a2a831a96019763c93ef9acd9b7d5e975" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::uint64</ref>, <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &gt; &gt;</type>
-        <definition>jam::HashMap&lt;int, std::map&lt;juce::uint64, juce::String&gt; &gt; Symbolizer::regions</definition>
+      <memberdef kind="variable" id="class_symbolizer_1a5ac7bb800cab419b888448560d962e3e" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>, <ref refid="classjam_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; std::pair&lt; uint64_t, <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &gt; &gt; &gt;</type>
+        <definition>jam::HashMap&lt;jam::String, jam::Array&lt;std::pair&lt;uint64_t, jam::String&gt; &gt; &gt; Symbolizer::imageSymbols</definition>
+        <argsstring></argsstring>
+        <name>imageSymbols</name>
+        <qualifiedname>Symbolizer::imageSymbols</qualifiedname>
+        <briefdescription>
+<para>The symbols of each image file, sorted by offset. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The path is the key, so processes with the same library share them. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Symbolizer.h" line="105" column="18" bodyfile="Symbolizer.h" bodystart="105" bodyend="-1"/>
+        <referencedby refid="class_symbolizer_1a30b353a7534a991f7b7da2684ccdef33" compoundref="_symbolizer_8cpp" startline="428" endline="458">getOrCreateImageFrameKey</referencedby>
+        <referencedby refid="class_symbolizer_1a8640d10f455f63fe99508a7069b124fa" compoundref="_symbolizer_8cpp" startline="258" endline="277">getOrCreateUserFrameKey</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_symbolizer_1a037e9bf3547d26526331df66bd8e1a07" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; int, <ref refid="classjam_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; std::pair&lt; uint64_t, <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &gt; &gt; &gt;</type>
+        <definition>jam::HashMap&lt;int, jam::Array&lt;std::pair&lt;uint64_t, jam::String&gt; &gt; &gt; Symbolizer::regions</definition>
         <argsstring></argsstring>
         <name>regions</name>
         <qualifiedname>Symbolizer::regions</qualifiedname>
         <briefdescription>
-<para>Mapped regions of each process, keyed by the start address of the region. </para>
+<para>The maps lines of each process by start address, from the first look-up. </para>
         </briefdescription>
         <detaileddescription>
-<para>Each value is the maps line. </para>
+<para>They stay available after the process ends. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Symbolizer.h" line="118" column="18" bodyfile="Symbolizer.h" bodystart="118" bodyend="-1"/>
+        <location file="Symbolizer.h" line="123" column="18" bodyfile="Symbolizer.h" bodystart="123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_symbolizer_1aeca3c68ff287b3dddd14e9194bd674a9" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; int, <ref refid="classjam_1_1ErasedScopeGuard" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ErasedScopeGuard</ref> &gt;</type>
+        <definition>jam::HashMap&lt;int, jam::ErasedScopeGuard&gt; Symbolizer::symbolHandles</definition>
+        <argsstring></argsstring>
+        <name>symbolHandles</name>
+        <qualifiedname>Symbolizer::symbolHandles</qualifiedname>
+        <briefdescription>
+<para>One guard for each open symbol handle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The library keeps the symbols until the guard closes the handle. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Symbolizer.h" line="136" column="18" bodyfile="Symbolizer.h" bodystart="136" bodyend="-1"/>
+        <referencedby refid="class_symbolizer_1abad98caaa54f64132a3f8facbd54c402" compoundref="_symbolizer_8cpp" startline="589" endline="604">getOrCreateSymbolHandle</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -63,13 +105,14 @@
         <name>Symbolizer</name>
         <qualifiedname>Symbolizer::Symbolizer</qualifiedname>
         <briefdescription>
-<para>Makes an empty symbolizer. </para>
+<para>Does no work. </para>
         </briefdescription>
         <detaileddescription>
+<para>The symbols are read when the first address needs them, so an unused image costs nothing. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Symbolizer.h" line="28" column="5"/>
+        <location file="Symbolizer.h" line="33" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_symbolizer_1a6b632e1592e8735f841efc54bd8f02e7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -78,63 +121,62 @@
         <name>~Symbolizer</name>
         <qualifiedname>Symbolizer::~Symbolizer</qualifiedname>
         <briefdescription>
-<para>Releases the symbol state. </para>
+<para>Releases all symbols through the members. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Symbolizer.h" line="31" column="5"/>
-        <references refid="class_symbolizer_1a92eeac9f0e75cec721c3887f3c9528e4" compoundref="_symbolizer_8cpp" startline="411" endline="426">getOrCreateKernelFrameKey</references>
-        <references refid="class_symbolizer_1ac2636a4ed1057b823a39d1e316b7b222" compoundref="_symbolizer_8cpp" startline="221" endline="241">getOrCreateUserFrameKey</references>
-        <references refid="_symbolizer_8cpp_1a5fb131484b9fd1322472a4ba9fc0e4ed" compoundref="_symbolizer_8cpp" startline="18" endline="18">kernelProcessId</references>
+        <location file="Symbolizer.h" line="36" column="5"/>
+        <references refid="class_symbolizer_1a5b354beb717297b5c19b52954e0973f2" compoundref="_symbolizer_8cpp" startline="462" endline="477">getOrCreateKernelFrameKey</references>
+        <references refid="class_symbolizer_1a8640d10f455f63fe99508a7069b124fa" compoundref="_symbolizer_8cpp" startline="258" endline="277">getOrCreateUserFrameKey</references>
       </memberdef>
-      <memberdef kind="function" id="class_symbolizer_1a92eeac9f0e75cec721c3887f3c9528e4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref></type>
-        <definition>juce::Identifier Symbolizer::getOrCreateKernelFrameKey</definition>
-        <argsstring>(juce::uint64 address)</argsstring>
+      <memberdef kind="function" id="class_symbolizer_1a5b354beb717297b5c19b52954e0973f2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>jam::Identifier Symbolizer::getOrCreateKernelFrameKey</definition>
+        <argsstring>(uint64_t address)</argsstring>
         <name>getOrCreateKernelFrameKey</name>
         <qualifiedname>Symbolizer::getOrCreateKernelFrameKey</qualifiedname>
         <param>
-          <type><ref refid="namespacejuce_1a2a831a96019763c93ef9acd9b7d5e975" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::uint64</ref></type>
+          <type>uint64_t</type>
           <declname>address</declname>
         </param>
         <briefdescription>
-<para>Returns the frame key of a kernel address. </para>
+<para>Returns the name of a kernel address. </para>
         </briefdescription>
         <detaileddescription>
-<para>The function reads the kernel symbols one time. It makes the key when the address is new.</para>
+<para>The kernel is one image for all processes, so no process is necessary.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>address</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Address in the kernel.</para>
+<para>An address in the kernel. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Frame key of the kernel symbol, or of the kernel image name when no symbol precedes the address. </para>
+<simplesect kind="return"><para>The key of the function, or of the kernel image when no symbol comes before the address. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Symbolizer.h" line="43" column="22" bodyfile="Symbolizer.cpp" bodystart="411" bodyend="426"/>
-        <references refid="class_symbolizer_1a83cce67295d5e29b117076892225ee14" compoundref="_symbolizer_8h" startline="97">frameKeys</references>
-        <references refid="_symbolizer_8cpp_1abfa13e4f476116d740885b6f20f226ed" compoundref="_symbolizer_8cpp" startline="3" endline="13">getFrameKey</references>
-        <references refid="_symbolizer_8cpp_1a2bbe97cab63d267bb647b78930bba995" compoundref="_symbolizer_8cpp" startline="87" endline="92">getKernelImageName</references>
-        <references refid="_symbolizer_8cpp_1adbad68e25810cc84775de2ecc3eb0459" compoundref="_symbolizer_8cpp" startline="195" endline="206">getKernelSymbols</references>
-        <references refid="_symbolizer_8cpp_1a4d24b0b7f777abf1a2d48006ad699fc5" compoundref="_symbolizer_8cpp" startline="208" endline="219">getKernelTextAddress</references>
-        <references refid="_symbolizer_8cpp_1a5fb131484b9fd1322472a4ba9fc0e4ed" compoundref="_symbolizer_8cpp" startline="18" endline="18">kernelProcessId</references>
-        <references refid="classjam_1_1HashMap_1af3ef015438ac55ee2401cb66441ae4f5">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::try_emplace</references>
-        <referencedby refid="class_sampler_1a1c44e35adce2ea951252ec1b8cab1891" compoundref="_sampler_8cpp" startline="678" endline="706">Sampler::addFrames</referencedby>
-        <referencedby refid="class_sampler_1a1b0c7a89bc356514777c16a32ed803b7" compoundref="_sampler_8cpp" startline="379" endline="391">Sampler::addKernelSamples</referencedby>
+        <location file="Symbolizer.h" line="47" column="21" bodyfile="Symbolizer.cpp" bodystart="462" bodyend="477"/>
+        <references refid="class_symbolizer_1a5a504475d0b3ad6a9606bf9488b280e7" compoundref="_symbolizer_8h" startline="101">frameKeys</references>
+        <references refid="_symbolizer_8cpp_1ab6e5eec9c83ef0dda77739996332b699" compoundref="_symbolizer_8cpp" startline="3" endline="18">getFrameKey</references>
+        <references refid="_symbolizer_8cpp_1a90ba75b28609c081d4a8741b71892148" compoundref="_symbolizer_8cpp" startline="126" endline="131">getKernelImageName</references>
+        <references refid="_symbolizer_8cpp_1af8baa0c7bc6d8d953e980ed8f38ff43b" compoundref="_symbolizer_8cpp" startline="235" endline="243">getKernelSymbols</references>
+        <references refid="_symbolizer_8cpp_1a2abb819ef7ff53881bc8b192e55d5c94" compoundref="_symbolizer_8cpp" startline="245" endline="256">getKernelTextAddress</references>
+        <references refid="class_symbolizer_1a24901772ec4b7f62c21fc15b7d738637" compoundref="_symbolizer_8h" startline="65" endline="65">kernelProcessId</references>
+        <references refid="classjam_1_1HashMap_1a06a10b00d36b054d25a908695c1ebc95">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::try_emplace</references>
+        <referencedby refid="class_sampler_1a8403ea15b7bd4adcef29c8c329ce1b04" compoundref="_sampler_8cpp" startline="661" endline="689">Sampler::addFrames</referencedby>
+        <referencedby refid="class_sampler_1aa863d43e2361486fa27093ae679a18a6" compoundref="_sampler_8cpp" startline="374" endline="386">Sampler::addKernelSamples</referencedby>
         <referencedby refid="class_symbolizer_1a6b632e1592e8735f841efc54bd8f02e7">~Symbolizer</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_symbolizer_1ac2636a4ed1057b823a39d1e316b7b222" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref></type>
-        <definition>juce::Identifier Symbolizer::getOrCreateUserFrameKey</definition>
-        <argsstring>(int processId, juce::uint64 address)</argsstring>
+      <memberdef kind="function" id="class_symbolizer_1a8640d10f455f63fe99508a7069b124fa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>jam::Identifier Symbolizer::getOrCreateUserFrameKey</definition>
+        <argsstring>(int processId, uint64_t address)</argsstring>
         <name>getOrCreateUserFrameKey</name>
         <qualifiedname>Symbolizer::getOrCreateUserFrameKey</qualifiedname>
         <param>
@@ -142,20 +184,20 @@
           <declname>processId</declname>
         </param>
         <param>
-          <type><ref refid="namespacejuce_1a2a831a96019763c93ef9acd9b7d5e975" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::uint64</ref></type>
+          <type>uint64_t</type>
           <declname>address</declname>
         </param>
         <briefdescription>
-<para>Returns the frame key of a user address. </para>
+<para>Returns the name of an address in a process. </para>
         </briefdescription>
         <detaileddescription>
-<para>The function finds the image that holds the address in the process. It reads the symbols of the image one time. It makes the key when the address is new.</para>
+<para>The same address can be a different function in each process, so the process is part of the question. Ask while the process still runs. The system forgets the images of a process that has ended.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>processId</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Process that holds the address. </para>
+<para>The process of the stack. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -163,61 +205,207 @@
 <parametername>address</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Address in the process.</para>
+<para>An address in that process. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Frame key of the symbol, or of the image name when no symbol precedes the address. The key is not valid when no image holds the address. </para>
+<simplesect kind="return"><para>The key of the function, or of the image when no symbol comes before the address. It is not valid when no image holds the address. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Symbolizer.h" line="57" column="22" bodyfile="Symbolizer.cpp" bodystart="221" bodyend="241"/>
-        <references refid="class_symbolizer_1a83cce67295d5e29b117076892225ee14" compoundref="_symbolizer_8h" startline="97">frameKeys</references>
-        <references refid="classjuce_1_1String_1ae26e2af88f5237fd0b23de58cb168223">juce::String::fromUTF8</references>
-        <references refid="classjuce_1_1File_1a5309789281ea7721eb832d21da99708f">juce::File::getFileName</references>
-        <references refid="_symbolizer_8cpp_1abfa13e4f476116d740885b6f20f226ed" compoundref="_symbolizer_8cpp" startline="3" endline="13">getFrameKey</references>
-        <references refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1">juce::File::getFullPathName</references>
-        <references refid="_symbolizer_8cpp_1a004465734b1e49415c062790c9bf66c4" compoundref="_symbolizer_8cpp" startline="164" endline="184">getSymbols</references>
-        <references refid="class_symbolizer_1a3a526738f15236d0bbd906f96f0ecddc" compoundref="_symbolizer_8h" startline="101">imageSymbols</references>
-        <references refid="_symbolizer_8cpp_1a733ecc0717db52fddb3f9451748ca10e" compoundref="_symbolizer_8cpp" startline="186" endline="193">isSymbolImage</references>
-        <references refid="classjuce_1_1File_1af20587b29afa0a31999e0ad2b7c24053">juce::File::loadFileAsData</references>
-        <references refid="classjam_1_1HashMap_1af3ef015438ac55ee2401cb66441ae4f5">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::try_emplace</references>
-        <referencedby refid="class_sampler_1a1c44e35adce2ea951252ec1b8cab1891" compoundref="_sampler_8cpp" startline="678" endline="706">Sampler::addFrames</referencedby>
-        <referencedby refid="class_sampler_1a81a879e06d0a4c952c005aa0512a41fc" compoundref="_sampler_8cpp" startline="393" endline="411">Sampler::addUserSamples</referencedby>
+        <location file="Symbolizer.h" line="60" column="21" bodyfile="Symbolizer.cpp" bodystart="258" bodyend="277"/>
+        <references refid="class_symbolizer_1a5a504475d0b3ad6a9606bf9488b280e7" compoundref="_symbolizer_8h" startline="101">frameKeys</references>
+        <references refid="_symbolizer_8cpp_1ab6e5eec9c83ef0dda77739996332b699" compoundref="_symbolizer_8cpp" startline="3" endline="18">getFrameKey</references>
+        <references refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef">jam::File::getFullPathName</references>
+        <references refid="_symbolizer_8cpp_1a13876a27308c3768242bf79863d991d0" compoundref="_symbolizer_8cpp" startline="204" endline="224">getSymbols</references>
+        <references refid="class_symbolizer_1a5ac7bb800cab419b888448560d962e3e" compoundref="_symbolizer_8h" startline="105">imageSymbols</references>
+        <references refid="_symbolizer_8cpp_1a47b92a66511bdd3fb42838eaabf8489a" compoundref="_symbolizer_8cpp" startline="226" endline="233">isSymbolImage</references>
+        <references refid="structjam_1_1File_1ae2731e32af2caf1f2e710af334e4cb2f">jam::File::loadFileAsData</references>
+        <references refid="classjam_1_1HashMap_1a06a10b00d36b054d25a908695c1ebc95">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::try_emplace</references>
+        <referencedby refid="class_sampler_1a8403ea15b7bd4adcef29c8c329ce1b04" compoundref="_sampler_8cpp" startline="661" endline="689">Sampler::addFrames</referencedby>
+        <referencedby refid="class_sampler_1a586814879cb0d6b7252341698398bbc0" compoundref="_sampler_8cpp" startline="388" endline="406">Sampler::addUserSamples</referencedby>
         <referencedby refid="class_symbolizer_1a6b632e1592e8735f841efc54bd8f02e7">~Symbolizer</referencedby>
       </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-func">
-      <memberdef kind="function" id="class_symbolizer_1a93cc5155003af3fb204341779e85ec0c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref></type>
-        <definition>juce::Identifier Symbolizer::getOrCreateImageFrameKey</definition>
-        <argsstring>(const juce::String &amp;regionText, juce::uint64 regionStart, juce::uint64 address)</argsstring>
-        <name>getOrCreateImageFrameKey</name>
-        <qualifiedname>Symbolizer::getOrCreateImageFrameKey</qualifiedname>
+      <memberdef kind="function" id="class_symbolizer_1af8f2a3000059b8039cabd6c791e2b161" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>jam::Identifier Symbolizer::getOrCreateFrameKey</definition>
+        <argsstring>(int processId, uint64_t address)</argsstring>
+        <name>getOrCreateFrameKey</name>
+        <qualifiedname>Symbolizer::getOrCreateFrameKey</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
-          <declname>regionText</declname>
+          <type>int</type>
+          <declname>processId</declname>
         </param>
         <param>
-          <type><ref refid="namespacejuce_1a2a831a96019763c93ef9acd9b7d5e975" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::uint64</ref></type>
-          <declname>regionStart</declname>
-        </param>
-        <param>
-          <type><ref refid="namespacejuce_1a2a831a96019763c93ef9acd9b7d5e975" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::uint64</ref></type>
+          <type>uint64_t</type>
           <declname>address</declname>
         </param>
         <briefdescription>
-<para>Returns the frame key of an address in a mapped region. </para>
+<para>Returns the name of an address in a process or in the kernel. </para>
         </briefdescription>
         <detaileddescription>
+<para>The images must already be there through <ref refid="class_symbolizer_1a7d92d5f3cf9743a9935f6d9848f27720" kindref="member">addImage()</ref> or <ref refid="class_symbolizer_1ac6ea9a81da215b81049daaa0e1564f65" kindref="member">addDrivers()</ref>.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>processId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The process of the stack, or <computeroutput><ref refid="class_symbolizer_1a24901772ec4b7f62c21fc15b7d738637" kindref="member">kernelProcessId</ref></computeroutput> for a kernel address. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>address</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The address. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The key of the function, or of the module when it has no symbol. It is not valid when no module holds the address. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Symbolizer.h" line="76" column="21" bodyfile="Symbolizer.cpp" bodystart="606" bodyend="615"/>
+        <references refid="class_symbolizer_1a5a504475d0b3ad6a9606bf9488b280e7" compoundref="_symbolizer_8h" startline="101">frameKeys</references>
+        <references refid="_symbolizer_8cpp_1ab6e5eec9c83ef0dda77739996332b699" compoundref="_symbolizer_8cpp" startline="3" endline="18">getFrameKey</references>
+        <references refid="class_symbolizer_1abad98caaa54f64132a3f8facbd54c402" compoundref="_symbolizer_8cpp" startline="589" endline="604">getOrCreateSymbolHandle</references>
+        <references refid="classjam_1_1HashMap_1a06a10b00d36b054d25a908695c1ebc95">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::try_emplace</references>
+        <referencedby refid="class_sampler_1af5ef839922088419f6be306774519d55" compoundref="_sampler_8cpp" startline="1002" endline="1016">Sampler::addFrames</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_symbolizer_1a7d92d5f3cf9743a9935f6d9848f27720" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Symbolizer::addImage</definition>
+        <argsstring>(int processId, uint64_t imageBase, uint64_t imageSize, std::string_view imagePath)</argsstring>
+        <name>addImage</name>
+        <qualifiedname>Symbolizer::addImage</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>processId</declname>
+        </param>
+        <param>
+          <type>uint64_t</type>
+          <declname>imageBase</declname>
+        </param>
+        <param>
+          <type>uint64_t</type>
+          <declname>imageSize</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>imagePath</declname>
+        </param>
+        <briefdescription>
+<para>Loads an image when the trace reports it, so that its names stay available after the process ends. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The trace gives a path with a device name. The symbol library needs a drive letter, so the function converts the path.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>processId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The process that loaded the image. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>imageBase</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The address of the image. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>imageSize</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The size of the image, in bytes. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>imagePath</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The path from the trace. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Symbolizer.h" line="89" column="10" bodyfile="Symbolizer.cpp" bodystart="581" bodyend="587"/>
+        <references refid="_symbolizer_8cpp_1a8f683f6794093f8bccc9283e62184bdf" compoundref="_symbolizer_8cpp" startline="495" endline="527">getDosPath</references>
+        <references refid="class_symbolizer_1abad98caaa54f64132a3f8facbd54c402" compoundref="_symbolizer_8cpp" startline="589" endline="604">getOrCreateSymbolHandle</references>
+        <references refid="structjam_1_1Codec_1_1Utf16_1a68c1eef77d250da59ff181ab10243edd">jam::Codec::Utf16::toWideString</references>
+        <referencedby refid="class_sampler_1ac6dd7e7b422a1175a6b06b8c384b4e54" compoundref="_sampler_8cpp" startline="1027" endline="1033">Sampler::addImage</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_symbolizer_1ac6ea9a81da215b81049daaa0e1564f65" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Result" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Result</ref></type>
+        <definition>jam::Result Symbolizer::addDrivers</definition>
+        <argsstring>()</argsstring>
+        <name>addDrivers</name>
+        <qualifiedname>Symbolizer::addDrivers</qualifiedname>
+        <briefdescription>
+<para>Loads the drivers that were in memory before the trace started, because no event reports them. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Ok, or the failure of <computeroutput>EnumDeviceDrivers</computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Symbolizer.h" line="96" column="17" bodyfile="Symbolizer.cpp" bodystart="549" bodyend="579"/>
+        <references refid="classjam_1_1Array_1a24ad4d6d1444205b79eff834a15e39c7">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::at</references>
+        <references refid="structjam_1_1Codec_1_1Utf16_1a148a786748c430c0e1c9a0856b29bb96">jam::Codec::Utf16::fromWideString</references>
+        <references refid="classjam_1_1Array_1a01cbfb1bde51fbdd9dd448e126269060">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::getData</references>
+        <references refid="_symbolizer_8cpp_1a8f683f6794093f8bccc9283e62184bdf" compoundref="_symbolizer_8cpp" startline="495" endline="527">getDosPath</references>
+        <references refid="class_symbolizer_1abad98caaa54f64132a3f8facbd54c402" compoundref="_symbolizer_8cpp" startline="589" endline="604">getOrCreateSymbolHandle</references>
+        <references refid="_symbolizer_8h_1a4b0c6686d1b7f643f9f25d9ee1a489ce" compoundref="_symbolizer_8cpp" startline="487" endline="493">getResult</references>
+        <references refid="class_symbolizer_1a24901772ec4b7f62c21fc15b7d738637" compoundref="_symbolizer_8h" startline="65" endline="65">kernelProcessId</references>
+        <references refid="classjam_1_1Array_1a2e59615f49fb9ed5825359bd00ea4a49">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::malloc</references>
+        <references refid="structjam_1_1Codec_1_1Utf16_1a68c1eef77d250da59ff181ab10243edd">jam::Codec::Utf16::toWideString</references>
+        <referencedby refid="class_sampler_1a2896c10dd2b37339ed4e28b01bcb9bc5" compoundref="_sampler_8cpp" startline="888" endline="928">Sampler::startSession</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_symbolizer_1a30b353a7534a991f7b7da2684ccdef33" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>jam::Identifier Symbolizer::getOrCreateImageFrameKey</definition>
+        <argsstring>(std::string_view regionText, uint64_t regionStart, uint64_t address)</argsstring>
+        <name>getOrCreateImageFrameKey</name>
+        <qualifiedname>Symbolizer::getOrCreateImageFrameKey</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>regionText</declname>
+        </param>
+        <param>
+          <type>uint64_t</type>
+          <declname>regionStart</declname>
+        </param>
+        <param>
+          <type>uint64_t</type>
+          <declname>address</declname>
+        </param>
+        <briefdescription>
+<para>Returns the name of an address when the region that holds it is known. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>A region without a file, such as a stack or generated code, has no symbols and gives no name.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>regionText</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Line of the process maps that describes the region. </para>
+<para>The line of the process maps for the region. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -225,7 +413,7 @@
 <parametername>regionStart</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>First address of the region. </para>
+<para>The first address of the region. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -233,35 +421,75 @@
 <parametername>address</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Address to resolve.</para>
+<para>The address. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Frame key of the symbol, or of the image name when no symbol precedes the address. The key is not valid when the region is not a file image or does not hold the address. </para>
+<simplesect kind="return"><para>The key of the function, or of the image when no symbol comes before the address. It is not valid when the region has no file or does not hold the address. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Symbolizer.h" line="115" column="22" bodyfile="Symbolizer.cpp" bodystart="380" bodyend="407"/>
-        <references refid="classjuce_1_1StringArray_1a9f1df0af6ebd58043c8995e9cb3e3ac5">juce::StringArray::fromTokens</references>
-        <references refid="classjam_1_1Strings_1aca02ec79e3d857bca6f9647dce6415fc">jam::Strings::fromView</references>
-        <references refid="classjuce_1_1File_1a5309789281ea7721eb832d21da99708f">juce::File::getFileName</references>
-        <references refid="_symbolizer_8cpp_1abfa13e4f476116d740885b6f20f226ed" compoundref="_symbolizer_8cpp" startline="3" endline="13">getFrameKey</references>
-        <references refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1">juce::File::getFullPathName</references>
-        <references refid="_symbolizer_8cpp_1a004465734b1e49415c062790c9bf66c4" compoundref="_symbolizer_8cpp" startline="164" endline="184">getSymbols</references>
-        <references refid="class_symbolizer_1a3a526738f15236d0bbd906f96f0ecddc" compoundref="_symbolizer_8h" startline="101">imageSymbols</references>
-        <references refid="_symbolizer_8cpp_1a733ecc0717db52fddb3f9451748ca10e" compoundref="_symbolizer_8cpp" startline="186" endline="193">isSymbolImage</references>
-        <references refid="classjuce_1_1File_1af20587b29afa0a31999e0ad2b7c24053">juce::File::loadFileAsData</references>
-        <references refid="_symbolizer_8cpp_1a65d1ef3fbd51b10cbab2b3e3d098a1b3" compoundref="_symbolizer_8cpp" startline="247" endline="247">rangeSeparator</references>
-        <references refid="classjam_1_1HashMap_1af3ef015438ac55ee2401cb66441ae4f5">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::try_emplace</references>
+        <location file="Symbolizer.h" line="120" column="21" bodyfile="Symbolizer.cpp" bodystart="428" bodyend="458"/>
+        <references refid="classjam_1_1String_1ad9638112af6cf41225eef6449d45236c">jam::String::from</references>
+        <references refid="classjam_1_1Strings_1adceae81a82e796f4ec04e89171b6fbdc">jam::Strings::fromTokens</references>
+        <references refid="structjam_1_1File_1a403e67edf10499f3486dbfb0e3f4ed7d">jam::File::getFileName</references>
+        <references refid="_symbolizer_8cpp_1ab6e5eec9c83ef0dda77739996332b699" compoundref="_symbolizer_8cpp" startline="3" endline="18">getFrameKey</references>
+        <references refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef">jam::File::getFullPathName</references>
+        <references refid="_symbolizer_8cpp_1a13876a27308c3768242bf79863d991d0" compoundref="_symbolizer_8cpp" startline="204" endline="224">getSymbols</references>
+        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
+        <references refid="class_symbolizer_1a5ac7bb800cab419b888448560d962e3e" compoundref="_symbolizer_8h" startline="105">imageSymbols</references>
+        <references refid="_symbolizer_8cpp_1a47b92a66511bdd3fb42838eaabf8489a" compoundref="_symbolizer_8cpp" startline="226" endline="233">isSymbolImage</references>
+        <references refid="structjam_1_1File_1ae2731e32af2caf1f2e710af334e4cb2f">jam::File::loadFileAsData</references>
+        <references refid="structjam_1_1Codec_1_1Hex_1a0a1c3364f3770b1c0b7b66b0c68c5399">jam::Codec::Hex::radix</references>
+        <references refid="_symbolizer_8cpp_1a65d1ef3fbd51b10cbab2b3e3d098a1b3" compoundref="_symbolizer_8cpp" startline="283" endline="283">rangeSeparator</references>
+        <references refid="classjam_1_1HashMap_1a06a10b00d36b054d25a908695c1ebc95">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::try_emplace</references>
+      </memberdef>
+      <memberdef kind="function" id="class_symbolizer_1abad98caaa54f64132a3f8facbd54c402" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HANDLE</type>
+        <definition>HANDLE Symbolizer::getOrCreateSymbolHandle</definition>
+        <argsstring>(int processId)</argsstring>
+        <name>getOrCreateSymbolHandle</name>
+        <qualifiedname>Symbolizer::getOrCreateSymbolHandle</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>processId</declname>
+        </param>
+        <briefdescription>
+<para>Returns the symbol handle of a process and opens it for the first image. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>processId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The process. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The handle. It is a key for the symbol library and not a handle of the process. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Symbolizer.h" line="133" column="12" bodyfile="Symbolizer.cpp" bodystart="589" bodyend="604"/>
+        <references refid="class_symbolizer_1aeca3c68ff287b3dddd14e9194bd674a9" compoundref="_symbolizer_8h" startline="136">symbolHandles</references>
+        <references refid="classjam_1_1HashMap_1a06a10b00d36b054d25a908695c1ebc95">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::try_emplace</references>
+        <referencedby refid="class_symbolizer_1ac6ea9a81da215b81049daaa0e1564f65" compoundref="_symbolizer_8cpp" startline="549" endline="579">addDrivers</referencedby>
+        <referencedby refid="class_symbolizer_1a7d92d5f3cf9743a9935f6d9848f27720" compoundref="_symbolizer_8cpp" startline="581" endline="587">addImage</referencedby>
+        <referencedby refid="class_symbolizer_1af8f2a3000059b8039cabd6c791e2b161" compoundref="_symbolizer_8cpp" startline="606" endline="615">getOrCreateFrameKey</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Resolves stack frame addresses to frame keys. </para>
+<para>Gives a name to each address of a stack. </para>
     </briefdescription>
     <detaileddescription>
-<para>A frame key is an identifier from the name of the symbol of the address. When the image has no symbol for the address, the key comes from the name of the image. When the address has no image, the key is not valid. The object keeps each key that it made, so each address resolves one time. </para>
+<para>The name is a frame key. It is a row key in the samples file, so it contains only letters, digits, colons and hyphens. The argument list of a C++ name is not in the key, because it would make the key too long to read.</para>
+<para>An address without a symbol takes the name of its image. The reader then still sees which library used the time. An address without an image gives a key that is not valid, and <ref refid="class_sampler" kindref="compound">Sampler</ref> does not count it.</para>
+<para>A run has many samples but few different addresses. Thus each address and each image is looked up one time only. </para>
     </detaileddescription>
     <collaborationgraph>
       <node id="1">
@@ -270,34 +498,69 @@
         <childnode refid="2" relation="usage">
           <edgelabel>frameKeys</edgelabel>
         </childnode>
-        <childnode refid="3" relation="usage">
+        <childnode refid="5" relation="usage">
           <edgelabel>imageSymbols</edgelabel>
         </childnode>
-        <childnode refid="4" relation="usage">
+        <childnode refid="6" relation="usage">
           <edgelabel>regions</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>symbolHandles</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="6">
+        <label>jam::HashMap&lt; int, jam::Array&lt; std::pair&lt; uint64_t, jam::String &gt; &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>jam::HashMap&lt; int, jam::ErasedScopeGuard &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>buckets</edgelabel>
         </childnode>
       </node>
       <node id="2">
-        <label>jam::HashMap&lt; int, jam::HashMap&lt; juce::uint64, juce::Identifier &gt; &gt;</label>
+        <label>jam::HashMap&lt; int, jam::HashMap&lt; uint64_t, jam::Identifier &gt; &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
-      <node id="4">
-        <label>jam::HashMap&lt; int, std::map&lt; juce::uint64, juce::String &gt; &gt;</label>
+      <node id="5">
+        <label>jam::HashMap&lt; jam::String, jam::Array&lt; std::pair&lt; uint64_t, jam::String &gt; &gt; &gt;</label>
         <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="3">
-        <label>jam::HashMap&lt; juce::String, std::map&lt; juce::uint64, juce::String &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
     </collaborationgraph>
-    <location file="Symbolizer.h" line="24" column="1" bodyfile="Symbolizer.h" bodystart="25" bodyend="138"/>
+    <location file="Symbolizer.h" line="29" column="1" bodyfile="Symbolizer.h" bodystart="30" bodyend="140"/>
     <listofallmembers>
-      <member refid="class_symbolizer_1a83cce67295d5e29b117076892225ee14" prot="private" virt="non-virtual"><scope>Symbolizer</scope><name>frameKeys</name></member>
-      <member refid="class_symbolizer_1a93cc5155003af3fb204341779e85ec0c" prot="private" virt="non-virtual"><scope>Symbolizer</scope><name>getOrCreateImageFrameKey</name></member>
-      <member refid="class_symbolizer_1a92eeac9f0e75cec721c3887f3c9528e4" prot="public" virt="non-virtual"><scope>Symbolizer</scope><name>getOrCreateKernelFrameKey</name></member>
-      <member refid="class_symbolizer_1ac2636a4ed1057b823a39d1e316b7b222" prot="public" virt="non-virtual"><scope>Symbolizer</scope><name>getOrCreateUserFrameKey</name></member>
-      <member refid="class_symbolizer_1a3a526738f15236d0bbd906f96f0ecddc" prot="private" virt="non-virtual"><scope>Symbolizer</scope><name>imageSymbols</name></member>
-      <member refid="class_symbolizer_1a908dd447303d990afb471232ef7fe4d8" prot="private" virt="non-virtual"><scope>Symbolizer</scope><name>regions</name></member>
+      <member refid="class_symbolizer_1ac6ea9a81da215b81049daaa0e1564f65" prot="public" virt="non-virtual"><scope>Symbolizer</scope><name>addDrivers</name></member>
+      <member refid="class_symbolizer_1a7d92d5f3cf9743a9935f6d9848f27720" prot="public" virt="non-virtual"><scope>Symbolizer</scope><name>addImage</name></member>
+      <member refid="class_symbolizer_1a5a504475d0b3ad6a9606bf9488b280e7" prot="private" virt="non-virtual"><scope>Symbolizer</scope><name>frameKeys</name></member>
+      <member refid="class_symbolizer_1af8f2a3000059b8039cabd6c791e2b161" prot="public" virt="non-virtual"><scope>Symbolizer</scope><name>getOrCreateFrameKey</name></member>
+      <member refid="class_symbolizer_1a30b353a7534a991f7b7da2684ccdef33" prot="private" virt="non-virtual"><scope>Symbolizer</scope><name>getOrCreateImageFrameKey</name></member>
+      <member refid="class_symbolizer_1a5b354beb717297b5c19b52954e0973f2" prot="public" virt="non-virtual"><scope>Symbolizer</scope><name>getOrCreateKernelFrameKey</name></member>
+      <member refid="class_symbolizer_1abad98caaa54f64132a3f8facbd54c402" prot="private" virt="non-virtual"><scope>Symbolizer</scope><name>getOrCreateSymbolHandle</name></member>
+      <member refid="class_symbolizer_1a8640d10f455f63fe99508a7069b124fa" prot="public" virt="non-virtual"><scope>Symbolizer</scope><name>getOrCreateUserFrameKey</name></member>
+      <member refid="class_symbolizer_1a5ac7bb800cab419b888448560d962e3e" prot="private" virt="non-virtual"><scope>Symbolizer</scope><name>imageSymbols</name></member>
+      <member refid="class_symbolizer_1a24901772ec4b7f62c21fc15b7d738637" prot="public" virt="non-virtual"><scope>Symbolizer</scope><name>kernelProcessId</name></member>
+      <member refid="class_symbolizer_1a037e9bf3547d26526331df66bd8e1a07" prot="private" virt="non-virtual"><scope>Symbolizer</scope><name>regions</name></member>
+      <member refid="class_symbolizer_1aeca3c68ff287b3dddd14e9194bd674a9" prot="private" virt="non-virtual"><scope>Symbolizer</scope><name>symbolHandles</name></member>
       <member refid="class_symbolizer_1a35359e7d73bfc5ce174cdb6b98a37eaf" prot="public" virt="non-virtual"><scope>Symbolizer</scope><name>Symbolizer</name></member>
       <member refid="class_symbolizer_1a6b632e1592e8735f841efc54bd8f02e7" prot="public" virt="non-virtual"><scope>Symbolizer</scope><name>~Symbolizer</name></member>
     </listofallmembers>

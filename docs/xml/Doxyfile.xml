@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
 <doxyfile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="doxyfile.xsd" version="1.18.0" xml:lang="en-US">
   <option  id='DOXYFILE_ENCODING' default='yes' type='string'><value><![CDATA[UTF-8]]></value></option>
-  <option  id='PROJECT_NAME' default='no' type='string'><value><![CDATA[Project]]></value></option>
+  <option  id='PROJECT_NAME' default='no' type='string'><value><![CDATA[scout]]></value></option>
   <option  id='PROJECT_NUMBER' default='yes' type='string'><value><![CDATA[]]></value></option>
   <option  id='PROJECT_BRIEF' default='yes' type='string'><value><![CDATA[]]></value></option>
   <option  id='PROJECT_LOGO' default='yes' type='string'><value><![CDATA[]]></value></option>
   <option  id='PROJECT_ICON' default='yes' type='string'><value><![CDATA[]]></value></option>
-  <option  id='OUTPUT_DIRECTORY' default='yes' type='string'><value><![CDATA[]]></value></option>
+  <option  id='OUTPUT_DIRECTORY' default='no' type='string'><value><![CDATA[/Users/jreng/Documents/Poems/dev/scout/docs]]></value></option>
   <option  id='CREATE_SUBDIRS' default='yes' type='bool'><value>NO</value></option>
   <option  id='CREATE_SUBDIRS_LEVEL' default='yes' type='int'><value>8</value></option>
   <option  id='ALLOW_UNICODE_NAMES' default='yes' type='bool'><value>NO</value></option>
@@ -312,37 +312,20 @@
   <option  id='INCLUDE_FILE_PATTERNS' default='yes' type='stringlist'>
   </option>
   <option  id='PREDEFINED' default='no' type='stringlist'>
-    <value><![CDATA[WIN32=1]]></value>
-    <value><![CDATA[JUCE_WIN32=1]]></value>
-    <value><![CDATA[JUCE_MAC=1]]></value>
-    <value><![CDATA[JUCE_IOS=1]]></value>
-    <value><![CDATA[JUCE_ANDROID=1]]></value>
-    <value><![CDATA[JUCE_LINUX=1]]></value>
     <value><![CDATA[DOXYGEN=1]]></value>
-    <value><![CDATA[JUCE_COMPILER_SUPPORTS_NOEXCEPT=1]]></value>
-    <value><![CDATA[JUCE_COMPILER_SUPPORTS_NULLPTR=1]]></value>
-    <value><![CDATA[JUCE_COMPILER_SUPPORTS_MOVE_SEMANTICS=1]]></value>
-    <value><![CDATA[JUCE_COMPILER_SUPPORTS_INITIALIZER_LISTS=1]]></value>
-    <value><![CDATA[JUCE_COMPILER_SUPPORTS_VARIADIC_TEMPLATES=1]]></value>
-    <value><![CDATA[JUCE_COMPILER_SUPPORTS_OVERRIDE_AND_FINAL=1]]></value>
-    <value><![CDATA[JUCE_COMPILER_SUPPORTS_LAMBDAS=1]]></value>
-    <value><![CDATA[JUCE_HAS_CONSTEXPR=1]]></value>
-    <value><![CDATA[JUCE_CONSTEXPR=constexpr]]></value>
-    <value><![CDATA[JUCE_IGNORE_MSVC(warnings)=]]></value>
-    <value><![CDATA[JUCE_BEGIN_IGNORE_WARNINGS_MSVC(warnings)=]]></value>
-    <value><![CDATA[JUCE_END_IGNORE_WARNINGS_MSVC=]]></value>
-    <value><![CDATA[JUCE_BEGIN_IGNORE_WARNINGS_GCC_LIKE(...)=]]></value>
-    <value><![CDATA[JUCE_END_IGNORE_WARNINGS_GCC_LIKE=]]></value>
-    <value><![CDATA[JAM_VULKAN_RUNTIME_SHADER_COMPILER=1]]></value>
+    <value><![CDATA[JAM_MAC=1]]></value>
+    <value><![CDATA[JAM_WINDOWS=1]]></value>
+    <value><![CDATA[JAM_LINUX=1]]></value>
+    <value><![CDATA[WINAPI=]]></value>
+    <value><![CDATA[JAM_DECLARE_NON_COPYABLE(className)=]]></value>
   </option>
   <option  id='EXPAND_AS_DEFINED' default='yes' type='stringlist'>
   </option>
   <option  id='SKIP_FUNCTION_MACROS' default='yes' type='bool'><value>YES</value></option>
   <option  id='TAGFILES' default='no' type='stringlist'>
-    <value><![CDATA[../../jam/docs/tagfile.xml=../../jam/docs/html]]></value>
-    <value><![CDATA[../../../JUCE/docs/tagfile.xml=../../../JUCE/docs/html]]></value>
+    <value><![CDATA[/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml]]></value>
   </option>
-  <option  id='GENERATE_TAGFILE' default='no' type='string'><value><![CDATA[tagfile.xml]]></value></option>
+  <option  id='GENERATE_TAGFILE' default='no' type='string'><value><![CDATA[/Users/jreng/Documents/Poems/dev/scout/docs/tagfile.xml]]></value></option>
   <option  id='ALLEXTERNALS' default='yes' type='bool'><value>NO</value></option>
   <option  id='EXTERNAL_GROUPS' default='yes' type='bool'><value>YES</value></option>
   <option  id='EXTERNAL_PAGES' default='yes' type='bool'><value>YES</value></option>

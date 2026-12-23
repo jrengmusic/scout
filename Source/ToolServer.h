@@ -1,165 +1,211 @@
 /**
  * @file ToolServer.h
- * @brief MCP server application that runs scout manifests in child processes over stdio.
+ * @brief The MCP side of scout, which gives an agent the same runs as the command line.
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 
 /**
  * @class ToolServer
- * @brief Runs the JUCE application loop for the scout MCP stdio server.
+ * @brief Serves the run tool over stdin and stdout, with one child scout for each call.
  *
- * Registers the run tool callback and collects child process output on the message thread.
+ * A run never happens in this process. Four facts make a child necessary:
+ * - The stdout of this process carries the protocol. A run writes its own text to stdout.
+ * - A run changes its process group or its job, and stays changed.
+ * - A sampling run needs the rights of the superuser. The server must not have them.
+ * - A cancelled run must end at once. A process can be killed, a thread cannot.
+ *
+ * The child is the installed scout, started with one manifest. Thus the tool and
+ * the command line cannot give different results.
+ *
+ * All members belong to the message thread. The reader of a child runs on
+ * another thread and reaches this object only through the atomic slots of its Run.
  */
-class ToolServer : public juce::JUCEApplicationBase,
-                   private juce::ValueTree::Listener
+class ToolServer : public jam::ApplicationBase,
+                   private jam::Properties::Listener,
+                   private jam::AsyncUpdater
 {
 public:
     /**
-     * @brief Registers the run tool, binds cancellation and input-close callbacks, and listens to model state.
+     * @brief Connects the tool, the cancel notice and the end of the input before the first message can arrive.
+     *
+     * The input closes when the client goes away. The object then ends all runs
+     * and the application, because no one is left to read a result.
      */
     ToolServer();
 
     /**
-     * @brief Detaches this listener from model.state before destroying active runs and server.
+     * @brief Stops the listener first, because the runs change the tree while they are destroyed.
      */
     ~ToolServer() override;
 
     /**
-     * @brief Returns the application name from ProjectInfo.
+     * @brief Names the application for the base type, which needs a name for the process.
      *
-     * @return The project name string.
+     * @return The project name.
      */
-    const juce::String getApplicationName() override;
+    const jam::String getApplicationName() override;
 
     /**
-     * @brief Returns the application version from ProjectInfo.
+     * @brief Gives the version for the base type.
      *
-     * @return The project version string.
+     * @return The project version.
      */
-    const juce::String getApplicationVersion() override;
+    const jam::String getApplicationVersion() override;
 
     /**
-     * @brief Permits concurrent MCP server processes for separate clients.
-     *
-     * @return Always returns true.
+     * @brief Opens the server when the message loop is ready, because each reply is made on that loop.
      */
-    bool moreThanOneInstanceAllowed() override;
+    void initialise (const jam::String&) override;
 
     /**
-     * @brief Starts the stdio MCP server loop on application startup.
-     */
-    void initialise (const juce::String&) override;
-
-    /**
-     * @brief Performs no extra shutdown work; input closure and destructors release state.
+     * @brief Does nothing, because each member releases its own resource. The base type needs the function.
      */
     void shutdown() override;
-
-    /**
-     * @brief Ignores secondary launch notices because each stdio process serves one client.
-     */
-    void anotherInstanceStarted (const juce::String&) override;
-
-    /**
-     * @brief Quits the JUCE message loop when the host OS requests termination.
-     */
-    void systemRequestedQuit() override;
-
-    /**
-     * @brief Ignores application suspend events in headless stdio mode.
-     */
-    void suspended() override;
-
-    /**
-     * @brief Ignores application resume events in headless stdio mode.
-     */
-    void resumed() override;
-
-    /**
-     * @brief Leaves unhandled exceptions unintercepted; required JUCEApplicationBase override.
-     */
-    void unhandledException (const std::exception*, const juce::String&, int) override;
 
 private:
     /**
      * @struct Run
-     * @brief Owns the child scout process, stdio client, and Model state for one run call.
+     * @brief Owns all parts of one tool call, so that one erase ends the call completely.
+     *
+     * The data goes one way. The reader thread stores a value in a slot. The
+     * attachment of the slot copies it into the row on the message thread. The
+     * server listens to the row. No part needs a lock.
+     *
+     * The order of the members is important. The client is last, so it is
+     * destroyed first. Its reader is stopped before the slots that it writes are gone.
      */
     struct Run
     {
         /**
-         * @brief Appends a run row to newModel.state and binds stdio read and exit callbacks.
+         * @brief Puts the row into the tree of the server, where the server listens for its changes.
          *
-         * @param newModel      Shared Model whose state tree owns this run row.
-         * @param newRequestId  MCP JSON-RPC request identifier for this manifest run.
+         * The exit code is stored before the open state. The attachment of the open
+         * state reads both, so a closed run always has its exit code.
+         *
+         * @param newModel      The tree that receives the row.
+         * @param newRequestId  The identifier of the call. The row carries it, so that a change of the row leads back to this object.
          */
         Run (jam::Model& newModel, const jam::String& newRequestId);
 
-        /** @brief ValueTree row storing request id, captured output, message count, exit code, and open status. */
-        juce::ValueTree row { jam::Identifier::toType (Id::run).toJuceIdentifier() };
+        /** @brief Takes the row out of the tree, so that the tree holds only the calls that still run. */
+        ~Run();
 
-        /** @brief Atomic read-batch counter; client.onBytesReady increments it when bytes arrive. */
-        jam::Parameter<int> numMessages { Id::numMessages, 0, Id::numMessages };
+        /** @brief The state of the call that the message thread sees: the identifier, the message count, the exit code and the open state. */
+        jam::Properties row { jam::Identifier::toType (Id::run) };
 
-        /** @brief Atomic child exit code; client.onExit stores it before setting isOpen to zero. */
-        jam::Parameter<int> exitCode { Id::exitCode, 0, Id::exitCode };
+        /** @brief The atomic slots between the reader thread and the message thread. The reader never touches the row itself. */
+        jam::Parameters parameters;
 
-        /** @brief Atomic open flag; client.onExit sets it to zero when the child process exits. */
-        jam::Parameter<int> isOpen { Id::isOpen, 1, Id::isOpen };
+        /** @brief The number of reads. It is a count and not a size, because two reads of the same size must still be two changes. */
+        const int numMessagesSlot { parameters.addInt (Id::run, Id::numMessages, 0) };
 
-        /** @brief Message-thread attachment syncing numMessages onto row to wake output draining. */
-        jam::Model::ParameterAttachment numMessagesAttachment;
+        /** @brief The exit code of the child. It has no attachment, because it means nothing before the child ends. */
+        const int exitCodeSlot { parameters.addInt (Id::run, Id::exitCode, 0) };
 
-        /** @brief Message-thread attachment writing exitCode and isOpen onto row when the child exits. */
-        jam::Model::ParameterAttachment isOpenAttachment;
+        /** @brief The open state. It goes to 0 one time, after the exit code is in place. */
+        const int isOpenSlot { parameters.addInt (Id::run, Id::isOpen, 1) };
 
-        /** @brief Stdio subprocess client running the child scout process with merged stdout and stderr. */
+        /** @brief The output of the child for the final reply, up to `jam::Subprocess::byteCap`. A long build log would otherwise fill the context of the agent. */
+        jam::MemoryBlock capture;
+
+        /** @brief Tells the row about new output, which makes the server read it. */
+        jam::Parameters::Attachment numMessagesAttachment { parameters,
+                                                            Id::run,
+                                                            Id::numMessages,
+                                                            [this] (const jam::PropertyValue& value)
+                                                            {
+                                                                row.setProperty (Id::numMessages, value);
+                                                            } };
+
+        /** @brief Tells the row about the end of the child. It writes the exit code first, because the change of the open state makes the server reply. */
+        jam::Parameters::Attachment isOpenAttachment { parameters,
+                                                       Id::run,
+                                                       Id::isOpen,
+                                                       [this] (const jam::PropertyValue& value)
+                                                       {
+                                                           row.setProperty (Id::exitCode, jam::PropertyValue { parameters.load<int> (exitCodeSlot) });
+                                                           row.setProperty (Id::isOpen, value);
+                                                       } };
+
+        /** @brief The child scout and its output. Its destruction ends the child, which is how a cancel works. */
         jam::StdioClient client;
 
-        JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Run)
+        JAM_DECLARE_NON_COPYABLE (Run)
     };
 
     /**
-     * @brief Validates the manifest path, prepends sudo for sample tables, and launches child scout.
+     * @brief Starts one run for one tool call, or replies with the reason why it cannot start.
      *
-     * @param requestId  MCP JSON-RPC request identifier for the run tool call.
-     * @param document   Parsed JSON document holding the tool call arguments.
-     * @param arguments  JSON object element containing the absolute manifest path.
+     * The path must be absolute, because the client does not know the working
+     * folder of this process. The checks happen here, before the child starts, so
+     * that the reply names the fault and not the guide that a child prints for a
+     * missing manifest.
+     *
+     * A manifest with a `sample` table starts through `sudo -n`, because the kernel
+     * gives stacks only to the superuser. The option `-n` makes sudo fail at once
+     * when it needs a password. Nobody can type one here.
+     *
+     * @param requestId  The identifier of the call. The reply and the cancel notice use it.
+     * @param document   The request document that owns the text of @p arguments.
+     * @param arguments  The arguments of the call. The schema of the tool already makes sure that `manifest` exists.
      */
     void runTool (const jam::String& requestId, const jam::JsonDocument& document, const jam::Document::Element& arguments);
 
     /**
-     * @brief Drains pending output from run.client up to jam::Subprocess::byteCap and emits live MCP progress.
+     * @brief Reads the new output of a run, keeps it for the reply and shows its last line as progress.
      *
-     * @param run  Active run instance whose buffered child output moves into run.row.
+     * A run can take minutes, and a client that hears nothing can give up. The last
+     * line that is not blank says what the run does now. The total of the
+     * progress stays 0, because nobody knows the length of a build.
+     *
+     * All bytes are taken from the ring, also after the capture is full. The
+     * child would otherwise wait for a reader and never end.
+     *
+     * @param run  The run that has new output.
      */
     void appendOutput (Run& run);
 
     /**
-     * @brief Drains child output on numMessages changes and emits the final response when isOpen reaches zero.
+     * @brief Reacts to a change of a row: it reads new output, or it sends the reply when the child has ended.
      *
-     * @param tree      Modified ValueTree node inside model.state.
-     * @param property  Identifier of the changed property on tree.
+     * A change can arrive for a call that is already cancelled. Its run is no longer in
+     * `runs`, so the change has no effect and no reply goes out.
+     *
+     * The output is read one more time before the reply, because the last bytes and
+     * the exit can come together.
+     *
+     * The change comes from an attachment that the run itself owns. Thus the run is
+     * not destroyed here. It moves to `closedRuns`, and handleAsyncUpdate()
+     * destroys it.
+     *
+     * @param tree      The row that changed.
+     * @param property  The property that changed.
      */
-    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+    void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override;
 
-    /** @brief FIFO buffer capacity in bytes for reading merged child stdout and stderr. */
+    /** @brief Destroys the closed runs from the message loop, after the callback of each run has returned. */
+    void handleAsyncUpdate() override;
+
+    /** @brief The size of the output ring of a child, in bytes. It is large, so that a fast build does not wait while the message thread is busy. */
     static constexpr int bufferSize { 1 << 20 };
 
-    /** @brief Polling period limit in milliseconds; zero dispatches reads without throttling. */
+    /** @brief The longest wait between two reads, in milliseconds. It is zero, so that progress shows the run as it is now. */
     static constexpr double maximumPeriodMilliseconds { 0.0 };
 
-    /** @brief Shared Model owning active run ValueTree rows for message-thread dispatch. */
+    /** @brief The tree of all open calls. One listener on its root sees each call, so no run needs a pointer to the server. */
     jam::Model model { Id::run };
 
-    /** @brief JSON-RPC stdio server exposing tools from embedded scoutTools metadata. */
+    /** @brief The protocol. The tool list is a generated file, so the text that an agent reads comes from the same source as the printed guide. */
     jam::ModelContextServer server { BinaryData::getString (files::scoutTools), ProjectInfo::projectName, ProjectInfo::versionString };
 
-    /** @brief Active manifest runs keyed by MCP JSON-RPC request identifier. */
+    /** @brief The calls that still run, by identifier. A call that is not here gets no reply. */
     jam::HashMap<jam::String, std::unique_ptr<Run>> runs;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ToolServer)
+    /** @brief The calls that have their reply but are still inside their own callback. handleAsyncUpdate() empties it. */
+    jam::Owner<Run> closedRuns;
+
+    JAM_DECLARE_NON_COPYABLE (ToolServer)
 };

@@ -1,9 +1,11 @@
 #include "Benchmark.h"
 #include "Sampler.h"
+#include "Toolchain.h"
 #include "generated/Generated.h"
 #include "ProfileReport.h"
 
-#if JUCE_MAC or JUCE_LINUX
+#if JAM_MAC || JAM_LINUX
+#include <csignal>
 #include <unistd.h>
 static void killProcessGroup (int)
 {
@@ -11,28 +13,28 @@ static void killProcessGroup (int)
 }
 #endif
 
-Benchmark::Benchmark (const juce::File& newCommandFile, const juce::File& newSamplesFile, const juce::File& newManifestFile, const juce::ValueTree& newSampleTable)
+Benchmark::Benchmark (const jam::File& newCommandFile, const jam::File& newSamplesFile, const jam::File& newManifestFile, const jam::Properties& newSampleTable)
     : commandFile { newCommandFile },
       samplesFile { newSamplesFile },
       manifestFile { newManifestFile },
-#if JUCE_WINDOWS
+#if JAM_WINDOWS
       job { CreateJobObjectW (nullptr, nullptr), CloseHandle },
 #endif
       sampleTable { newSampleTable },
       tableType { jam::Identifier::toType (Id::epoch) }
 {
-#if JUCE_WINDOWS
-    jassert (job != nullptr);
+#if JAM_WINDOWS
+    EXPECT (job != nullptr);
 
     [[maybe_unused]] const auto isAssigned { AssignProcessToJobObject (job.get(), GetCurrentProcess()) };
 
-    jassert (isAssigned);
+    EXPECT (isAssigned);
 #endif
 
-#if JUCE_MAC or JUCE_LINUX
+#if JAM_MAC || JAM_LINUX
     [[maybe_unused]] const auto isGroupLeader { setpgid (0, 0) == 0 };
 
-    jassert (isGroupLeader);
+    EXPECT (isGroupLeader);
 
     std::signal (SIGTERM, killProcessGroup);
     std::signal (SIGINT, killProcessGroup);
@@ -42,12 +44,12 @@ Benchmark::Benchmark (const juce::File& newCommandFile, const juce::File& newSam
 
 void Benchmark::addRow (const jam::Identifier& rowKey, double nanoseconds)
 {
-    epochSamples[tableType][rowKey].add (juce::var (nanoseconds));
+    epochSamples[tableType][rowKey].add (jam::PropertyValue { nanoseconds });
     calls[tableType][rowKey] = jam::Profiler::callsPerEpoch;
     units[tableType][rowKey] = jam::String { jam::Profiler::nanosecondUnit };
 }
 
-#if JUCE_MAC or JUCE_LINUX
+#if JAM_MAC || JAM_LINUX
 rusage Benchmark::getChildUsage() const
 {
     rusage usage {};
@@ -69,7 +71,7 @@ void Benchmark::addChildTime (const rusage& before, const rusage& after)
     addRow (Id::user, getNanoseconds (after.ru_utime) - getNanoseconds (before.ru_utime));
     addRow (Id::system, getNanoseconds (after.ru_stime) - getNanoseconds (before.ru_stime));
 }
-#elif JUCE_WINDOWS
+#elif JAM_WINDOWS
 JOBOBJECT_BASIC_ACCOUNTING_INFORMATION Benchmark::getChildUsage() const
 {
     const auto getTicks { [] (const FILETIME& time)
@@ -86,7 +88,7 @@ JOBOBJECT_BASIC_ACCOUNTING_INFORMATION Benchmark::getChildUsage() const
     [[maybe_unused]] const auto isQueried { QueryInformationJobObject (job.get(), JobObjectBasicAccountingInformation, &usage, sizeof (usage), nullptr) };
     [[maybe_unused]] const auto hasTimes { GetProcessTimes (GetCurrentProcess(), &creationTime, &exitTime, &kernelTime, &userTime) };
 
-    jassert (isQueried and hasTimes);
+    EXPECT (isQueried and hasTimes);
 
     usage.TotalUserTime.QuadPart -= getTicks (userTime);
     usage.TotalKernelTime.QuadPart -= getTicks (kernelTime);
@@ -103,40 +105,27 @@ void Benchmark::addChildTime (const JOBOBJECT_BASIC_ACCOUNTING_INFORMATION& befo
 }
 #endif
 
-int Benchmark::runCommand()
+int Benchmark::runCommand() const
 {
-    juce::WaitableEvent finished;
-    int exitCode { EXIT_FAILURE };
-
-    jam::Subprocess subprocess;
-    subprocess.launch (jam::Strings { jam::String { commandFile.getFullPathName() }, jam::String { manifestFile.getFullPathName() } },
-                       manifestFile.getParentDirectory(),
-                       [&finished, &exitCode] (int processExitCode, const jam::String&)
-                       {
-                           exitCode = processExitCode;
-                           finished.signal();
-                       });
-
-    finished.wait();
-
-    return exitCode;
+    return Toolchain::runProcess (jam::Strings { commandFile.getFullPathName(), manifestFile.getFullPathName() }, manifestFile.getParentDirectory());
 }
 
-juce::Result Benchmark::runEpoch()
+jam::Result Benchmark::runEpoch()
 {
-    [[maybe_unused]] const auto isDeleted { samplesFile.deleteFile() };
+    samplesFile.deleteFile();
 
-    jassert (isDeleted);
+    if (samplesFile.exists())
+        return jam::Result::fail (samplesFile.getFullPathName() + Id::diagnosticSeparator + text::Diagnostics::failOutputWrite);
 
     const auto before { getChildUsage() };
     const auto sampler { sampleTable.isValid() ? std::make_unique<Sampler> (sampleTable) : nullptr };
-    const auto begin { juce::Time::getHighResolutionTicks() };
+    const auto begin { jam::Time::getHighResolutionTicks() };
     const auto exitCode { runCommand() };
-    const auto end { juce::Time::getHighResolutionTicks() };
+    const auto end { jam::Time::getHighResolutionTicks() };
     const auto after { getChildUsage() };
 
-    auto result { exitCode == EXIT_SUCCESS ? juce::Result::ok() : juce::Result::fail ((jam::String { commandFile.getFullPathName() } + Id::diagnosticSeparator + text::Diagnostics::failCommand).toJuceString()) };
-    juce::ValueTree samplerSamples;
+    auto result { exitCode == EXIT_SUCCESS ? jam::Result::ok() : jam::Result::fail (commandFile.getFullPathName() + Id::diagnosticSeparator + text::Diagnostics::failCommand) };
+    jam::Properties samplerSamples;
 
     if (result.wasOk() and sampler != nullptr)
     {
@@ -159,9 +148,10 @@ juce::Result Benchmark::runEpoch()
 void Benchmark::addBins (const jam::Identifier& benchmarkType, const jam::Identifier& rowKey, std::string_view binsText)
 {
     const auto result { jam::ConfigDocument::getValueTypes().get (Id::numbers, binsText) };
-    const auto& binCounts { *result.getArray() };
+    const auto* binCounts { std::get_if<jam::Strings> (&result) };
 
-    jassert (binCounts.size() == jam::Profiler::numBins);
+    EXPECT (binCounts != nullptr);
+    EXPECT (binCounts->size() == jam::Profiler::numBins);
 
     auto [binEntry, isCreated] = bins[benchmarkType].try_emplace (rowKey);
     auto& [binKey, zoneBins] = *binEntry;
@@ -170,30 +160,30 @@ void Benchmark::addBins (const jam::Identifier& benchmarkType, const jam::Identi
         zoneBins.resize (jam::Profiler::numBins);
 
     for (int bin { 0 }; bin < jam::Profiler::numBins; ++bin)
-        zoneBins.at (bin) += static_cast<juce::int64> (binCounts.getReference (bin));
+        zoneBins.at (bin) += jam::Codec::Decimal::parseInteger<int64_t> (binCounts->getView (bin));
 }
 
-void Benchmark::addRows (const jam::Identifier& benchmarkType, const juce::ValueTree& table)
+void Benchmark::addRows (const jam::Identifier& benchmarkType, const jam::Properties& table)
 {
     const auto epochCount { epochSamples[tableType][Id::epoch].size() };
     auto& benchmarkSamples { epochSamples[benchmarkType] };
     auto& benchmarkCalls { calls[benchmarkType] };
     auto& benchmarkUnits { units[benchmarkType] };
 
-    for (const auto& row : table)
+    for (const auto row : table)
     {
         const jam::Identifier rowKey { row.getType() };
-        const auto binsText { jam::String { row[Id::bins.toJuceIdentifier()].toString() } };
+        const auto binsText { jam::PropertyConvert::toString (row.getProperty (Id::bins)) };
 
         auto [sampleEntry, isCreated] = benchmarkSamples.try_emplace (rowKey);
         auto& [sampleKey, rowSamples] = *sampleEntry;
 
         if (isCreated)
-            rowSamples.insertMultiple (0, juce::var (0), epochCount);
+            rowSamples.insertMultiple (0, jam::PropertyValue { 0 }, epochCount);
 
-        rowSamples.add (row[Id::value.toJuceIdentifier()]);
-        benchmarkCalls[rowKey] = static_cast<int> (row[Id::calls.toJuceIdentifier()]);
-        benchmarkUnits[rowKey] = jam::String { row[Id::unit.toJuceIdentifier()].toString() };
+        rowSamples.add (row.getProperty (Id::value));
+        benchmarkCalls[rowKey] = jam::PropertyConvert::toInt (row.getProperty (Id::calls));
+        benchmarkUnits[rowKey] = jam::PropertyConvert::toString (row.getProperty (Id::unit));
 
         if (binsText.isNotEmpty())
             addBins (benchmarkType, rowKey, binsText);
@@ -207,43 +197,52 @@ void Benchmark::addMissingSamples()
     for (auto& [benchmarkType, benchmarkSamples] : epochSamples)
         for (auto& [rowKey, rowSamples] : benchmarkSamples)
             if (rowSamples.size() < epochCount)
-                rowSamples.add (juce::var (0));
+                rowSamples.add (jam::PropertyValue { 0 });
 }
 
-juce::Result Benchmark::addEpoch (double epochNanoseconds, const juce::ValueTree& samplerSamples)
+jam::Result Benchmark::addEpoch (double epochNanoseconds, const jam::Properties& samplerSamples)
 {
     if (samplesFile.existsAsFile())
     {
-        const auto samplesTree { jam::ConfigDocument::parse (jam::String { samplesFile.loadFileAsString() }, jam::String { samplesFile.getFullPathName() })->getValueTree (Id::samples) };
+        const auto samplesText { samplesFile.loadFileAsString() };
+        const auto samplesPath { samplesFile.getFullPathName() };
+        const auto document { jam::ConfigDocument::parse (samplesText, samplesPath) };
 
-        for (const auto& table : samplesTree)
+        if (document != nullptr)
         {
-            if (table.getType() == jam::Identifier::toType (Id::run).toJuceIdentifier())
-                runTable = table;
-            else
-                tableType = jam::Identifier { table.getType() };
+            const auto samplesTree { document->getProperties (Id::samples) };
+
+            for (const auto table : samplesTree)
+            {
+                if (table.getType() == jam::Identifier::toType (Id::run))
+                    runTable = table;
+                else
+                    tableType = table.getType();
+            }
+
+            for (const auto table : samplesTree)
+                if (table.getType() != jam::Identifier::toType (Id::run))
+                    addRows (tableType, table);
+
+            for (const auto table : samplerSamples)
+                addRows (table.getType(), table);
+            addRow (Id::epoch, epochNanoseconds);
+
+            return jam::Result::ok();
         }
 
-        for (const auto& table : samplesTree)
-            if (table.getType() != jam::Identifier::toType (Id::run).toJuceIdentifier())
-                addRows (tableType, table);
-
-        for (const auto& table : samplerSamples)
-            addRows (jam::Identifier { table.getType() }, table);
-        addRow (Id::epoch, epochNanoseconds);
-
-        return juce::Result::ok();
+        return jam::ConfigDocument::isValid (samplesText, samplesPath);
     }
 
-    return juce::Result::fail ((text::Diagnostics::failNotFound + Id::diagnosticSeparator + jam::String { samplesFile.getFullPathName() }).toJuceString());
+    return jam::Result::fail (text::Diagnostics::failNotFound + Id::diagnosticSeparator + samplesFile.getFullPathName());
 }
 
-juce::ValueTree Benchmark::getProfiles (const juce::ValueTree& baseline) const
+jam::Properties Benchmark::getProfiles (const jam::Properties& baseline) const
 {
-    juce::ValueTree profiles { Id::profile.toJuceIdentifier() };
+    jam::Properties profiles { Id::profile };
 
     for (const auto& [benchmarkType, benchmarkSamples] : epochSamples)
-        profiles.appendChild (ProfileReport::getProfile (benchmarkType, benchmarkSamples, calls.at (benchmarkType), units.at (benchmarkType), baseline.getChildWithName (benchmarkType.toJuceIdentifier())), nullptr);
+        profiles.appendChild (ProfileReport::getProfile (benchmarkType, benchmarkSamples, calls.at (benchmarkType), units.at (benchmarkType), baseline.getChildWithName (benchmarkType)));
 
     for (const auto& [benchmarkType, benchmarkBins] : bins)
     {
@@ -251,10 +250,11 @@ juce::ValueTree Benchmark::getProfiles (const juce::ValueTree& baseline) const
                                               + static_cast<char> (Chars::underscore)
                                               + jam::Identifier::toType (Id::calls).toString() };
 
-        profiles.appendChild (ProfileReport::getProfile (callTableType, benchmarkBins, units.at (benchmarkType), baseline.getChildWithName (callTableType.toJuceIdentifier())), nullptr);
+        profiles.appendChild (ProfileReport::getProfile (callTableType, benchmarkBins, units.at (benchmarkType), baseline.getChildWithName (callTableType)));
     }
 
-    profiles.appendChild (runTable, nullptr);
+    if (runTable.isValid())
+        profiles.appendChild (runTable.createCopy());
 
     return profiles;
 }

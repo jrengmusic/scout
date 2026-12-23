@@ -1,25 +1,26 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
 <doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.18.0" xml:lang="en-US">
   <compound refid="class_benchmark" kind="class"><name>Benchmark</name>
-    <member refid="class_benchmark_1a55df5d956a4f1ed943a8b73142dcb509" kind="variable"><name>commandFile</name></member>
-    <member refid="class_benchmark_1a462aeef6e3aa34999d64fc5f7ec8443c" kind="variable"><name>samplesFile</name></member>
-    <member refid="class_benchmark_1a14f464a6bc7b395ccb9bba782a301661" kind="variable"><name>manifestFile</name></member>
-    <member refid="class_benchmark_1a49275f57b8c34e8d204a673e1bd48746" kind="variable"><name>sampleTable</name></member>
-    <member refid="class_benchmark_1a6dcde8e7cf962cf169f8aa7ffc01d299" kind="variable"><name>epochSamples</name></member>
-    <member refid="class_benchmark_1a4c5a8ec7ebbf0123f159d5fb3bd11e40" kind="variable"><name>bins</name></member>
-    <member refid="class_benchmark_1af843221703119c4195591fcaa79dd710" kind="variable"><name>calls</name></member>
-    <member refid="class_benchmark_1a44c6335da1ecfc6c06298d0ce4ddd918" kind="variable"><name>units</name></member>
-    <member refid="class_benchmark_1a17a83e311aa3aa0faff83483b67537e7" kind="variable"><name>runTable</name></member>
-    <member refid="class_benchmark_1a297f53f732ae4d2d79d474359af97fe6" kind="variable"><name>tableType</name></member>
-    <member refid="class_benchmark_1ae13345fa615923b519e370921cb70a32" kind="function"><name>Benchmark</name></member>
-    <member refid="class_benchmark_1a8b4bab8a038fba5d18366ba23e32923f" kind="function"><name>runEpoch</name></member>
-    <member refid="class_benchmark_1ac2758e9667d09cca4fa1c7d0845c7413" kind="function"><name>getProfiles</name></member>
-    <member refid="class_benchmark_1a4f8bafb7b4939b3398f3ba59f198010a" kind="function"><name>runCommand</name></member>
-    <member refid="class_benchmark_1a9dc60998270d40efabd9739f299bd86d" kind="function"><name>addRows</name></member>
-    <member refid="class_benchmark_1ae59eaa6c1836391353180c17526f1c16" kind="function"><name>addEpoch</name></member>
-    <member refid="class_benchmark_1a4000af069c3a73c0bd9b109e6cb20f24" kind="function"><name>addRow</name></member>
+    <member refid="class_benchmark_1aca2e5158aa56b96bdfb161bf179ae5b5" kind="variable"><name>commandFile</name></member>
+    <member refid="class_benchmark_1a7d1419827b76997b5e9a136aa09c608d" kind="variable"><name>samplesFile</name></member>
+    <member refid="class_benchmark_1aecc62653b68f2e4e96278360bd0525b2" kind="variable"><name>manifestFile</name></member>
+    <member refid="class_benchmark_1a995f88da3850f35605f2b511e6b11eea" kind="variable"><name>job</name></member>
+    <member refid="class_benchmark_1a275f091ec8725c312a57a30fdb10c978" kind="variable"><name>sampleTable</name></member>
+    <member refid="class_benchmark_1a8348da552a03a28fbc7db440b07a334f" kind="variable"><name>epochSamples</name></member>
+    <member refid="class_benchmark_1ae3203d7523fd367eff37c05c96021030" kind="variable"><name>bins</name></member>
+    <member refid="class_benchmark_1a7a30c0594b6f3a2056013d4bd7d8b640" kind="variable"><name>calls</name></member>
+    <member refid="class_benchmark_1a9636427e71fd52d7831cc177241531f8" kind="variable"><name>units</name></member>
+    <member refid="class_benchmark_1a8c4edb7922c140bf6eb81871665da702" kind="variable"><name>runTable</name></member>
+    <member refid="class_benchmark_1a28fff96ca1e1838645aef0143e26a94a" kind="variable"><name>tableType</name></member>
+    <member refid="class_benchmark_1addca63fa418001261c0f34754bf2a6e0" kind="function"><name>Benchmark</name></member>
+    <member refid="class_benchmark_1a7df0f7ff8f18e496f77cbbe278043bc3" kind="function"><name>runEpoch</name></member>
+    <member refid="class_benchmark_1acc65fb3975b95cf5527a74c1b971c27a" kind="function"><name>getProfiles</name></member>
+    <member refid="class_benchmark_1a516690585cb7dc0e281d1ef130f181cf" kind="function"><name>runCommand</name></member>
+    <member refid="class_benchmark_1a26d49f7c602ae6c4bc6e97f62fa299d9" kind="function"><name>addRows</name></member>
+    <member refid="class_benchmark_1a336a16065720e80cbc7f3add3d08be3e" kind="function"><name>addEpoch</name></member>
+    <member refid="class_benchmark_1ae590c56e860fa66dfbfef70730ee3eac" kind="function"><name>addRow</name></member>
     <member refid="class_benchmark_1a95c95a548d6bfafe6e2843a25b7a748e" kind="function"><name>addMissingSamples</name></member>
-    <member refid="class_benchmark_1a5afe24f9edd3f12d45bd6519a91081b7" kind="function"><name>addBins</name></member>
+    <member refid="class_benchmark_1a77ba0e012564e56bab5fe1cce5358537" kind="function"><name>addBins</name></member>
     <member refid="class_benchmark_1aa5aa26f8ee900c49cf276b76765c98f7" kind="function"><name>getChildUsage</name></member>
     <member refid="class_benchmark_1a5d20602a03271cc0aa22560a9e64aad9" kind="function"><name>addChildTime</name></member>
   </compound>
@@ -28,8 +29,11 @@
     <member refid="structtext_1_1_diagnostics_1af3213d85de76f5051147adf231066b11" kind="variable"><name>failToolchain</name></member>
     <member refid="structtext_1_1_diagnostics_1acb39935ba8149723d8a1c9615271f294" kind="variable"><name>failToolchainColumn</name></member>
     <member refid="structtext_1_1_diagnostics_1a9f17a7ae5f9071429f8b8cc86e530546" kind="variable"><name>failSampleRange</name></member>
+    <member refid="structtext_1_1_diagnostics_1a2b68bfd2fdd99c23e329ae5b18e4080b" kind="variable"><name>failRunRange</name></member>
     <member refid="structtext_1_1_diagnostics_1a17a0efaa59e3489e8242be054d6280f5" kind="variable"><name>failOutputWrite</name></member>
     <member refid="structtext_1_1_diagnostics_1a67a3d4524798361c7272cca4ff5d19ad" kind="variable"><name>failCommand</name></member>
+    <member refid="structtext_1_1_diagnostics_1afeb2d9163c154c44649ac4e7ae3bc95e" kind="variable"><name>failLaunch</name></member>
+    <member refid="structtext_1_1_diagnostics_1a9362be36a50f45d2bc884a7930495c91" kind="variable"><name>failManifestPath</name></member>
     <member refid="structtext_1_1_diagnostics_1a54030ad642dee1157d22d8255503812d" kind="variable"><name>failFlagUnknown</name></member>
     <member refid="structtext_1_1_diagnostics_1a07b92fba2d678ad4a065f5ebd63d43a7" kind="variable"><name>done</name></member>
   </compound>
@@ -45,36 +49,39 @@
     <member refid="structkd__buf_1a27597300259175870b1f4f7eeffb519e" kind="variable"><name>unused</name></member>
   </compound>
   <compound refid="struct_processor" kind="struct"><name>Processor</name>
-    <member refid="struct_processor_1a8dbadccb605c3a32f0e5af688b43d652" kind="variable"><name>documentFile</name></member>
+    <member refid="struct_processor_1a9b328eddfe9728f2d82065db9d435c80" kind="variable"><name>documentFile</name></member>
     <member refid="struct_processor_1adf0b2fa54f5d2a239823e9661d90f9a6" kind="variable"><name>manifest</name></member>
-    <member refid="struct_processor_1abe5471b3c8a21dfe9bc8e7683eb4868c" kind="function"><name>Processor</name></member>
-    <member refid="struct_processor_1ac2f8ddc17ef15f47f03fa71ce3d381c6" kind="function"><name>generate</name></member>
-    <member refid="struct_processor_1a6ace9660425275f32080160c0ae88b2b" kind="function"><name>run</name></member>
-    <member refid="struct_processor_1a83804663c3ddec5019aad5fa2673bada" kind="function"><name>runToolchainRow</name></member>
-    <member refid="struct_processor_1acec35c543c65ed5dc6618fe7e79ef835" kind="function"><name>runEpochs</name></member>
-    <member refid="struct_processor_1aa277929ee4d6480d62fa48d2dd5f2a6c" kind="function"><name>writeReport</name></member>
+    <member refid="struct_processor_1a5e8630a2c610e02403fda8647c182940" kind="function"><name>Processor</name></member>
+    <member refid="struct_processor_1a2304be1fe37c4199a46afdc2d19e1a2e" kind="function"><name>generate</name></member>
+    <member refid="struct_processor_1a503394b559502599565ed35ce7f77775" kind="function"><name>run</name></member>
+    <member refid="struct_processor_1abcc4681d836a347ff2eaf817429f367b" kind="function"><name>runToolchainRow</name></member>
+    <member refid="struct_processor_1a4462075d94e9bc1aea18c2af0dca75ca" kind="function"><name>runEpochs</name></member>
+    <member refid="struct_processor_1ad8a5fbf6b7092b8269a455a615a76235" kind="function"><name>writeReport</name></member>
   </compound>
   <compound refid="class_profile_report" kind="class"><name>ProfileReport</name>
-    <member refid="class_profile_report_1a7d27ee8611bb27c7248defc82b510100" kind="function"><name>toFile</name></member>
-    <member refid="class_profile_report_1a3963d7e774a47639d9b3e42d41d6b8e6" kind="function"><name>getProfile</name></member>
-    <member refid="class_profile_report_1ab5d472be1a71894bfb4280711959ba11" kind="function"><name>getProfile</name></member>
-    <member refid="class_profile_report_1a7b882e2ebfe719b1e06329583c2f697c" kind="function"><name>getZone</name></member>
-    <member refid="class_profile_report_1abaca06739e9b769dcea902484108b834" kind="function"><name>getStatistics</name></member>
-    <member refid="class_profile_report_1a9e7a7ae53d95a8e5be64b31fdbbec3a9" kind="function"><name>addComparison</name></member>
-    <member refid="class_profile_report_1ab4226f150edd1b0c3f1908b716323a0f" kind="function"><name>addChart</name></member>
-    <member refid="class_profile_report_1aaac495eb6a95882f0d63173e45c8971a" kind="function"><name>addChart</name></member>
-    <member refid="class_profile_report_1ae35c099a06e99ee2989270e98473d4e7" kind="function"><name>addChart</name></member>
-    <member refid="class_profile_report_1a996b7005c13fdd2d877931aaa1dfb223" kind="function"><name>addDistribution</name></member>
+    <member refid="class_profile_report_1a4797b2087f1d1efc6683d246b61d3890" kind="function"><name>toFile</name></member>
+    <member refid="class_profile_report_1a5859b8902eb5abf4225395d837537844" kind="function"><name>getProfile</name></member>
+    <member refid="class_profile_report_1ada02bbce16ffa95cfc197bc7a5b6174b" kind="function"><name>getProfile</name></member>
+    <member refid="class_profile_report_1ae2760c12064d7aba69c31fc42b077058" kind="function"><name>getZone</name></member>
+    <member refid="class_profile_report_1a08e54bfbd1af12296f7ff0d3ccfef260" kind="function"><name>getStatistics</name></member>
+    <member refid="class_profile_report_1a89fc49ec7c73d4cb4e3fb0a9fbf0407b" kind="function"><name>addComparison</name></member>
+    <member refid="class_profile_report_1aabb9384a67f27991dcb0cbac5442e78e" kind="function"><name>addChart</name></member>
+    <member refid="class_profile_report_1a67ffc325a34cc727e5afcdb5ad5d137a" kind="function"><name>addChart</name></member>
+    <member refid="class_profile_report_1a23ef378ed3678ada75b6e7d60f1a49f4" kind="function"><name>addChart</name></member>
+    <member refid="class_profile_report_1ae1122fc2b2f35040e6054aa25904b06f" kind="function"><name>addDistribution</name></member>
   </compound>
   <compound refid="struct_tool_server_1_1_run" kind="struct"><name>ToolServer::Run</name>
-    <member refid="struct_tool_server_1_1_run_1a1d64254890e9f8f54e4d6d8aca621004" kind="variable"><name>row</name></member>
-    <member refid="struct_tool_server_1_1_run_1a6ed1ddc7440147c9c5c15ccac18e0e8e" kind="variable"><name>numMessages</name></member>
-    <member refid="struct_tool_server_1_1_run_1a555dcee1c3c480e6e51b927e6fc243bc" kind="variable"><name>exitCode</name></member>
-    <member refid="struct_tool_server_1_1_run_1a022826a569c9bc1d60cd91a6b0e8b258" kind="variable"><name>isOpen</name></member>
-    <member refid="struct_tool_server_1_1_run_1ae5f1c2cd126cccdfe3fd8ec58a38bff7" kind="variable"><name>numMessagesAttachment</name></member>
-    <member refid="struct_tool_server_1_1_run_1a3d7cad0e8066af44fb44b9aa1d7521a9" kind="variable"><name>isOpenAttachment</name></member>
+    <member refid="struct_tool_server_1_1_run_1aaac5e0f5fbb0f535f4338f274f098250" kind="variable"><name>row</name></member>
+    <member refid="struct_tool_server_1_1_run_1addfb392d32e1c027b3eeafcd837713fe" kind="variable"><name>parameters</name></member>
+    <member refid="struct_tool_server_1_1_run_1a26b4d79d0ef66bbc03202c545ef33b8f" kind="variable"><name>numMessagesSlot</name></member>
+    <member refid="struct_tool_server_1_1_run_1aea98103bfe88f3c8e5e40d730a8a9040" kind="variable"><name>exitCodeSlot</name></member>
+    <member refid="struct_tool_server_1_1_run_1ab5f939623b5f322957529fcca0b2089a" kind="variable"><name>isOpenSlot</name></member>
+    <member refid="struct_tool_server_1_1_run_1a4bed2c10e37b29bbc44c0aa1e481d5ff" kind="variable"><name>capture</name></member>
+    <member refid="struct_tool_server_1_1_run_1a66aa8383a41822dd963a283ced1eccf5" kind="variable"><name>numMessagesAttachment</name></member>
+    <member refid="struct_tool_server_1_1_run_1a9f5ea633536b3b552c648253f5fa91db" kind="variable"><name>isOpenAttachment</name></member>
     <member refid="struct_tool_server_1_1_run_1a2ef12c7545dac9e8208d94dad453d9a5" kind="variable"><name>client</name></member>
-    <member refid="struct_tool_server_1_1_run_1a6a731af0afca8c517da6066ec63bfe5c" kind="function"><name>Run</name></member>
+    <member refid="struct_tool_server_1_1_run_1aca5e94a6bc30043f47813c391f9db4cd" kind="function"><name>Run</name></member>
+    <member refid="struct_tool_server_1_1_run_1ad5c9eddf8bc8685e27bf4bf60afc6e4b" kind="function"><name>~Run</name></member>
   </compound>
   <compound refid="class_sampler" kind="class"><name>Sampler</name>
     <member refid="class_sampler_1ae2192afc9784395ea7cb7d05270318d3" kind="variable"><name>minimumStackDepth</name></member>
@@ -82,39 +89,50 @@
     <member refid="class_sampler_1a06a006e3b2e6f8b0a67a07707ae4b70c" kind="variable"><name>minimumIntervalMs</name></member>
     <member refid="class_sampler_1ae3f391e3bfd03bcad0e434430721a832" kind="variable"><name>symbolizer</name></member>
     <member refid="class_sampler_1aa07b205965331acf4c461c26d309a712" kind="variable"><name>descendants</name></member>
-    <member refid="class_sampler_1ae3f2dd6abb219dd46c795c7edf35db8d" kind="variable"><name>brackets</name></member>
-    <member refid="class_sampler_1a4b4efc0c6090ade9a73af95f8d70f827" kind="variable"><name>pendingUserSamples</name></member>
-    <member refid="class_sampler_1a3a0bfdc50f13c6b25811cc422fdce419" kind="variable"><name>reading</name></member>
-    <member refid="class_sampler_1a56614a0afedf38a2ebe125135f016a9d" kind="variable"><name>clockEvents</name></member>
-    <member refid="class_sampler_1adead0ff46c4127293def9741a9abc68d" kind="variable"><name>switchEvents</name></member>
-    <member refid="class_sampler_1a108f45bb6b7a2c1fa3204ea9a0cc25ad" kind="variable"><name>clockRings</name></member>
-    <member refid="class_sampler_1a8072e26240c9fb945f82d2a5bf2131c4" kind="variable"><name>switchRings</name></member>
-    <member refid="class_sampler_1a0d033b10e47f10da0cb933a5888d8584" kind="variable"><name>session</name></member>
-    <member refid="class_sampler_1a5996dbf305228d55bfb3c86ced39b146" kind="variable"><name>counts</name></member>
-    <member refid="class_sampler_1ae2758b1ba8727dc22fdf5a80572e5872" kind="function"><name>Sampler</name></member>
+    <member refid="class_sampler_1a29658ea8743ac63a38cc69b1d67f9852" kind="variable"><name>brackets</name></member>
+    <member refid="class_sampler_1a05e3aff87940bbe949d28d3be1de51b1" kind="variable"><name>pendingUserSamples</name></member>
+    <member refid="class_sampler_1a6039e294f94b3c61bd0b3198aac4b3e3" kind="variable"><name>reading</name></member>
+    <member refid="class_sampler_1a9deed870c354d38e74ee978e27f24c90" kind="variable"><name>stackDepth</name></member>
+    <member refid="class_sampler_1a4a5971019cc47a97c35c5818cc562820" kind="variable"><name>consumer</name></member>
+    <member refid="class_sampler_1ab6b2d5dae6fce455927499498111579f" kind="variable"><name>origins</name></member>
+    <member refid="class_sampler_1a0e4acd441868c8764640a89703a716c4" kind="variable"><name>clockEvents</name></member>
+    <member refid="class_sampler_1ad1ac25210e32ee8420fb3e568347c596" kind="variable"><name>switchEvents</name></member>
+    <member refid="class_sampler_1aabb06fb8aa71032937016df5116cce71" kind="variable"><name>clockRings</name></member>
+    <member refid="class_sampler_1a4203713d92901a3bff48a40a848ada6d" kind="variable"><name>switchRings</name></member>
+    <member refid="class_sampler_1a4722a5280df6a985892fec6ec2df08ae" kind="variable"><name>session</name></member>
+    <member refid="class_sampler_1a8c9d45598e4ab8b00d301c183e3c9f04" kind="variable"><name>counts</name></member>
+    <member refid="class_sampler_1ac625b6e6566253c918881351ce191181" kind="function"><name>Sampler</name></member>
     <member refid="class_sampler_1a96dcddeb6ff5f0507f11de173cab4e95" kind="function"><name>~Sampler</name></member>
-    <member refid="class_sampler_1a20473e869862e0950def74238b24bcd7" kind="function"><name>drain</name></member>
-    <member refid="class_sampler_1a91be2949beb7a32df2e93d205502f4e3" kind="function"><name>getSamples</name></member>
+    <member refid="class_sampler_1a784ed6a0db884d62c3431beaf34a3301" kind="function"><name>drain</name></member>
+    <member refid="class_sampler_1a387333b147f3ffe6551fcbd7c947d90c" kind="function"><name>getSamples</name></member>
     <member refid="class_sampler_1aa64c8e9afe39558efd92cab23a0d73d3" kind="function"><name>run</name></member>
-    <member refid="class_sampler_1ad8520adf5251edbe4d546f16b548e3bd" kind="function"><name>addCounts</name></member>
+    <member refid="class_sampler_1a253eea42028e99f1a37c07a93b1fe34f" kind="function"><name>addCounts</name></member>
     <member refid="class_sampler_1a5b74c691901a5a66225c5653c8a90005" kind="function"><name>addRecords</name></member>
     <member refid="class_sampler_1a7e6ec11c924fea70cff7c5523d947436" kind="function"><name>addSampleStart</name></member>
     <member refid="class_sampler_1a45d5d70da446de4caafc6a2b51f4d291" kind="function"><name>addThreadInfo</name></member>
     <member refid="class_sampler_1aaba7a4bee0dcf7ecfeaddb43883fde6a" kind="function"><name>addStackHeader</name></member>
     <member refid="class_sampler_1aa34b215d898befd15f2309ca2d816843" kind="function"><name>addStackFrames</name></member>
     <member refid="class_sampler_1a7b82b7917ef1a3ca7587abc8ef371c10" kind="function"><name>addSampleEnd</name></member>
-    <member refid="class_sampler_1a1b0c7a89bc356514777c16a32ed803b7" kind="function"><name>addKernelSamples</name></member>
-    <member refid="class_sampler_1a81a879e06d0a4c952c005aa0512a41fc" kind="function"><name>addUserSamples</name></member>
+    <member refid="class_sampler_1aa863d43e2361486fa27093ae679a18a6" kind="function"><name>addKernelSamples</name></member>
+    <member refid="class_sampler_1a586814879cb0d6b7252341698398bbc0" kind="function"><name>addUserSamples</name></member>
     <member refid="class_sampler_1a8f8bd52cb658a991b1850f19c7efddf2" kind="function"><name>readRecords</name></member>
     <member refid="class_sampler_1ab90f07a264117ea7d86e28a334e13c6b" kind="function"><name>addLostEvents</name></member>
     <member refid="class_sampler_1a4f42f04f23edaa5df034fa51f3e5c2b2" kind="function"><name>setDescendants</name></member>
-    <member refid="class_sampler_1a67fd6d27248213e4f9bf5630703d3f18" kind="function"><name>startSession</name></member>
+    <member refid="class_sampler_1a2896c10dd2b37339ed4e28b01bcb9bc5" kind="function"><name>startSession</name></member>
+    <member refid="class_sampler_1a2532410f0d20054247126734c39f8b4b" kind="function"><name>openConsumer</name></member>
+    <member refid="class_sampler_1a007c313cdebbce56d281c48675515dd6" kind="function"><name>addOrigin</name></member>
+    <member refid="class_sampler_1af0b1307a2d93cf990fe2f1856694c73a" kind="function"><name>addStack</name></member>
+    <member refid="class_sampler_1af5ef839922088419f6be306774519d55" kind="function"><name>addFrames</name></member>
+    <member refid="class_sampler_1aee93a9b5c7d66e6dd365a4414f55fd2e" kind="function"><name>addDescendant</name></member>
+    <member refid="class_sampler_1ac6dd7e7b422a1175a6b06b8c384b4e54" kind="function"><name>addImage</name></member>
+    <member refid="class_sampler_1a95db7ff0b63efe47054c77b97799f511" kind="function"><name>startSession</name></member>
     <member refid="class_sampler_1a60ebd60e1f63f4dfa7b4ba94e69a63e8" kind="function"><name>setEnabled</name></member>
     <member refid="class_sampler_1a3173fc3528fe177be86ce0ce8f29cd83" kind="function"><name>addAllRecords</name></member>
-    <member refid="class_sampler_1a74c644f7d95b29dfa4bd1ccbaaedd5c6" kind="function"><name>addRecords</name></member>
-    <member refid="class_sampler_1ae86cd2f041fc30f659c9d4474a4d903c" kind="function"><name>addSample</name></member>
-    <member refid="class_sampler_1aa8da20ec1df14aa97e4333e217cb7e99" kind="function"><name>addLost</name></member>
-    <member refid="class_sampler_1a1c44e35adce2ea951252ec1b8cab1891" kind="function"><name>addFrames</name></member>
+    <member refid="class_sampler_1a9945bdc0cd3c2302d11dfe1c261e9642" kind="function"><name>addRecords</name></member>
+    <member refid="class_sampler_1a21b1d6876d80ea760a995d35d79b2b9c" kind="function"><name>addSample</name></member>
+    <member refid="class_sampler_1a49527d3653d2fd938184e4f790164062" kind="function"><name>addLost</name></member>
+    <member refid="class_sampler_1a8403ea15b7bd4adcef29c8c329ce1b04" kind="function"><name>addFrames</name></member>
+    <member refid="class_sampler_1a221cbe644c8b215806761deb51d34088" kind="function"><name>addRecord</name></member>
   </compound>
   <compound refid="class_statistics" kind="class"><name>Statistics</name>
     <member refid="class_statistics_1ac1be2f46ec2507b9e8bf4bd2e3f677df" kind="variable"><name>percentScale</name></member>
@@ -122,57 +140,88 @@
     <member refid="class_statistics_1a49d39c86dc7b2cf1b95992374f9b4487" kind="variable"><name>half</name></member>
     <member refid="class_statistics_1ab13d52cc86561d1087f96bb421dbeb85" kind="variable"><name>medianRank</name></member>
     <member refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" kind="variable"><name>sorted</name></member>
-    <member refid="class_statistics_1afb462f7a6b0bf07d90d0dc41d4405639" kind="variable"><name>counts</name></member>
-    <member refid="class_statistics_1acc8df00f61967048aa906224f5da5c70" kind="function"><name>Statistics</name></member>
-    <member refid="class_statistics_1abfeb85a3ddf3d7859e0df4a9fb125644" kind="function"><name>Statistics</name></member>
+    <member refid="class_statistics_1a3b7f40761ba22eb91fb5eae1ec5d5ad4" kind="variable"><name>counts</name></member>
+    <member refid="class_statistics_1a954b1894f4da30bbf3f62a1f0cc2ce9b" kind="function"><name>Statistics</name></member>
+    <member refid="class_statistics_1acee734d1ccfe08eb271e26d941e2015f" kind="function"><name>Statistics</name></member>
     <member refid="class_statistics_1ac4a886dcd0d268ec21c20a52a645803f" kind="function"><name>getMedian</name></member>
     <member refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" kind="function"><name>getPercentile</name></member>
     <member refid="class_statistics_1ae7a7695e6372fae494655e034e130670" kind="function"><name>getErrorPercent</name></member>
-    <member refid="class_statistics_1a666e606366dd589b5c287875593571d3" kind="function"><name>getCount</name></member>
+    <member refid="class_statistics_1abd2961a0c45c40957742bb37cb91519c" kind="function"><name>getCount</name></member>
     <member refid="class_statistics_1acf7d7c65ee5f370f467871c89d728690" kind="function"><name>getMinimum</name></member>
     <member refid="class_statistics_1abc85d18cb8087ef0ce838baa8823185e" kind="function"><name>getMaximum</name></member>
     <member refid="class_statistics_1a145cae352e7a57083eddf7c56a13efe1" kind="function"><name>getProbability</name></member>
-    <member refid="class_statistics_1a76bab7c34fa8634f2bb4d9efa0efce8b" kind="function"><name>getPercentile</name></member>
+    <member refid="class_statistics_1a9150af7b0d456987a6d2bfeea3864908" kind="function"><name>getPercentile</name></member>
   </compound>
   <compound refid="class_symbolizer" kind="class"><name>Symbolizer</name>
-    <member refid="class_symbolizer_1a83cce67295d5e29b117076892225ee14" kind="variable"><name>frameKeys</name></member>
-    <member refid="class_symbolizer_1a3a526738f15236d0bbd906f96f0ecddc" kind="variable"><name>imageSymbols</name></member>
-    <member refid="class_symbolizer_1a908dd447303d990afb471232ef7fe4d8" kind="variable"><name>regions</name></member>
+    <member refid="class_symbolizer_1a24901772ec4b7f62c21fc15b7d738637" kind="variable"><name>kernelProcessId</name></member>
+    <member refid="class_symbolizer_1a5a504475d0b3ad6a9606bf9488b280e7" kind="variable"><name>frameKeys</name></member>
+    <member refid="class_symbolizer_1a5ac7bb800cab419b888448560d962e3e" kind="variable"><name>imageSymbols</name></member>
+    <member refid="class_symbolizer_1a037e9bf3547d26526331df66bd8e1a07" kind="variable"><name>regions</name></member>
+    <member refid="class_symbolizer_1aeca3c68ff287b3dddd14e9194bd674a9" kind="variable"><name>symbolHandles</name></member>
     <member refid="class_symbolizer_1a35359e7d73bfc5ce174cdb6b98a37eaf" kind="function"><name>Symbolizer</name></member>
     <member refid="class_symbolizer_1a6b632e1592e8735f841efc54bd8f02e7" kind="function"><name>~Symbolizer</name></member>
-    <member refid="class_symbolizer_1a92eeac9f0e75cec721c3887f3c9528e4" kind="function"><name>getOrCreateKernelFrameKey</name></member>
-    <member refid="class_symbolizer_1ac2636a4ed1057b823a39d1e316b7b222" kind="function"><name>getOrCreateUserFrameKey</name></member>
-    <member refid="class_symbolizer_1a93cc5155003af3fb204341779e85ec0c" kind="function"><name>getOrCreateImageFrameKey</name></member>
+    <member refid="class_symbolizer_1a5b354beb717297b5c19b52954e0973f2" kind="function"><name>getOrCreateKernelFrameKey</name></member>
+    <member refid="class_symbolizer_1a8640d10f455f63fe99508a7069b124fa" kind="function"><name>getOrCreateUserFrameKey</name></member>
+    <member refid="class_symbolizer_1af8f2a3000059b8039cabd6c791e2b161" kind="function"><name>getOrCreateFrameKey</name></member>
+    <member refid="class_symbolizer_1a7d92d5f3cf9743a9935f6d9848f27720" kind="function"><name>addImage</name></member>
+    <member refid="class_symbolizer_1ac6ea9a81da215b81049daaa0e1564f65" kind="function"><name>addDrivers</name></member>
+    <member refid="class_symbolizer_1a30b353a7534a991f7b7da2684ccdef33" kind="function"><name>getOrCreateImageFrameKey</name></member>
+    <member refid="class_symbolizer_1abad98caaa54f64132a3f8facbd54c402" kind="function"><name>getOrCreateSymbolHandle</name></member>
   </compound>
   <compound refid="struct_toolchain" kind="struct"><name>Toolchain</name>
-    <member refid="struct_toolchain_1ad96b65cacfb0e4c8d2c1cf75acd01100" kind="function"><name>getToolchainArguments</name></member>
-    <member refid="struct_toolchain_1a8e82b6e8f1d8d5e72d8f8fb7f5149401" kind="function"><name>runProcess</name></member>
+    <member refid="struct_toolchain_1a033f6d3d604404297fed4e9055fa15e2" kind="function"><name>getToolchainArguments</name></member>
+    <member refid="struct_toolchain_1a288bae2b744211f366255d359a102e99" kind="function"><name>runProcess</name></member>
   </compound>
   <compound refid="class_tool_server" kind="class"><name>ToolServer</name>
     <member refid="class_tool_server_1ab107dbe406c52e51c34ccd3c8154b12b" kind="variable"><name>bufferSize</name></member>
     <member refid="class_tool_server_1a07f2f7b6e590e51a8dc1d9ba78a8091c" kind="variable"><name>maximumPeriodMilliseconds</name></member>
     <member refid="class_tool_server_1adfc3b32dd76b39f3ea9ccf17b2f408d9" kind="variable"><name>model</name></member>
     <member refid="class_tool_server_1a8c7c8300bffeecee023693f36d7ce2e7" kind="variable"><name>server</name></member>
-    <member refid="class_tool_server_1a06a7f5f9952e514da2b3e64b9c0ca5e5" kind="variable"><name>runs</name></member>
+    <member refid="class_tool_server_1a6d3099bdc87485007ee866d65a9f9acd" kind="variable"><name>runs</name></member>
+    <member refid="class_tool_server_1a9f197fc9d62ef02a12d5310f15ff87dd" kind="variable"><name>closedRuns</name></member>
     <member refid="class_tool_server_1a02fc10d9f623b0840a9828ab2b1034c2" kind="function"><name>ToolServer</name></member>
     <member refid="class_tool_server_1a3cfbb1835d9962d3b70963a4104ed339" kind="function"><name>~ToolServer</name></member>
-    <member refid="class_tool_server_1a31af82354bf12fa6d3a41782429fa064" kind="function"><name>getApplicationName</name></member>
-    <member refid="class_tool_server_1a1b55a008966cef238db44bc598a9d265" kind="function"><name>getApplicationVersion</name></member>
-    <member refid="class_tool_server_1af43b0e57a737a5674afa04d5d9360e5f" kind="function"><name>moreThanOneInstanceAllowed</name></member>
-    <member refid="class_tool_server_1a739700046b91b0e952eb6110b47ced73" kind="function"><name>initialise</name></member>
+    <member refid="class_tool_server_1ac379b0e04a82ed421dc6be317789d555" kind="function"><name>getApplicationName</name></member>
+    <member refid="class_tool_server_1a832d159894d1edd7cd08f1a26cb0d882" kind="function"><name>getApplicationVersion</name></member>
+    <member refid="class_tool_server_1af5916b10e9169484efd1867b1b3ee479" kind="function"><name>initialise</name></member>
     <member refid="class_tool_server_1a67dfc9edb1a9f5281909593b081771fe" kind="function"><name>shutdown</name></member>
-    <member refid="class_tool_server_1a255ce32ecad9581b8b58ac9215b968c3" kind="function"><name>anotherInstanceStarted</name></member>
-    <member refid="class_tool_server_1a8b5d6f747e68809ff4f242232e5294d3" kind="function"><name>systemRequestedQuit</name></member>
-    <member refid="class_tool_server_1a1d4d56a6a9d996a22275de87f8d2ad16" kind="function"><name>suspended</name></member>
-    <member refid="class_tool_server_1adf52b030d2835bd4b593fcad5f4b8389" kind="function"><name>resumed</name></member>
-    <member refid="class_tool_server_1a1ed4198ef4a64aa94d268aceb7353406" kind="function"><name>unhandledException</name></member>
-    <member refid="class_tool_server_1a5f2b9b19c86c8ca77a47154adc5e7f50" kind="function"><name>runTool</name></member>
+    <member refid="class_tool_server_1a346c8275fcae53be3deb2792df66fcd4" kind="function"><name>runTool</name></member>
     <member refid="class_tool_server_1afb50ecb671d75e0a3ea09ec9013fcf93" kind="function"><name>appendOutput</name></member>
-    <member refid="class_tool_server_1ad3c7f1c07437d5bcb8c9dba5c37e8fcf" kind="function"><name>valueTreePropertyChanged</name></member>
+    <member refid="class_tool_server_1a63ccd8cbc5e41e3c7271333d7aa1d766" kind="function"><name>propertyChanged</name></member>
+    <member refid="class_tool_server_1a62f8578c963ebb3ff5fe1f96d055f6e4" kind="function"><name>handleAsyncUpdate</name></member>
   </compound>
   <compound refid="struct_validator" kind="struct"><name>Validator</name>
     <member refid="struct_validator_1af387720572933d5519b0597814433c17" kind="function"><name>addRules</name></member>
     <member refid="struct_validator_1a394659562ffe86296738ed5a5b14f80f" kind="function"><name>getRules</name></member>
+  </compound>
+  <compound refid="namespacefiles" kind="namespace"><name>files</name>
+    <member refid="namespacefiles_1ae21abd6203c9920cc5931ba3d545f0cc" kind="variable"><name>scoutHelp</name></member>
+    <member refid="namespacefiles_1a922549ba65d850fb231e66c77b78ad70" kind="variable"><name>screenErase</name></member>
+    <member refid="namespacefiles_1afbe16d4a008725798eb2560e1caa1197" kind="variable"><name>scoutTools</name></member>
+  </compound>
+  <compound refid="namespace_id" kind="namespace"><name>Id</name>
+    <member refid="namespace_id_1a765863cc66ad96a0880eefd82f38815a" kind="variable"><name>epochs</name></member>
+    <member refid="namespace_id_1a5b287d40a6a804d4820bf11914ae771d" kind="variable"><name>output</name></member>
+    <member refid="namespace_id_1af2190fe5ff854c45296742c6c300bd3c" kind="variable"><name>profile</name></member>
+    <member refid="namespace_id_1ab1920089dc4473723ba8bb802b6a4067" kind="variable"><name>epoch</name></member>
+    <member refid="namespace_id_1a8109a406a6b842166456768320c64407" kind="variable"><name>errorPercent</name></member>
+    <member refid="namespace_id_1a10a26e46e2f7727073ca37767c4aef64" kind="variable"><name>probability</name></member>
+    <member refid="namespace_id_1a231aaafc900bb13df29e9526db4cb03e" kind="variable"><name>percentile</name></member>
+    <member refid="namespace_id_1afd3bcda2a5b76b9289d8e9e55df6a5cc" kind="variable"><name>system</name></member>
+    <member refid="namespace_id_1a0c1ddc5f0266bd4ae819701ebf721995" kind="variable"><name>toolchain</name></member>
+    <member refid="namespace_id_1aa5c4c6670158309b648010e074dae0ef" kind="variable"><name>flag</name></member>
+    <member refid="namespace_id_1a543e85bd5a1884ef2dddfdb73a548390" kind="variable"><name>date</name></member>
+    <member refid="namespace_id_1a07647f8af2f96c6d7fbb5cb63422a58b" kind="variable"><name>sample</name></member>
+    <member refid="namespace_id_1ae0323ed3d289a9c562a6f18ea5ead37b" kind="variable"><name>cswitch</name></member>
+    <member refid="namespace_id_1a61555f1a000c40b90794f9f6e8ee2d9f" kind="variable"><name>intervalMs</name></member>
+    <member refid="namespace_id_1a395512bacd1f398520808b293551573a" kind="variable"><name>stackDepth</name></member>
+    <member refid="namespace_id_1a9340d64d9d937729e0ca444fe3f58807" kind="variable"><name>exitCode</name></member>
+    <member refid="namespace_id_1a03f570f91aafd7f260faac1e5f1b3e00" kind="variable"><name>helpOption</name></member>
+    <member refid="namespace_id_1a187c06c15b17c3420a041201489883cd" kind="variable"><name>versionOption</name></member>
+    <member refid="namespace_id_1a696c7637f5f5d82cbb5afd434c833b64" kind="variable"><name>mcpOption</name></member>
+  </compound>
+  <compound refid="namespacemap" kind="namespace"><name>map</name>
+    <member refid="namespacemap_1af9f46d7284f199e8e8600949129008b2" kind="variable"><name>banner</name></member>
   </compound>
   <compound refid="namespace_project_info" kind="namespace"><name>ProjectInfo</name>
     <member refid="namespace_project_info_1a50f49d766351ea9313f67b3f30aa014d" kind="variable"><name>projectName</name></member>
@@ -182,10 +231,10 @@
     <member refid="namespace_project_info_1a3dfad1d1308874f47f13297fa6e93c49" kind="variable"><name>versionNumber</name></member>
     <member refid="namespace_project_info_1a53f184d022499b38a6958b0ea2e88ab9" kind="variable"><name>productWebsite</name></member>
     <member refid="namespace_project_info_1a9f61dfba4aab183c0a33c730776e3227" kind="variable"><name>companyEmail</name></member>
-    <member refid="namespace_project_info_1a8bc2cb4961d15c8b81888e1dafbeca41" kind="variable"><name>presetExtension</name></member>
-    <member refid="namespace_project_info_1aa30ca45a1228a1a11b2ecb2f3177ef06" kind="variable"><name>presetDefault</name></member>
   </compound>
   <compound refid="namespacestd" kind="namespace"><name>std</name>
+  </compound>
+  <compound refid="namespacetext" kind="namespace"><name>text</name>
   </compound>
   <compound refid="_benchmark_8cpp" kind="file"><name>Benchmark.cpp</name>
     <member refid="_benchmark_8cpp_1a932af7586f53f41e8cae652178da43de" kind="function"><name>killProcessGroup</name></member>
@@ -212,27 +261,24 @@
     <member refid="_main_8cpp_1ab112c8dd220252b8308c8882da65e1b1" kind="variable"><name>flagOnlyArgumentCount</name></member>
     <member refid="_main_8cpp_1a70f7aa680f93db40562209fd8a608683" kind="variable"><name>postFlagArgumentCount</name></member>
     <member refid="_main_8cpp_1a2c040b6a8eba42513dfa5b2a261f442d" kind="function"><name>printBanner</name></member>
-    <member refid="_main_8cpp_1a22583549a7d6409f6524a9c73261ba2d" kind="function"><name>printError</name></member>
-    <member refid="_main_8cpp_1a99fc9c1dfb80bb56c96c411ab9b24313" kind="function"><name>getVersionFlag</name></member>
-    <member refid="_main_8cpp_1ab90618bcc38cb8962e80a5a729a611b1" kind="function"><name>getHelpFlag</name></member>
-    <member refid="_main_8cpp_1a01f0a17356594162023772c5302b3466" kind="function"><name>getMcpFlag</name></member>
-    <member refid="_main_8cpp_1a03053d92e25bc6f705c27356cd39d228" kind="function"><name>isVersion</name></member>
-    <member refid="_main_8cpp_1a6336581d1e8cbdb8df62474ac9e3fdbb" kind="function"><name>isHelp</name></member>
-    <member refid="_main_8cpp_1a47e046c3d4a1a7bd718544de6da50726" kind="function"><name>isMcp</name></member>
-    <member refid="_main_8cpp_1a16fa16977fc9ba47db25e3fe2a82021e" kind="function"><name>createToolServer</name></member>
+    <member refid="_main_8cpp_1aa3c7f4b0f9ab46195b14902f4fae9fba" kind="function"><name>printError</name></member>
+    <member refid="_main_8cpp_1a015aad5e1c839f93fa89b5abbd1cadf6" kind="function"><name>getCommandLineArguments</name></member>
+    <member refid="_main_8cpp_1af5ab42986bd63a9e5bfcb271b7435e41" kind="function"><name>hasOption</name></member>
+    <member refid="_main_8cpp_1a689d3d8b2e0924b5dd5be6c7d30c424c" kind="function"><name>isMcp</name></member>
+    <member refid="_main_8cpp_1a9d1356d32a057f101cf08f52929b40f9" kind="function"><name>createToolServer</name></member>
     <member refid="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" kind="function"><name>runToolServer</name></member>
     <member refid="_main_8cpp_1a2bbde775f6db9f0e32cf9455a2ead1b7" kind="function"><name>writeVersion</name></member>
     <member refid="_main_8cpp_1a6f06085b02e0ad301adcc85196bbb128" kind="function"><name>isTerminalOutput</name></member>
     <member refid="_main_8cpp_1a58cd25047b98ff06d9dc1671ab3ccbed" kind="function"><name>printDone</name></member>
     <member refid="_main_8cpp_1a7f683cefdf7f675f09e36661ce8df7cc" kind="function"><name>printBannerAndHelp</name></member>
-    <member refid="_main_8cpp_1a739f5ce0b26b14496e6eba6d9cb92356" kind="function"><name>runDocument</name></member>
-    <member refid="_main_8cpp_1a4787e2058107a19104111d385324e45b" kind="function"><name>runDocumentNotFound</name></member>
-    <member refid="_main_8cpp_1af6dc96d8ea3eaa82f12e5f8dc0dac218" kind="function"><name>getDocumentFile</name></member>
-    <member refid="_main_8cpp_1a52f1af656d9670faf7049108bef951b9" kind="function"><name>runCommandLine</name></member>
+    <member refid="_main_8cpp_1a8a8f7608c03eeca74771e92836839137" kind="function"><name>runDocument</name></member>
+    <member refid="_main_8cpp_1a4be29f37813a9d72694eeecec9587deb" kind="function"><name>runDocumentNotFound</name></member>
+    <member refid="_main_8cpp_1acc986865a4df7064721277614db6bbf5" kind="function"><name>getDocumentFile</name></member>
+    <member refid="_main_8cpp_1ad83f9b788fadd45543813d610ccf37af" kind="function"><name>runCommandLine</name></member>
     <member refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" kind="function"><name>main</name></member>
   </compound>
   <compound refid="_processor_8cpp" kind="file"><name>Processor.cpp</name>
-    <member refid="_processor_8cpp_1a75659085307119553a8c6b4fd6ba0ac4" kind="function"><name>getBaseline</name></member>
+    <member refid="_processor_8cpp_1abb43532558256d280ecd8cdc344b5910" kind="function"><name>getBaseline</name></member>
   </compound>
   <compound refid="_processor_8h" kind="file"><name>Processor.h</name>
   </compound>
@@ -245,69 +291,107 @@
     <member refid="_sampler_8cpp_1a49b5eb8089c4178644e271e293e9e99b" kind="variable"><name>unitWeight</name></member>
     <member refid="_sampler_8cpp_1a7811d54527e368f814aede2bd5947485" kind="variable"><name>countUnit</name></member>
     <member refid="_sampler_8cpp_1a22c9f046b0236a2fad1353e4c10064ed" kind="variable"><name>threadName</name></member>
-    <member refid="_sampler_8cpp_1a07df8a04b63a2ca84a647e04e805e1f3" kind="variable"><name>timerAction</name></member>
-    <member refid="_sampler_8cpp_1a39929f2531d02b49c28241b50c0e49f6" kind="variable"><name>switchAction</name></member>
+    <member refid="_sampler_8cpp_1a5f906e2b69cb47f4ead3e1190a7ad474" kind="variable"><name>timerAction</name></member>
+    <member refid="_sampler_8cpp_1a91b361f9e3438eade3d1efded5b250bf" kind="variable"><name>switchAction</name></member>
     <member refid="_sampler_8cpp_1a285ff77b13b871bb766412fbf4945c3a" kind="variable"><name>recordCapacity</name></member>
     <member refid="_sampler_8cpp_1aad5cc39e20e0df3d5974399baf6ab867" kind="variable"><name>readIntervalMs</name></member>
     <member refid="_sampler_8cpp_1a055fa993709e1a138b433f699f6b5fb5" kind="variable"><name>framesPerRecord</name></member>
     <member refid="_sampler_8cpp_1a46ef7865aaa59d8698d448689d3e262d" kind="variable"><name>kernelStackFlag</name></member>
-    <member refid="_sampler_8cpp_1abe2fecdda84e03cf162827e025602f01" kind="variable"><name>userPendFlag</name></member>
+    <member refid="_sampler_8cpp_1a951ff08fb1b9cd6772ffc8a45a8d45e3" kind="variable"><name>userPendFlag</name></member>
     <member refid="_sampler_8cpp_1a33ab394dcf08f62d5d5e9774185584dd" kind="variable"><name>timerCount</name></member>
     <member refid="_sampler_8cpp_1a68a04afa520d7dc2003738347e41f6a4" kind="variable"><name>on</name></member>
     <member refid="_sampler_8cpp_1a8fd0d2db881f9e565108bbd9cc1b8838" kind="variable"><name>off</name></member>
     <member refid="_sampler_8cpp_1a89f610db753bf6699ad218d057a4d926" kind="variable"><name>kdebugName</name></member>
-    <member refid="_sampler_8cpp_1aa04ae0bbf701fe14df504894f7bb8023" kind="variable"><name>sampleStartEvent</name></member>
-    <member refid="_sampler_8cpp_1a62b47731b5fe650cdaaa1e97ec7219b8" kind="variable"><name>sampleEndEvent</name></member>
-    <member refid="_sampler_8cpp_1a303f096f59b97743fc704ccdf4ca8952" kind="variable"><name>threadInfoEvent</name></member>
-    <member refid="_sampler_8cpp_1aaf2c224edf43164b6c5fbe0f857bf758" kind="variable"><name>kernelHeaderEvent</name></member>
-    <member refid="_sampler_8cpp_1a091d6cba2f3ecb836d0fca41083588b0" kind="variable"><name>kernelFramesEvent</name></member>
-    <member refid="_sampler_8cpp_1a70917d118e90dd2f3f4577a417969d20" kind="variable"><name>userHeaderEvent</name></member>
-    <member refid="_sampler_8cpp_1a70aee0fb453a81dc647647fe1eaf9765" kind="variable"><name>userFramesEvent</name></member>
-    <member refid="_sampler_8cpp_1af4dee88ad9cb701292850780a07ab76e" kind="variable"><name>schedulerEvent</name></member>
-    <member refid="_sampler_8cpp_1a2be767ba38171cc9d381b20098b51b05" kind="variable"><name>lostEventsEvent</name></member>
+    <member refid="_sampler_8cpp_1ade65a088a86f0f35ad30e01f5b94373b" kind="variable"><name>kperfResetName</name></member>
+    <member refid="_sampler_8cpp_1afd2e97cbee1b09fb738f78f11134f336" kind="variable"><name>kperfSamplingName</name></member>
+    <member refid="_sampler_8cpp_1a5adbe2086ea5fde06aa22aeaacf1f0c9" kind="variable"><name>sampleStartEvent</name></member>
+    <member refid="_sampler_8cpp_1ae9cf446dbd801a779f8fa33d89ab90b1" kind="variable"><name>sampleEndEvent</name></member>
+    <member refid="_sampler_8cpp_1ae42cadd3fa8bec84eff2bb11a58c2163" kind="variable"><name>threadInfoEvent</name></member>
+    <member refid="_sampler_8cpp_1aa787f129d87343b289547f6d6e6dc2b9" kind="variable"><name>kernelHeaderEvent</name></member>
+    <member refid="_sampler_8cpp_1ab27cdad08f10787daa97d4a09372cf11" kind="variable"><name>kernelFramesEvent</name></member>
+    <member refid="_sampler_8cpp_1a2cfb35ee98707edd4c0699bcf6efbb5a" kind="variable"><name>userHeaderEvent</name></member>
+    <member refid="_sampler_8cpp_1ad0a51713b8ac128c54d90d3b8b0736a9" kind="variable"><name>userFramesEvent</name></member>
+    <member refid="_sampler_8cpp_1ad01d0d0fb9ef8b63eaccdb3b0963e1b3" kind="variable"><name>schedulerEvent</name></member>
+    <member refid="_sampler_8cpp_1ac0a4d5581d10f2b78c0048e2adb11d10" kind="variable"><name>lostEventsEvent</name></member>
     <member refid="_sampler_8cpp_1a895a7f4cdbfdde18cd972131d0843de6" kind="variable"><name>actionSlot</name></member>
     <member refid="_sampler_8cpp_1ae33d7aad50c0ca3aa1b8529d7aecd875" kind="variable"><name>processSlot</name></member>
     <member refid="_sampler_8cpp_1ae82a1617d58b767556f0d2503571cbb1" kind="variable"><name>frameCountSlot</name></member>
     <member refid="_sampler_8cpp_1ada088611b87ce400aa53ba9f508e0fe4" kind="variable"><name>kernelSlot</name></member>
     <member refid="_sampler_8cpp_1a895cd96b2339d4263537b22fc70267fb" kind="variable"><name>threadSlot</name></member>
     <member refid="_sampler_8cpp_1ad49ddd7cfd76c576006a7dc08799735c" kind="variable"><name>firstFrameSlot</name></member>
-    <member refid="_sampler_8cpp_1a8e178e1d3ac3aeae5c4e08599c825834" kind="variable"><name>threadInfoSampler</name></member>
-    <member refid="_sampler_8cpp_1aaff1fc32726473d8ec0c7ae9d278196a" kind="variable"><name>kernelStackSampler</name></member>
-    <member refid="_sampler_8cpp_1ab53640ecbcd2394d6b7f17df2513b457" kind="variable"><name>userStackSampler</name></member>
+    <member refid="_sampler_8cpp_1a136a7443cbf2a68cc194d88e16e70064" kind="variable"><name>threadInfoSampler</name></member>
+    <member refid="_sampler_8cpp_1aac9ec33452c6fa8284aae4f4e1999d12" kind="variable"><name>kernelStackSampler</name></member>
+    <member refid="_sampler_8cpp_1af7110a46d8d99f07df906fca472c4f7d" kind="variable"><name>userStackSampler</name></member>
     <member refid="_sampler_8cpp_1a96fdbe4e0d2ef251815ffa3915b4ef01" kind="variable"><name>traceEnableFlag</name></member>
-    <member refid="_sampler_8cpp_1ad7600a9a7e7343ee905f0845d0500124" kind="variable"><name>debugidFilterType</name></member>
+    <member refid="_sampler_8cpp_1ac5975f416dd5024453b6ea59a886771d" kind="variable"><name>debugidFilterType</name></member>
     <member refid="_sampler_8cpp_1a6ae9456dae5e14fbec0b5256c14df111" kind="variable"><name>lostSlot</name></member>
     <member refid="_sampler_8cpp_1a9efa99e7439c1e4bb8265f444797d8b6" kind="variable"><name>wordBytes</name></member>
     <member refid="_sampler_8cpp_1a7c1e3b548694904ac1624326ee9ce2c2" kind="variable"><name>tracefsRoots</name></member>
     <member refid="_sampler_8cpp_1aca12d4b61d2f99602d3cd310fa2391e6" kind="variable"><name>switchIdPath</name></member>
     <member refid="_sampler_8cpp_1a96390e8bb83062650340e109a4480c2c" kind="variable"><name>noGroup</name></member>
     <member refid="_sampler_8cpp_1ab22a68c962b1dedabcf4afc32bc9d088" kind="variable"><name>ringDataBytes</name></member>
+    <member refid="_sampler_8cpp_1a1e68ca419bc9d1a573d40f84144a9f0b" kind="variable"><name>timestampSlot</name></member>
+    <member refid="_sampler_8cpp_1a4ca8718acecac885801cc67785b49265" kind="variable"><name>eventSlot</name></member>
+    <member refid="_sampler_8cpp_1a5c6942be0503dfbb92d43d45163684fc" kind="variable"><name>stackHeaderBytes</name></member>
+    <member refid="_sampler_8cpp_1a97f790a58725be71ab24b83adf544b5e" kind="variable"><name>kernelAddressBit</name></member>
+    <member refid="_sampler_8cpp_1a7aa50c212855aeca6aeb4119d65cac19" kind="variable"><name>bufferSizeKilobytes</name></member>
+    <member refid="_sampler_8cpp_1a4a73edbb3215943b9175c12292ce63bb" kind="variable"><name>minimumBuffersPerCpu</name></member>
+    <member refid="_sampler_8cpp_1a1c7d6de8c2a764bd04c59b069f1db661" kind="variable"><name>maximumBuffersPerCpu</name></member>
+    <member refid="_sampler_8cpp_1afa89f7c376a1cc3c343c1530683e9c9d" kind="variable"><name>flushTimerSeconds</name></member>
+    <member refid="_sampler_8cpp_1a1c2b4fe792e8b852fd59b69a02d03f86" kind="variable"><name>hundredNanosecondsPerMillisecond</name></member>
+    <member refid="_sampler_8cpp_1ab705e549e14ddfb64306888507490862" kind="variable"><name>processIdName</name></member>
+    <member refid="_sampler_8cpp_1a208b8f304f77ddfd0db4e8c1be521eec" kind="variable"><name>controlTraceName</name></member>
+    <member refid="_sampler_8cpp_1a6ab80919d81b66029d0c7064e360cb40" kind="variable"><name>traceSetInformationName</name></member>
+    <member refid="_sampler_8cpp_1a1596944e7ace63c5eb4744dd1425278d" kind="variable"><name>threadGuid</name></member>
+    <member refid="_sampler_8cpp_1ad129fa1e17071d524dfba2f3cbdec1d8" kind="variable"><name>perfInfoGuid</name></member>
+    <member refid="_sampler_8cpp_1ad2cd1dddce5d2be6826312403a167572" kind="variable"><name>threadProvider</name></member>
+    <member refid="_sampler_8cpp_1a5eaf799103071991c2b0bf261c1e137e" kind="variable"><name>perfInfoProvider</name></member>
+    <member refid="_sampler_8cpp_1a1c29b104068121bd375eadabf9a43983" kind="variable"><name>stackWalkProvider</name></member>
+    <member refid="_sampler_8cpp_1ae0a596fe530080f335799a65bfd6d215" kind="variable"><name>processProvider</name></member>
+    <member refid="_sampler_8cpp_1a75718be503ec34d18ccc9f4dd4ba60d3" kind="variable"><name>imageProvider</name></member>
+    <member refid="_sampler_8cpp_1a01429ea8e2dc40909ad3e6235753377f" kind="variable"><name>cswitchOpcode</name></member>
+    <member refid="_sampler_8cpp_1a7b2a4e0fe20f3f28ab0fec1b1b40b5af" kind="variable"><name>sampledProfileOpcode</name></member>
+    <member refid="_sampler_8cpp_1a28cba44537ae9cb1ca192eff4b297c63" kind="variable"><name>stackWalkOpcode</name></member>
+    <member refid="_sampler_8cpp_1af1a6f5fdce83f9385b907c5734ba9ce4" kind="variable"><name>processStartOpcode</name></member>
+    <member refid="_sampler_8cpp_1a4a346b28c532917f54fa0e3c24c4c428" kind="variable"><name>imageLoadOpcode</name></member>
+    <member refid="_sampler_8cpp_1a5a7ee1d97308816af8b8be00a9df6b04" kind="variable"><name>cswitchEvent</name></member>
+    <member refid="_sampler_8cpp_1a2ac9f4b7574a7d6c42d5ce683ea67519" kind="variable"><name>sampledProfileEvent</name></member>
+    <member refid="_sampler_8cpp_1a1da99c05fe38a6532a1e1dde2f5eec64" kind="variable"><name>stackWalkEvent</name></member>
+    <member refid="_sampler_8cpp_1a169cbc1c4636b55b4c34bcd3843dfec1" kind="variable"><name>processStartEvent</name></member>
+    <member refid="_sampler_8cpp_1a2ace21cf4fcf62679f55ad08690a8697" kind="variable"><name>imageLoadEvent</name></member>
     <member refid="_sampler_8cpp_1af216e64a0220fc1d23d8c167e15c7f5a" kind="function"><name>getIntervalNanoseconds</name></member>
-    <member refid="_sampler_8cpp_1a4eabed153a2a0e1287b4da32b92a2553" kind="function"><name>setKernelValue</name></member>
-    <member refid="_sampler_8cpp_1ac3af7a124b2551881d08b1ed6319b056" kind="function"><name>setKernelValue</name></member>
-    <member refid="_sampler_8cpp_1aaa310ba6458201775f679ffb7165bc6d" kind="function"><name>setKernelValue</name></member>
+    <member refid="_sampler_8cpp_1ac134c0d4e771747b7dcc0aa2bf2797b2" kind="function"><name>setKernelValue</name></member>
+    <member refid="_sampler_8cpp_1a06dc559ea621b3b9cba5d5b8804ddf2f" kind="function"><name>setKernelValue</name></member>
+    <member refid="_sampler_8cpp_1a09227187fe65650a1a1c54a3c883905a" kind="function"><name>setKernelValue</name></member>
     <member refid="_sampler_8cpp_1ab47daed42123def3b266ed00bd850ab9" kind="function"><name>getKernelValue</name></member>
-    <member refid="_sampler_8cpp_1a6f2b15a15c50f1e873ffd7c01c613bea" kind="function"><name>setKdebugValue</name></member>
-    <member refid="_sampler_8cpp_1a3aec3631c5bb7d7943a9c18f98dbc253" kind="function"><name>setTypeFilter</name></member>
-    <member refid="_sampler_8cpp_1ae4c0a549f438fc740ce89f8d21ca6f2f" kind="function"><name>setSchedulerFilter</name></member>
-    <member refid="_sampler_8cpp_1a972b0679d7f804a21e25e2328e400993" kind="function"><name>setActionValues</name></member>
-    <member refid="_sampler_8cpp_1af2adfed559dd05d21b37c72b44077c45" kind="function"><name>getTimerTicks</name></member>
-    <member refid="_sampler_8cpp_1a8896fdd24564457f248e972f7f0cb257" kind="function"><name>startSession</name></member>
-    <member refid="_sampler_8cpp_1ab0ed5db778141c715359dbcf2f31d1a7" kind="function"><name>stopSession</name></member>
+    <member refid="_sampler_8cpp_1a63f1fda416dac5f18fd0521c5965e6c6" kind="function"><name>setKdebugValue</name></member>
+    <member refid="_sampler_8cpp_1a79fefbc07b4fca4b51f6efb40971af84" kind="function"><name>setTypeFilter</name></member>
+    <member refid="_sampler_8cpp_1a4e2f77d73b63b3a89bc04fc307ade47d" kind="function"><name>setSchedulerFilter</name></member>
+    <member refid="_sampler_8cpp_1aa99f8a5bd2b5958e3453279197331306" kind="function"><name>setActionValues</name></member>
+    <member refid="_sampler_8cpp_1af8ec3bbf036d612dba44241c9e7460b3" kind="function"><name>getTimerTicks</name></member>
+    <member refid="_sampler_8cpp_1a1839e25594ca1f4bc383f3849ed08bf8" kind="function"><name>startSession</name></member>
+    <member refid="_sampler_8cpp_1a0dcc560e19a4babc18a57524369aeef4" kind="function"><name>stopSession</name></member>
     <member refid="_sampler_8cpp_1aadc3154af708b1ba700feb35be37f880" kind="function"><name>isDescendant</name></member>
-    <member refid="_sampler_8cpp_1a4dd0c2d2ea14e3f4ebca6fc0e586054f" kind="function"><name>getActionTable</name></member>
-    <member refid="_sampler_8cpp_1a8f87a394d85308c394da32afedaf4428" kind="function"><name>getEventAttributes</name></member>
+    <member refid="_sampler_8cpp_1a0c0b92aa0b1d74d243aba32af663eee5" kind="function"><name>getActionTable</name></member>
+    <member refid="_sampler_8cpp_1a1c39c479ecea1c228686def58f60ed63" kind="function"><name>getEventAttributes</name></member>
     <member refid="_sampler_8cpp_1abfe3a5507ce19c4a23904d1dcfa5bf00" kind="function"><name>getClockAttributes</name></member>
-    <member refid="_sampler_8cpp_1a35091e202cad2e78f4c422680c8d3ac8" kind="function"><name>getSwitchIdFile</name></member>
-    <member refid="_sampler_8cpp_1af359e6a00a0aa031429cc1376dce3ad0" kind="function"><name>getSwitchAttributes</name></member>
+    <member refid="_sampler_8cpp_1ac4af0631bc5d4cec3451dec871ca8e59" kind="function"><name>getSwitchIdFile</name></member>
+    <member refid="_sampler_8cpp_1a3dacf58b39d89729b6090dbe474e4569" kind="function"><name>getSwitchAttributes</name></member>
     <member refid="_sampler_8cpp_1aa06d0dd958a6b0ced0c696541042c60f" kind="function"><name>openEvent</name></member>
     <member refid="_sampler_8cpp_1ac3f37a8044924fd9077e2a0578c3dacf" kind="function"><name>unmapRing</name></member>
     <member refid="_sampler_8cpp_1a2062e8a7ba127d2c5d40c7add4dd65c6" kind="function"><name>getRing</name></member>
-    <member refid="_sampler_8cpp_1ad938b64cbd675222d4fc77fa46b72a05" kind="function"><name>getHead</name></member>
-    <member refid="_sampler_8cpp_1a4158933959dea538ff09dc7b911820f2" kind="function"><name>getTail</name></member>
-    <member refid="_sampler_8cpp_1a0c153d095cd34eb163f886aa8baae9f1" kind="function"><name>setTail</name></member>
-    <member refid="_sampler_8cpp_1a218ecc09d2ee73b3a32c6ae18ad33bae" kind="function"><name>getHeader</name></member>
-    <member refid="_sampler_8cpp_1a2bea1eaa54c073588149c245378a98de" kind="function"><name>getWord</name></member>
+    <member refid="_sampler_8cpp_1ab43a8e0f68733a2dad2468d3bddb3430" kind="function"><name>getHead</name></member>
+    <member refid="_sampler_8cpp_1aed1d55cb644d0f967f805aaa61706735" kind="function"><name>getTail</name></member>
+    <member refid="_sampler_8cpp_1a0aec58b4ae2d0e0c1895bbbdce9d5c21" kind="function"><name>setTail</name></member>
+    <member refid="_sampler_8cpp_1ae2f19c9385d7883ffb735329ea51923c" kind="function"><name>getRecordValue</name></member>
+    <member refid="_sampler_8cpp_1abd4fa3b73ca318e177f2efd610fa38e0" kind="function"><name>getEventKey</name></member>
+    <member refid="_sampler_8cpp_1a4017f8c44c2dacd7b4f5534c71f1fcd7" kind="function"><name>getPropertyData</name></member>
+    <member refid="_sampler_8cpp_1add9db1d2b44bc619f94803f3aebb5eb8" kind="function"><name>getPropertyValue</name></member>
+    <member refid="_sampler_8cpp_1a86ba5b9c60cd3581389f5fe2ccd9bd4d" kind="function"><name>getPropertyText</name></member>
+    <member refid="_sampler_8cpp_1aed3abcd40f2b2647064f56574edc1a05" kind="function"><name>setPrivilege</name></member>
+    <member refid="_sampler_8cpp_1a3300e95a16d3221e81a6f1c3674caed9" kind="function"><name>getSessionProperties</name></member>
+    <member refid="_sampler_8cpp_1aece65ae78e926d393ca4d1818d748a9d" kind="function"><name>setProfileInterval</name></member>
+    <member refid="_sampler_8cpp_1a95f96ee4f0853f6effdfbbffbed0ce72" kind="function"><name>setStackWalk</name></member>
   </compound>
   <compound refid="_sampler_8h" kind="file"><name>Sampler.h</name>
   </compound>
@@ -319,30 +403,37 @@
     <member refid="_symbolizer_8cpp_1a5fb131484b9fd1322472a4ba9fc0e4ed" kind="variable"><name>kernelProcessId</name></member>
     <member refid="_symbolizer_8cpp_1a1177cd5524d73ea4e8182ae6898f80ba" kind="variable"><name>hostCpuType</name></member>
     <member refid="_symbolizer_8cpp_1a65d1ef3fbd51b10cbab2b3e3d098a1b3" kind="variable"><name>rangeSeparator</name></member>
-    <member refid="_symbolizer_8cpp_1abfa13e4f476116d740885b6f20f226ed" kind="function"><name>getFrameKey</name></member>
-    <member refid="_symbolizer_8cpp_1a145db63d17cc3de245984d895f279186" kind="function"><name>getDemangledName</name></member>
-    <member refid="_symbolizer_8cpp_1a4758107c826cb68da40a1fadcb075918" kind="function"><name>getFrameKey</name></member>
-    <member refid="_symbolizer_8cpp_1a009e27d586d41607d85756dd5b5924b5" kind="function"><name>getKernelFile</name></member>
-    <member refid="_symbolizer_8cpp_1a2bbe97cab63d267bb647b78930bba995" kind="function"><name>getKernelImageName</name></member>
-    <member refid="_symbolizer_8cpp_1a93094f14da77695f31d307333f894236" kind="function"><name>getCommand</name></member>
-    <member refid="_symbolizer_8cpp_1ae8e7ea2055cca42680f11eaa8a50355d" kind="function"><name>getTextAddress</name></member>
-    <member refid="_symbolizer_8cpp_1a9df45c8c29ec6097726c0119a32189e8" kind="function"><name>getSymbolName</name></member>
-    <member refid="_symbolizer_8cpp_1a40ae47356db463e3cae21f2dd3f19b78" kind="function"><name>getTableSymbols</name></member>
-    <member refid="_symbolizer_8cpp_1ac40e17ea565816288cd8804e4f203b92" kind="function"><name>getSliceSymbols</name></member>
-    <member refid="_symbolizer_8cpp_1a004465734b1e49415c062790c9bf66c4" kind="function"><name>getSymbols</name></member>
-    <member refid="_symbolizer_8cpp_1a733ecc0717db52fddb3f9451748ca10e" kind="function"><name>isSymbolImage</name></member>
-    <member refid="_symbolizer_8cpp_1adbad68e25810cc84775de2ecc3eb0459" kind="function"><name>getKernelSymbols</name></member>
-    <member refid="_symbolizer_8cpp_1a4d24b0b7f777abf1a2d48006ad699fc5" kind="function"><name>getKernelTextAddress</name></member>
-    <member refid="_symbolizer_8cpp_1ae10c71e882987a11dc17095143362aec" kind="function"><name>getFileOffset</name></member>
-    <member refid="_symbolizer_8cpp_1a6afae428d2f657f0f291c71b3f2abd44" kind="function"><name>getRegions</name></member>
+    <member refid="_symbolizer_8cpp_1ab6e5eec9c83ef0dda77739996332b699" kind="function"><name>getFrameKey</name></member>
+    <member refid="_symbolizer_8cpp_1a00267a066fa931c34c125f5d01c0944c" kind="function"><name>getDemangledName</name></member>
+    <member refid="_symbolizer_8cpp_1a3f81d9c93667e2973917a2d1264c91a0" kind="function"><name>getSortedSymbols</name></member>
+    <member refid="_symbolizer_8cpp_1a3a11fc9fe7bc2c736e8b32e88171fed4" kind="function"><name>getPrecedingSymbol</name></member>
+    <member refid="_symbolizer_8cpp_1a82ffbeec1a7d5782ab66c32b1bfcdae8" kind="function"><name>getFrameKey</name></member>
+    <member refid="_symbolizer_8cpp_1a327173180b80ec0d4dba2350b8418cba" kind="function"><name>getKernelFile</name></member>
+    <member refid="_symbolizer_8cpp_1a90ba75b28609c081d4a8741b71892148" kind="function"><name>getKernelImageName</name></member>
+    <member refid="_symbolizer_8cpp_1a11db147f39a8c2716a8a24cc68605131" kind="function"><name>getCommand</name></member>
+    <member refid="_symbolizer_8cpp_1a77387e179520b0e0bdf0b38a035d9ae5" kind="function"><name>getTextAddress</name></member>
+    <member refid="_symbolizer_8cpp_1afd6dc1aa358a4288362af5b563a0e3d3" kind="function"><name>getSymbolName</name></member>
+    <member refid="_symbolizer_8cpp_1a0a8ad7eb7341ce708e182d87af84b0f3" kind="function"><name>getTableSymbols</name></member>
+    <member refid="_symbolizer_8cpp_1a9a3dfd58395ec5e343770e068aa1b599" kind="function"><name>getSliceSymbols</name></member>
+    <member refid="_symbolizer_8cpp_1a13876a27308c3768242bf79863d991d0" kind="function"><name>getSymbols</name></member>
+    <member refid="_symbolizer_8cpp_1a47b92a66511bdd3fb42838eaabf8489a" kind="function"><name>isSymbolImage</name></member>
+    <member refid="_symbolizer_8cpp_1af8baa0c7bc6d8d953e980ed8f38ff43b" kind="function"><name>getKernelSymbols</name></member>
+    <member refid="_symbolizer_8cpp_1a2abb819ef7ff53881bc8b192e55d5c94" kind="function"><name>getKernelTextAddress</name></member>
+    <member refid="_symbolizer_8cpp_1a28fbe6b5fc769cf489f3a920c45f6f6e" kind="function"><name>getFileOffset</name></member>
+    <member refid="_symbolizer_8cpp_1ac3ab1a14ec44b7ac85f6d80155f3573d" kind="function"><name>getRegions</name></member>
+    <member refid="_symbolizer_8cpp_1a4b0c6686d1b7f643f9f25d9ee1a489ce" kind="function"><name>getResult</name></member>
+    <member refid="_symbolizer_8cpp_1a8f683f6794093f8bccc9283e62184bdf" kind="function"><name>getDosPath</name></member>
+    <member refid="_symbolizer_8cpp_1a7cf957302fa10c8c8c284a7027e42c4b" kind="function"><name>getFrameKey</name></member>
   </compound>
   <compound refid="_symbolizer_8h" kind="file"><name>Symbolizer.h</name>
+    <member refid="_symbolizer_8h_1a4b0c6686d1b7f643f9f25d9ee1a489ce" kind="function"><name>getResult</name></member>
   </compound>
   <compound refid="_toolchain_8cpp" kind="file"><name>Toolchain.cpp</name>
   </compound>
   <compound refid="_toolchain_8h" kind="file"><name>Toolchain.h</name>
   </compound>
   <compound refid="_tool_server_8cpp" kind="file"><name>ToolServer.cpp</name>
+    <member refid="_tool_server_8cpp_1a4afe8133e7f4f296629a247e4ce05998" kind="function"><name>getLatestLine</name></member>
   </compound>
   <compound refid="_tool_server_8h" kind="file"><name>ToolServer.h</name>
   </compound>

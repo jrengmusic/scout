@@ -3,102 +3,158 @@
   <compounddef id="struct_tool_server_1_1_run" kind="struct" language="C++" prot="private">
     <compoundname>ToolServer::Run</compoundname>
     <sectiondef kind="public-attrib">
-      <memberdef kind="variable" id="struct_tool_server_1_1_run_1a1d64254890e9f8f54e4d6d8aca621004" prot="public" static="no" mutable="no">
-        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
-        <definition>juce::ValueTree ToolServer::Run::row</definition>
+      <memberdef kind="variable" id="struct_tool_server_1_1_run_1aaac5e0f5fbb0f535f4338f274f098250" prot="public" static="no" mutable="no">
+        <type><ref refid="classjam_1_1Properties" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Properties</ref></type>
+        <definition>jam::Properties ToolServer::Run::row</definition>
         <argsstring></argsstring>
         <name>row</name>
         <qualifiedname>ToolServer::Run::row</qualifiedname>
-        <initializer>{ <ref refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Format::toType</ref> (<ref refid="namespaceId_1ae94c00f38c99144148371d4d273c298b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::run</ref>) }</initializer>
+        <initializer>{ <ref refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier::toType</ref> (Id::run) }</initializer>
         <briefdescription>
-<para>ValueTree row storing request id, captured output, message count, exit code, and open status. </para>
+<para>The state of the call that the message thread sees: the identifier, the message count, the exit code and the open state. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ToolServer.h" line="102" column="25" bodyfile="ToolServer.h" bodystart="102" bodyend="102"/>
-        <referencedby refid="struct_tool_server_1_1_run_1a6a731af0afca8c517da6066ec63bfe5c" compoundref="_tool_server_8cpp" startline="3" endline="29">Run</referencedby>
+        <location file="ToolServer.h" line="97" column="25" bodyfile="ToolServer.h" bodystart="97" bodyend="97"/>
+        <referencedby refid="class_tool_server_1afb50ecb671d75e0a3ea09ec9013fcf93" compoundref="_tool_server_8cpp" startline="153" endline="190">ToolServer::appendOutput</referencedby>
+        <referencedby refid="struct_tool_server_1_1_run_1aca5e94a6bc30043f47813c391f9db4cd" compoundref="_tool_server_8cpp" startline="3" endline="22">Run</referencedby>
+        <referencedby refid="struct_tool_server_1_1_run_1ad5c9eddf8bc8685e27bf4bf60afc6e4b" compoundref="_tool_server_8cpp" startline="24" endline="30">~Run</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="struct_tool_server_1_1_run_1a6ed1ddc7440147c9c5c15ccac18e0e8e" prot="public" static="no" mutable="no">
-        <type><ref refid="structjam_1_1Parameter" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Parameter</ref>&lt; int &gt;</type>
-        <definition>jam::Parameter&lt;int&gt; ToolServer::Run::numMessages</definition>
+      <memberdef kind="variable" id="struct_tool_server_1_1_run_1addfb392d32e1c027b3eeafcd837713fe" prot="public" static="no" mutable="no">
+        <type><ref refid="classjam_1_1Parameters" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Parameters</ref></type>
+        <definition>jam::Parameters ToolServer::Run::parameters</definition>
         <argsstring></argsstring>
-        <name>numMessages</name>
-        <qualifiedname>ToolServer::Run::numMessages</qualifiedname>
-        <initializer>{ <ref refid="namespaceId_1abd823c98b322d39f2bd65d34d8be1513" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::numMessages</ref>, 0, <ref refid="namespaceId_1abd823c98b322d39f2bd65d34d8be1513" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::numMessages</ref> }</initializer>
+        <name>parameters</name>
+        <qualifiedname>ToolServer::Run::parameters</qualifiedname>
         <briefdescription>
-<para>Atomic read-batch counter; client.onBytesReady increments it when bytes arrive. </para>
+<para>The atomic slots between the reader thread and the message thread. </para>
         </briefdescription>
         <detaileddescription>
+<para>The reader never touches the row itself. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ToolServer.h" line="105" column="24" bodyfile="ToolServer.h" bodystart="105" bodyend="105"/>
-        <referencedby refid="struct_tool_server_1_1_run_1a6a731af0afca8c517da6066ec63bfe5c" compoundref="_tool_server_8cpp" startline="3" endline="29">Run</referencedby>
+        <location file="ToolServer.h" line="100" column="25" bodyfile="ToolServer.h" bodystart="100" bodyend="-1"/>
+        <referencedby refid="struct_tool_server_1_1_run_1aca5e94a6bc30043f47813c391f9db4cd" compoundref="_tool_server_8cpp" startline="3" endline="22">Run</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="struct_tool_server_1_1_run_1a555dcee1c3c480e6e51b927e6fc243bc" prot="public" static="no" mutable="no">
-        <type><ref refid="structjam_1_1Parameter" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Parameter</ref>&lt; int &gt;</type>
-        <definition>jam::Parameter&lt;int&gt; ToolServer::Run::exitCode</definition>
+      <memberdef kind="variable" id="struct_tool_server_1_1_run_1a26b4d79d0ef66bbc03202c545ef33b8f" prot="public" static="no" mutable="no">
+        <type>const int</type>
+        <definition>const int ToolServer::Run::numMessagesSlot</definition>
         <argsstring></argsstring>
-        <name>exitCode</name>
-        <qualifiedname>ToolServer::Run::exitCode</qualifiedname>
-        <initializer>{ <ref refid="namespaceId_1a60a61720df0f1bb8dd41cf9f90690705" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::exitCode</ref>, 0, <ref refid="namespaceId_1a60a61720df0f1bb8dd41cf9f90690705" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::exitCode</ref> }</initializer>
+        <name>numMessagesSlot</name>
+        <qualifiedname>ToolServer::Run::numMessagesSlot</qualifiedname>
+        <initializer>{ parameters.addInt (Id::run, Id::numMessages, 0) }</initializer>
         <briefdescription>
-<para>Atomic child exit code; client.onExit stores it before setting isOpen to zero. </para>
+<para>The number of reads. </para>
         </briefdescription>
         <detaileddescription>
+<para>It is a count and not a size, because two reads of the same size must still be two changes. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ToolServer.h" line="108" column="24" bodyfile="ToolServer.h" bodystart="108" bodyend="108"/>
+        <location file="ToolServer.h" line="103" column="19" bodyfile="ToolServer.h" bodystart="103" bodyend="103"/>
+        <referencedby refid="struct_tool_server_1_1_run_1aca5e94a6bc30043f47813c391f9db4cd" compoundref="_tool_server_8cpp" startline="3" endline="22">Run</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="struct_tool_server_1_1_run_1a022826a569c9bc1d60cd91a6b0e8b258" prot="public" static="no" mutable="no">
-        <type><ref refid="structjam_1_1Parameter" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Parameter</ref>&lt; int &gt;</type>
-        <definition>jam::Parameter&lt;int&gt; ToolServer::Run::isOpen</definition>
+      <memberdef kind="variable" id="struct_tool_server_1_1_run_1aea98103bfe88f3c8e5e40d730a8a9040" prot="public" static="no" mutable="no">
+        <type>const int</type>
+        <definition>const int ToolServer::Run::exitCodeSlot</definition>
         <argsstring></argsstring>
-        <name>isOpen</name>
-        <qualifiedname>ToolServer::Run::isOpen</qualifiedname>
-        <initializer>{ <ref refid="namespaceId_1a6b2e6737418d84397d6a0b2f2cea31dc" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::isOpen</ref>, 1, <ref refid="namespaceId_1a6b2e6737418d84397d6a0b2f2cea31dc" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::isOpen</ref> }</initializer>
+        <name>exitCodeSlot</name>
+        <qualifiedname>ToolServer::Run::exitCodeSlot</qualifiedname>
+        <initializer>{ parameters.addInt (Id::run, <ref refid="namespace_id_1a9340d64d9d937729e0ca444fe3f58807" kindref="member">Id::exitCode</ref>, 0) }</initializer>
         <briefdescription>
-<para>Atomic open flag; client.onExit sets it to zero when the child process exits. </para>
+<para>The exit code of the child. </para>
         </briefdescription>
         <detaileddescription>
+<para>It has no attachment, because it means nothing before the child ends. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ToolServer.h" line="111" column="24" bodyfile="ToolServer.h" bodystart="111" bodyend="111"/>
+        <location file="ToolServer.h" line="106" column="19" bodyfile="ToolServer.h" bodystart="106" bodyend="106"/>
+        <referencedby refid="struct_tool_server_1_1_run_1aca5e94a6bc30043f47813c391f9db4cd" compoundref="_tool_server_8cpp" startline="3" endline="22">Run</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="struct_tool_server_1_1_run_1ae5f1c2cd126cccdfe3fd8ec58a38bff7" prot="public" static="no" mutable="no">
-        <type><ref refid="classjam_1_1Model_1_1ParameterAttachment" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Model::ParameterAttachment</ref></type>
-        <definition>jam::Model::ParameterAttachment ToolServer::Run::numMessagesAttachment</definition>
+      <memberdef kind="variable" id="struct_tool_server_1_1_run_1ab5f939623b5f322957529fcca0b2089a" prot="public" static="no" mutable="no">
+        <type>const int</type>
+        <definition>const int ToolServer::Run::isOpenSlot</definition>
+        <argsstring></argsstring>
+        <name>isOpenSlot</name>
+        <qualifiedname>ToolServer::Run::isOpenSlot</qualifiedname>
+        <initializer>{ parameters.addInt (Id::run, Id::isOpen, 1) }</initializer>
+        <briefdescription>
+<para>The open state. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>It goes to 0 one time, after the exit code is in place. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="109" column="19" bodyfile="ToolServer.h" bodystart="109" bodyend="109"/>
+        <referencedby refid="struct_tool_server_1_1_run_1aca5e94a6bc30043f47813c391f9db4cd" compoundref="_tool_server_8cpp" startline="3" endline="22">Run</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="struct_tool_server_1_1_run_1a4bed2c10e37b29bbc44c0aa1e481d5ff" prot="public" static="no" mutable="no">
+        <type><ref refid="classjam_1_1MemoryBlock" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::MemoryBlock</ref></type>
+        <definition>jam::MemoryBlock ToolServer::Run::capture</definition>
+        <argsstring></argsstring>
+        <name>capture</name>
+        <qualifiedname>ToolServer::Run::capture</qualifiedname>
+        <briefdescription>
+<para>The output of the child for the final reply, up to <computeroutput><ref refid="classjam_1_1Subprocess_1aec1bfb09385c234efecabc3ae1afbd79" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Subprocess::byteCap</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>A long build log would otherwise fill the context of the agent. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="112" column="26" bodyfile="ToolServer.h" bodystart="112" bodyend="-1"/>
+        <referencedby refid="class_tool_server_1afb50ecb671d75e0a3ea09ec9013fcf93" compoundref="_tool_server_8cpp" startline="153" endline="190">ToolServer::appendOutput</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="struct_tool_server_1_1_run_1a66aa8383a41822dd963a283ced1eccf5" prot="public" static="no" mutable="no">
+        <type><ref refid="classjam_1_1Parameters_1_1Attachment" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Parameters::Attachment</ref></type>
+        <definition>jam::Parameters::Attachment ToolServer::Run::numMessagesAttachment</definition>
         <argsstring></argsstring>
         <name>numMessagesAttachment</name>
         <qualifiedname>ToolServer::Run::numMessagesAttachment</qualifiedname>
+        <initializer>{ <ref refid="struct_tool_server_1_1_run_1addfb392d32e1c027b3eeafcd837713fe" kindref="member">parameters</ref>,
+                                                            Id::run,
+                                                            Id::numMessages,
+                                                            [this] (const <ref refid="namespacejam_1aaae84a8a10dbcab3487d082ba4159ab5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::PropertyValue</ref>&amp; value)
+                                                            {
+                                                                row.setProperty (Id::numMessages, value);
+                                                            } }</initializer>
         <briefdescription>
-<para>Message-thread attachment syncing numMessages onto row to wake output draining. </para>
+<para>Tells the row about new output, which makes the server read it. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ToolServer.h" line="114" column="41" bodyfile="ToolServer.h" bodystart="114" bodyend="-1"/>
-        <referencedby refid="struct_tool_server_1_1_run_1a6a731af0afca8c517da6066ec63bfe5c" compoundref="_tool_server_8cpp" startline="3" endline="29">Run</referencedby>
+        <location file="ToolServer.h" line="115" column="37" bodyfile="ToolServer.h" bodystart="115" bodyend="121"/>
       </memberdef>
-      <memberdef kind="variable" id="struct_tool_server_1_1_run_1a3d7cad0e8066af44fb44b9aa1d7521a9" prot="public" static="no" mutable="no">
-        <type><ref refid="classjam_1_1Model_1_1ParameterAttachment" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Model::ParameterAttachment</ref></type>
-        <definition>jam::Model::ParameterAttachment ToolServer::Run::isOpenAttachment</definition>
+      <memberdef kind="variable" id="struct_tool_server_1_1_run_1a9f5ea633536b3b552c648253f5fa91db" prot="public" static="no" mutable="no">
+        <type><ref refid="classjam_1_1Parameters_1_1Attachment" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Parameters::Attachment</ref></type>
+        <definition>jam::Parameters::Attachment ToolServer::Run::isOpenAttachment</definition>
         <argsstring></argsstring>
         <name>isOpenAttachment</name>
         <qualifiedname>ToolServer::Run::isOpenAttachment</qualifiedname>
+        <initializer>{ <ref refid="struct_tool_server_1_1_run_1addfb392d32e1c027b3eeafcd837713fe" kindref="member">parameters</ref>,
+                                                       Id::run,
+                                                       Id::isOpen,
+                                                       [this] (const <ref refid="namespacejam_1aaae84a8a10dbcab3487d082ba4159ab5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::PropertyValue</ref>&amp; value)
+                                                       {
+                                                           row.setProperty (<ref refid="namespace_id_1a9340d64d9d937729e0ca444fe3f58807" kindref="member">Id::exitCode</ref>, <ref refid="namespacejam_1aaae84a8a10dbcab3487d082ba4159ab5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::PropertyValue</ref> { parameters.load&lt;int&gt; (<ref refid="struct_tool_server_1_1_run_1aea98103bfe88f3c8e5e40d730a8a9040" kindref="member">exitCodeSlot</ref>) });
+                                                           row.setProperty (Id::isOpen, value);
+                                                       } }</initializer>
         <briefdescription>
-<para>Message-thread attachment writing exitCode and isOpen onto row when the child exits. </para>
+<para>Tells the row about the end of the child. </para>
         </briefdescription>
         <detaileddescription>
+<para>It writes the exit code first, because the change of the open state makes the server reply. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ToolServer.h" line="117" column="41" bodyfile="ToolServer.h" bodystart="117" bodyend="-1"/>
+        <location file="ToolServer.h" line="124" column="37" bodyfile="ToolServer.h" bodystart="124" bodyend="131"/>
       </memberdef>
       <memberdef kind="variable" id="struct_tool_server_1_1_run_1a2ef12c7545dac9e8208d94dad453d9a5" prot="public" static="no" mutable="no">
         <type><ref refid="classjam_1_1StdioClient" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::StdioClient</ref></type>
@@ -107,20 +163,23 @@
         <name>client</name>
         <qualifiedname>ToolServer::Run::client</qualifiedname>
         <briefdescription>
-<para>Stdio subprocess client running the child scout process with merged stdout and stderr. </para>
+<para>The child scout and its output. </para>
         </briefdescription>
         <detaileddescription>
+<para>Its destruction ends the child, which is how a cancel works. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ToolServer.h" line="120" column="26" bodyfile="ToolServer.h" bodystart="120" bodyend="-1"/>
+        <location file="ToolServer.h" line="134" column="26" bodyfile="ToolServer.h" bodystart="134" bodyend="-1"/>
+        <referencedby refid="class_tool_server_1afb50ecb671d75e0a3ea09ec9013fcf93" compoundref="_tool_server_8cpp" startline="153" endline="190">ToolServer::appendOutput</referencedby>
+        <referencedby refid="struct_tool_server_1_1_run_1aca5e94a6bc30043f47813c391f9db4cd" compoundref="_tool_server_8cpp" startline="3" endline="22">Run</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="struct_tool_server_1_1_run_1a6a731af0afca8c517da6066ec63bfe5c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="struct_tool_server_1_1_run_1aca5e94a6bc30043f47813c391f9db4cd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>ToolServer::Run::Run</definition>
-        <argsstring>(jam::Model &amp;newModel, const juce::String &amp;newRequestId)</argsstring>
+        <argsstring>(jam::Model &amp;newModel, const jam::String &amp;newRequestId)</argsstring>
         <name>Run</name>
         <qualifiedname>ToolServer::Run::Run</qualifiedname>
         <param>
@@ -128,19 +187,20 @@
           <declname>newModel</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>newRequestId</declname>
         </param>
         <briefdescription>
-<para>Appends a run row to newModel.state and binds stdio read and exit callbacks. </para>
+<para>Puts the row into the tree of the server, where the server listens for its changes. </para>
         </briefdescription>
         <detaileddescription>
+<para>The exit code is stored before the open state. The attachment of the open state reads both, so a closed run always has its exit code.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>newModel</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Shared Model whose state tree owns this run row. </para>
+<para>The tree that receives the row. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -148,7 +208,7 @@
 <parametername>newRequestId</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>MCP JSON-RPC request identifier for this manifest run. </para>
+<para>The identifier of the call. The row carries it, so that a change of the row leads back to this object. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -156,18 +216,45 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="ToolServer.h" line="99" column="9" bodyfile="ToolServer.cpp" bodystart="3" bodyend="29"/>
-        <references refid="namespaceId_1abd823c98b322d39f2bd65d34d8be1513">Id::numMessages</references>
-        <references refid="struct_tool_server_1_1_run_1a6ed1ddc7440147c9c5c15ccac18e0e8e" compoundref="_tool_server_8h" startline="105" endline="105">numMessages</references>
-        <references refid="struct_tool_server_1_1_run_1ae5f1c2cd126cccdfe3fd8ec58a38bff7" compoundref="_tool_server_8h" startline="114">numMessagesAttachment</references>
-        <references refid="struct_tool_server_1_1_run_1a1d64254890e9f8f54e4d6d8aca621004" compoundref="_tool_server_8h" startline="102" endline="102">row</references>
-        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
+        <location file="ToolServer.h" line="91" column="9" bodyfile="ToolServer.cpp" bodystart="3" bodyend="22"/>
+        <references refid="classjam_1_1Properties_1a482730f72fb2aaba4fdbaecff69f458a">jam::Properties::appendChild</references>
+        <references refid="struct_tool_server_1_1_run_1a2ef12c7545dac9e8208d94dad453d9a5" compoundref="_tool_server_8h" startline="134">client</references>
+        <references refid="namespace_id_1a9340d64d9d937729e0ca444fe3f58807" compoundref="_generated_8cpp" startline="41" endline="41">Id::exitCode</references>
+        <references refid="struct_tool_server_1_1_run_1aea98103bfe88f3c8e5e40d730a8a9040" compoundref="_tool_server_8h" startline="106" endline="106">exitCodeSlot</references>
+        <references refid="classjam_1_1Model_1aaf1ab0654a96fa163bb2acac1aeb1019">jam::Model::getProperties</references>
+        <references refid="struct_tool_server_1_1_run_1ab5f939623b5f322957529fcca0b2089a" compoundref="_tool_server_8h" startline="109" endline="109">isOpenSlot</references>
+        <references refid="classjam_1_1Parameters_1a76754a9c7830a050d9c23821144bf003">jam::Parameters::load</references>
+        <references refid="struct_tool_server_1_1_run_1a26b4d79d0ef66bbc03202c545ef33b8f" compoundref="_tool_server_8h" startline="103" endline="103">numMessagesSlot</references>
+        <references refid="classjam_1_1StdioClient_1aa1e29a45bb48fe24278a029793d908e1">jam::StdioClient::onBytesReady</references>
+        <references refid="classjam_1_1StdioClient_1a69c1fc123eeca4b72c0400090d408fb2">jam::StdioClient::onExit</references>
+        <references refid="struct_tool_server_1_1_run_1addfb392d32e1c027b3eeafcd837713fe" compoundref="_tool_server_8h" startline="100">parameters</references>
+        <references refid="struct_tool_server_1_1_run_1aaac5e0f5fbb0f535f4338f274f098250" compoundref="_tool_server_8h" startline="97" endline="97">row</references>
+        <references refid="classjam_1_1Properties_1a69225d9851659b959ce10e69ab912412">jam::Properties::setProperty</references>
+        <references refid="classjam_1_1Parameters_1a681e276aa8680c6a89991a9379c7f1d2">jam::Parameters::store</references>
+      </memberdef>
+      <memberdef kind="function" id="struct_tool_server_1_1_run_1ad5c9eddf8bc8685e27bf4bf60afc6e4b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ToolServer::Run::~Run</definition>
+        <argsstring>()</argsstring>
+        <name>~Run</name>
+        <qualifiedname>ToolServer::Run::~Run</qualifiedname>
+        <briefdescription>
+<para>Takes the row out of the tree, so that the tree holds only the calls that still run. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="94" column="9" bodyfile="ToolServer.cpp" bodystart="24" bodyend="30"/>
+        <references refid="struct_tool_server_1_1_run_1aaac5e0f5fbb0f535f4338f274f098250" compoundref="_tool_server_8h" startline="97" endline="97">row</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Owns the child scout process, stdio client, and Model state for one run call. </para>
+<para>Owns all parts of one tool call, so that one erase ends the call completely. </para>
     </briefdescription>
     <detaileddescription>
+<para>The data goes one way. The reader thread stores a value in a slot. The attachment of the slot copies it into the row on the message thread. The server listens to the row. No part needs a lock.</para>
+<para>The order of the members is important. The client is last, so it is destroyed first. Its reader is stopped before the slots that it writes are gone. </para>
     </detaileddescription>
     <collaborationgraph>
       <node id="1">
@@ -176,164 +263,323 @@
         <childnode refid="2" relation="usage">
           <edgelabel>row</edgelabel>
         </childnode>
-        <childnode refid="3" relation="usage">
-          <edgelabel>exitCode</edgelabel>
-          <edgelabel>isOpen</edgelabel>
-          <edgelabel>numMessages</edgelabel>
+        <childnode refid="4" relation="usage">
+          <edgelabel>parameters</edgelabel>
         </childnode>
-        <childnode refid="10" relation="usage">
+        <childnode refid="28" relation="usage">
+          <edgelabel>capture</edgelabel>
+        </childnode>
+        <childnode refid="17" relation="usage">
           <edgelabel>isOpenAttachment</edgelabel>
           <edgelabel>numMessagesAttachment</edgelabel>
         </childnode>
-        <childnode refid="14" relation="usage">
+        <childnode refid="32" relation="usage">
           <edgelabel>client</edgelabel>
         </childnode>
       </node>
-      <node id="20">
+      <node id="25">
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="26" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="41">
         <label>jam::AsyncOutputStream</label>
         <link refid="classjam_1_1AsyncOutputStream" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="21" relation="usage">
+        <childnode refid="34" relation="usage">
+          <edgelabel>onBytesReady</edgelabel>
+        </childnode>
+        <childnode refid="42" relation="usage">
+          <edgelabel>onEvent</edgelabel>
+        </childnode>
+        <childnode refid="43" relation="usage">
           <edgelabel>native</edgelabel>
         </childnode>
       </node>
-      <node id="10">
-        <label>jam::Model::ParameterAttachment</label>
-        <link refid="classjam_1_1Model_1_1ParameterAttachment" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="11" relation="private-inheritance">
+      <node id="18">
+        <label>jam::AsyncUpdater</label>
+        <link refid="classjam_1_1AsyncUpdater" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="19" relation="usage">
+          <edgelabel>pending</edgelabel>
+          <edgelabel>queued</edgelabel>
         </childnode>
-        <childnode refid="12" relation="private-inheritance">
+        <childnode refid="18" relation="usage">
+          <edgelabel>firstQueuedUpdater</edgelabel>
+          <edgelabel>nextUpdater</edgelabel>
         </childnode>
-        <childnode refid="4" relation="usage">
-          <edgelabel>parameter</edgelabel>
-        </childnode>
-        <childnode refid="13" relation="usage">
-          <edgelabel>lastValue</edgelabel>
+        <childnode refid="20" relation="usage">
+          <edgelabel>lastTriggeredUpdater</edgelabel>
         </childnode>
       </node>
-      <node id="3">
-        <label>jam::Parameter&lt; int &gt;</label>
-        <link refid="structjam_1_1Parameter_3_01int_01_4" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="4" relation="public-inheritance">
+      <node id="35">
+        <label>jam::ByteFIFO</label>
+        <link refid="classjam_1_1ByteFIFO" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
-        <childnode refid="4" relation="public-inheritance">
+        <childnode refid="36" relation="usage">
+          <edgelabel>fifo</edgelabel>
         </childnode>
-        <childnode refid="4" relation="public-inheritance">
+        <childnode refid="38" relation="usage">
+          <edgelabel>native</edgelabel>
         </childnode>
-        <childnode refid="9" relation="usage">
-          <edgelabel>value</edgelabel>
+      </node>
+      <node id="39">
+        <label>jam::ByteFIFO::Native</label>
+        <link refid="structjam_1_1ByteFIFO_1_1Native" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="26">
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="36">
+        <label>jam::FIFO</label>
+        <link refid="classjam_1_1FIFO" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="37" relation="usage">
+          <edgelabel>readIndex</edgelabel>
+          <edgelabel>writeIndex</edgelabel>
+        </childnode>
+      </node>
+      <node id="42">
+        <label>jam::FixedSizeFunction&lt; Function::pointerCapacity *8, int()&gt;</label>
+        <link refid="classjam_1_1FixedSizeFunction" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="34">
+        <label>jam::FixedSizeFunction&lt; Function::pointerCapacity *8, void(int)&gt;</label>
+        <link refid="classjam_1_1FixedSizeFunction" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="27">
+        <label>jam::FixedSizeFunction&lt; Function::pointerCapacity, void()&gt;</label>
+        <link refid="classjam_1_1FixedSizeFunction" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="21">
+        <label>jam::FixedSizeFunction&lt; attachmentCallbackCapacity, void(const PropertyValue &amp;)&gt;</label>
+        <link refid="classjam_1_1FixedSizeFunction" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="24">
+        <label>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, int &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="25" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>jam::Identifier</label>
+        <link refid="classjam_1_1Identifier" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="usage">
+          <edgelabel>null</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>entry</edgelabel>
+        </childnode>
+      </node>
+      <node id="28">
+        <label>jam::MemoryBlock</label>
+        <link refid="classjam_1_1MemoryBlock" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>buffer</edgelabel>
+        </childnode>
+        <childnode refid="30" relation="usage">
+          <edgelabel>base64Characters</edgelabel>
+        </childnode>
+      </node>
+      <node id="33">
+        <label>jam::OutputStream</label>
+        <link refid="classjam_1_1OutputStream" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="8" relation="usage">
+          <edgelabel>newLineString</edgelabel>
         </childnode>
       </node>
       <node id="4">
-        <label>jam::ParameterBase</label>
-        <link refid="structjam_1_1ParameterBase" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <label>jam::Parameters</label>
+        <link refid="classjam_1_1Parameters" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="5" relation="usage">
-          <edgelabel>id</edgelabel>
-          <edgelabel>propertyId</edgelabel>
+          <edgelabel>slots</edgelabel>
         </childnode>
-        <childnode refid="6" relation="usage">
-          <edgelabel>needsUpdate</edgelabel>
+        <childnode refid="22" relation="usage">
+          <edgelabel>processorDirty</edgelabel>
+          <edgelabel>treeDirty</edgelabel>
         </childnode>
+        <childnode refid="24" relation="usage">
+          <edgelabel>slotIndexMap</edgelabel>
+        </childnode>
+        <childnode refid="27" relation="usage">
+          <edgelabel>onDirty</edgelabel>
+        </childnode>
+      </node>
+      <node id="17">
+        <label>jam::Parameters::Attachment</label>
+        <link refid="classjam_1_1Parameters_1_1Attachment" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="18" relation="private-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>parameters</edgelabel>
+        </childnode>
+        <childnode refid="21" relation="usage">
+          <edgelabel>onChange</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>jam::Parameters::Slot</label>
+        <link refid="structjam_1_1Parameters_1_1Slot" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="7" relation="usage">
-          <edgelabel>listenerLock</edgelabel>
+          <edgelabel>group</edgelabel>
+          <edgelabel>id</edgelabel>
         </childnode>
-        <childnode refid="8" relation="usage">
-          <edgelabel>listeners</edgelabel>
+        <childnode refid="11" relation="usage">
+          <edgelabel>rawValue</edgelabel>
+        </childnode>
+        <childnode refid="12" relation="usage">
+          <edgelabel>textRing</edgelabel>
+        </childnode>
+        <childnode refid="14" relation="usage">
+          <edgelabel>writeCursor</edgelabel>
+        </childnode>
+        <childnode refid="15" relation="usage">
+          <edgelabel>attachments</edgelabel>
         </childnode>
       </node>
-      <node id="11">
-        <label>jam::ParameterBase::Listener</label>
-        <link refid="structjam_1_1ParameterBase_1_1Listener" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      <node id="2">
+        <label>jam::Properties</label>
+        <link refid="classjam_1_1Properties" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
       </node>
-      <node id="14">
+      <node id="3">
+        <label>jam::SharedObject&lt; Data &gt;</label>
+        <link refid="classjam_1_1SharedObject" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="32">
         <label>jam::StdioClient</label>
         <link refid="classjam_1_1StdioClient" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="15" relation="public-inheritance">
+        <childnode refid="33" relation="public-inheritance">
         </childnode>
-        <childnode refid="16" relation="usage">
+        <childnode refid="34" relation="usage">
+          <edgelabel>onBytesReady</edgelabel>
+          <edgelabel>onExit</edgelabel>
+        </childnode>
+        <childnode refid="35" relation="usage">
           <edgelabel>input</edgelabel>
           <edgelabel>output</edgelabel>
         </childnode>
-        <childnode refid="20" relation="usage">
+        <childnode refid="40" relation="usage">
+          <edgelabel>process</edgelabel>
+          <edgelabel>readHandle</edgelabel>
+          <edgelabel>writeHandle</edgelabel>
+        </childnode>
+        <childnode refid="19" relation="usage">
+          <edgelabel>isChildRunning</edgelabel>
+        </childnode>
+        <childnode refid="41" relation="usage">
           <edgelabel>reader</edgelabel>
         </childnode>
       </node>
-      <node id="16">
-        <label>jam::TerminalFIFO</label>
-        <link refid="classjam_1_1TerminalFIFO" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="15" relation="public-inheritance">
-        </childnode>
-        <childnode refid="17" relation="usage">
-          <edgelabel>fifo</edgelabel>
-        </childnode>
-        <childnode refid="18" relation="usage">
-          <edgelabel>native</edgelabel>
-        </childnode>
-      </node>
-      <node id="19">
-        <label>jam::TerminalFIFO::Native</label>
-        <link refid="structjam_1_1TerminalFIFO_1_1Native" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="17">
-        <label>juce::AbstractFifo</label>
-        <link refid="classjuce_1_1AbstractFifo" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
       <node id="8">
-        <label>juce::Array&lt; jam::ParameterBase::Listener * &gt;</label>
-        <link refid="classjuce_1_1Array" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="12">
-        <label>juce::AsyncUpdater</label>
-        <link refid="classjuce_1_1AsyncUpdater" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="7">
-        <label>juce::CriticalSection</label>
-        <link refid="classjuce_1_1CriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <label>jam::String</label>
+        <link refid="classjam_1_1String" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="usage">
+          <edgelabel>storage</edgelabel>
+        </childnode>
       </node>
       <node id="5">
-        <label>juce::Identifier</label>
-        <link refid="classjuce_1_1Identifier" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-        <childnode refid="5" relation="usage">
-          <edgelabel>null</edgelabel>
+        <label>std::array&lt; jam::Parameters::Slot, maxParameters &gt;</label>
+        <childnode refid="6" relation="usage">
+          <edgelabel>elements</edgelabel>
         </childnode>
       </node>
       <node id="15">
-        <label>juce::OutputStream</label>
-        <link refid="classjuce_1_1OutputStream" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <label>std::array&lt; std::atomic&lt; jam::Parameters::Attachment * &gt;, maxAttachmentsPerSlot &gt;</label>
+        <childnode refid="16" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
       </node>
-      <node id="2">
-        <label>juce::ValueTree</label>
-        <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      <node id="22">
+        <label>std::array&lt; std::atomic&lt; uint64_t &gt;, 2 &gt;</label>
+        <childnode refid="23" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
       </node>
-      <node id="13">
-        <label>juce::var</label>
-        <link refid="classjuce_1_1var" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="6">
+      <node id="19">
         <label>std::atomic&lt; bool &gt;</label>
       </node>
-      <node id="9">
+      <node id="13">
+        <label>std::atomic&lt; char &gt;</label>
+      </node>
+      <node id="37">
         <label>std::atomic&lt; int &gt;</label>
       </node>
-      <node id="21">
-        <label>std::unique_ptr&lt; Native &gt;</label>
+      <node id="11">
+        <label>std::atomic&lt; int64_t &gt;</label>
       </node>
-      <node id="18">
-        <label>std::unique_ptr&lt; jam::TerminalFIFO::Native &gt;</label>
-        <childnode refid="19" relation="usage">
+      <node id="20">
+        <label>std::atomic&lt; jam::AsyncUpdater * &gt;</label>
+        <childnode refid="18" relation="usage">
           <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
+      <node id="16">
+        <label>std::atomic&lt; jam::Parameters::Attachment * &gt;</label>
+        <childnode refid="17" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="14">
+        <label>std::atomic&lt; uint32_t &gt;</label>
+      </node>
+      <node id="23">
+        <label>std::atomic&lt; uint64_t &gt;</label>
+      </node>
+      <node id="10">
+        <label>std::basic_string&lt; Char &gt;</label>
+      </node>
+      <node id="31">
+        <label>std::basic_string_view&lt; Char &gt;</label>
+      </node>
+      <node id="9">
+        <label>std::string</label>
+        <childnode refid="10" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>std::string_view</label>
+        <childnode refid="31" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="43">
+        <label>std::unique_ptr&lt; Native &gt;</label>
+      </node>
+      <node id="38">
+        <label>std::unique_ptr&lt; jam::ByteFIFO::Native &gt;</label>
+        <childnode refid="39" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="12">
+        <label>std::unique_ptr&lt; std::atomic&lt; char &gt;[]&gt;</label>
+        <childnode refid="13" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="29">
+        <label>std::unique_ptr&lt; std::byte[]&gt;</label>
+      </node>
+      <node id="40">
+        <label>std::unique_ptr&lt; void, decltype(&amp;CloseHandle)&gt;</label>
+      </node>
     </collaborationgraph>
-    <location file="ToolServer.h" line="91" column="5" bodyfile="ToolServer.h" bodystart="92" bodyend="123"/>
+    <location file="ToolServer.h" line="80" column="5" bodyfile="ToolServer.h" bodystart="81" bodyend="137"/>
     <listofallmembers>
+      <member refid="struct_tool_server_1_1_run_1a4bed2c10e37b29bbc44c0aa1e481d5ff" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>capture</name></member>
       <member refid="struct_tool_server_1_1_run_1a2ef12c7545dac9e8208d94dad453d9a5" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>client</name></member>
-      <member refid="struct_tool_server_1_1_run_1a555dcee1c3c480e6e51b927e6fc243bc" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>exitCode</name></member>
-      <member refid="struct_tool_server_1_1_run_1a022826a569c9bc1d60cd91a6b0e8b258" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>isOpen</name></member>
-      <member refid="struct_tool_server_1_1_run_1a3d7cad0e8066af44fb44b9aa1d7521a9" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>isOpenAttachment</name></member>
-      <member refid="struct_tool_server_1_1_run_1a6ed1ddc7440147c9c5c15ccac18e0e8e" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>numMessages</name></member>
-      <member refid="struct_tool_server_1_1_run_1ae5f1c2cd126cccdfe3fd8ec58a38bff7" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>numMessagesAttachment</name></member>
-      <member refid="struct_tool_server_1_1_run_1a1d64254890e9f8f54e4d6d8aca621004" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>row</name></member>
-      <member refid="struct_tool_server_1_1_run_1a6a731af0afca8c517da6066ec63bfe5c" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>Run</name></member>
+      <member refid="struct_tool_server_1_1_run_1aea98103bfe88f3c8e5e40d730a8a9040" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>exitCodeSlot</name></member>
+      <member refid="struct_tool_server_1_1_run_1a9f5ea633536b3b552c648253f5fa91db" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>isOpenAttachment</name></member>
+      <member refid="struct_tool_server_1_1_run_1ab5f939623b5f322957529fcca0b2089a" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>isOpenSlot</name></member>
+      <member refid="struct_tool_server_1_1_run_1a66aa8383a41822dd963a283ced1eccf5" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>numMessagesAttachment</name></member>
+      <member refid="struct_tool_server_1_1_run_1a26b4d79d0ef66bbc03202c545ef33b8f" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>numMessagesSlot</name></member>
+      <member refid="struct_tool_server_1_1_run_1addfb392d32e1c027b3eeafcd837713fe" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>parameters</name></member>
+      <member refid="struct_tool_server_1_1_run_1aaac5e0f5fbb0f535f4338f274f098250" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>row</name></member>
+      <member refid="struct_tool_server_1_1_run_1aca5e94a6bc30043f47813c391f9db4cd" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>Run</name></member>
+      <member refid="struct_tool_server_1_1_run_1ad5c9eddf8bc8685e27bf4bf60afc6e4b" prot="public" virt="non-virtual"><scope>ToolServer::Run</scope><name>~Run</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

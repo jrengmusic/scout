@@ -14,7 +14,7 @@
                          FOR YOUR EYES ONLY, DO NOT EDIT
 ********************************************************************************/
 
-#include <JuceHeader.h>
+#include <jam.h>
 #include "Generated.h"
 
 namespace Id
@@ -23,24 +23,25 @@ namespace Id
 
 /** @brief SCOUT manifest vocabulary — the tables and keys of a scout manifest. */
 
-    const jam::Identifier epochs       { "epochs" };
-    const jam::Identifier output       { "output" };
-    const jam::Identifier profile      { "profile" };
-    const jam::Identifier epoch        { "epoch" };
-    const jam::Identifier errorPercent { "errorPercent" };
-    const jam::Identifier probability  { "probability" };
-    const jam::Identifier percentile   { "percentile" };
-    const jam::Identifier system       { "system" };
-    const jam::Identifier toolchain    { "toolchain" };
-    const jam::Identifier flag         { "flag" };
-    const jam::Identifier help         { "help" };
-    const jam::Identifier date         { "date" };
-    const jam::Identifier sample       { "sample" };
-    const jam::Identifier cswitch      { "cswitch" };
-    const jam::Identifier intervalMs   { "intervalMs" };
-    const jam::Identifier stackDepth   { "stackDepth" };
-    const jam::Identifier mcp          { "mcp" };
-    const jam::Identifier exitCode     { "exitCode" };
+    const jam::Identifier epochs        { "epochs" };
+    const jam::Identifier output        { "output" };
+    const jam::Identifier profile       { "profile" };
+    const jam::Identifier epoch         { "epoch" };
+    const jam::Identifier errorPercent  { "errorPercent" };
+    const jam::Identifier probability   { "probability" };
+    const jam::Identifier percentile    { "percentile" };
+    const jam::Identifier system        { "system" };
+    const jam::Identifier toolchain     { "toolchain" };
+    const jam::Identifier flag          { "flag" };
+    const jam::Identifier date          { "date" };
+    const jam::Identifier sample        { "sample" };
+    const jam::Identifier cswitch       { "cswitch" };
+    const jam::Identifier intervalMs    { "intervalMs" };
+    const jam::Identifier stackDepth    { "stackDepth" };
+    const jam::Identifier exitCode      { "exitCode" };
+    const jam::Identifier helpOption    { "--help" };
+    const jam::Identifier versionOption { "--version" };
+    const jam::Identifier mcpOption     { "--mcp" };
 
 /**______________________________END OF NAMESPACE______________________________*/
 }// namespace Id

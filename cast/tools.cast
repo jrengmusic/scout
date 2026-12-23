@@ -1,0 +1,45 @@
+```[no-banner]tools
+{
+  "instructions": ":::[list]:::",
+  "tools": [
+    {
+:::[list]:::
+      "description": ":::[list]:::\nKeys of the ## run table:\n:::[list]:::\nKeys of the ## sample table:\n:::[list]:::\nColumns of the ## toolchain table:\n:::[list]:::\nExample:\n## toolchain\n\n| command | flag |\n| --- | --- |\n| echo | build |\n\n## run\n\n| key | type | value |\n| --- | --- | --- |\n| epochs | int | 3 |\n| command | string | samples.ts |\n| samples | string | samples.md |\n| output | string | report.md |\n| baseline | string | |\n\n## sample\n\n| key | type | value |\n| --- | --- | --- |\n| intervalMs | int | 1 |\n| stackDepth | int | 64 |\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "manifest": {
+            "type": "string",
+            "description": ":::manifest:::"
+          }
+        },
+        "required": [
+          "manifest"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
+```
+
+```newline
+\n
+```
+
+```instruction
+:::text:::
+```
+
+```tool
+      "name": ":::name:::",
+      "title": ":::title:::",
+```
+
+```key
+:::key::: (:::type:::): :::meaning:::
+```
+
+```column
+:::column:::: :::meaning:::
+```

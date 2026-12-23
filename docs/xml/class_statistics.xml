@@ -12,16 +12,17 @@
         <qualifiedname>Statistics::percentScale</qualifiedname>
         <initializer>{ 100.0 }</initializer>
         <briefdescription>
-<para>Number that converts a percentage to a fraction. </para>
+<para>Converts between a fraction and a percentage. </para>
         </briefdescription>
         <detaileddescription>
+<para>It is public, because the report computes a percentage too. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Statistics.h" line="15" column="29" bodyfile="Statistics.h" bodystart="15" bodyend="15"/>
-        <referencedby refid="class_profile_report_1a9e7a7ae53d95a8e5be64b31fdbbec3a9" compoundref="_profile_report_8cpp" startline="105" endline="119">ProfileReport::addComparison</referencedby>
-        <referencedby refid="class_statistics_1ae7a7695e6372fae494655e034e130670" compoundref="_statistics_8cpp" startline="72" endline="98">getErrorPercent</referencedby>
-        <referencedby refid="class_statistics_1a76bab7c34fa8634f2bb4d9efa0efce8b" compoundref="_statistics_8cpp" startline="34" endline="60">getPercentile</referencedby>
+        <location file="Statistics.h" line="21" column="29" bodyfile="Statistics.h" bodystart="21" bodyend="21"/>
+        <referencedby refid="class_profile_report_1a89fc49ec7c73d4cb4e3fb0a9fbf0407b" compoundref="_profile_report_8cpp" startline="110" endline="128">ProfileReport::addComparison</referencedby>
+        <referencedby refid="class_statistics_1ae7a7695e6372fae494655e034e130670" compoundref="_statistics_8cpp" startline="71" endline="97">getErrorPercent</referencedby>
+        <referencedby refid="class_statistics_1a9150af7b0d456987a6d2bfeea3864908" compoundref="_statistics_8cpp" startline="33" endline="59">getPercentile</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_statistics_1a6fe7b54ba75c68be1cac96cd2394f0e8" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>double</type>
@@ -31,14 +32,15 @@
         <qualifiedname>Statistics::percentileRank</qualifiedname>
         <initializer>{ 99.9 }</initializer>
         <briefdescription>
-<para>Rank, in percent, that <computeroutput><ref refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" kindref="member">getPercentile</ref></computeroutput> reads. </para>
+<para>The rank of the slow calls, in percent. </para>
         </briefdescription>
         <detaileddescription>
+<para>A median hides a call that is slow one time in a thousand. This rank shows it. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Statistics.h" line="18" column="29" bodyfile="Statistics.h" bodystart="18" bodyend="18"/>
-        <referencedby refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" compoundref="_statistics_8cpp" startline="67" endline="70">getPercentile</referencedby>
+        <location file="Statistics.h" line="24" column="29" bodyfile="Statistics.h" bodystart="24" bodyend="24"/>
+        <referencedby refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" compoundref="_statistics_8cpp" startline="66" endline="69">getPercentile</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-attrib">
@@ -50,15 +52,15 @@
         <qualifiedname>Statistics::half</qualifiedname>
         <initializer>{ 0.5 }</initializer>
         <briefdescription>
-<para>Half of one: the offset of a bin centre from the start of its bin, and the factor of the mean rank in the Mann-Whitney U test. </para>
+<para>The offset from the lower edge of a bin to its centre, and the factor of a mean rank. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Statistics.h" line="97" column="29" bodyfile="Statistics.h" bodystart="97" bodyend="97"/>
-        <referencedby refid="class_statistics_1a145cae352e7a57083eddf7c56a13efe1" compoundref="_statistics_8cpp" startline="115" endline="149">getProbability</referencedby>
-        <referencedby refid="class_statistics_1abfeb85a3ddf3d7859e0df4a9fb125644" compoundref="_statistics_8cpp" startline="18" endline="32">Statistics</referencedby>
+        <location file="Statistics.h" line="113" column="29" bodyfile="Statistics.h" bodystart="113" bodyend="113"/>
+        <referencedby refid="class_statistics_1a145cae352e7a57083eddf7c56a13efe1" compoundref="_statistics_8cpp" startline="114" endline="148">getProbability</referencedby>
+        <referencedby refid="class_statistics_1acee734d1ccfe08eb271e26d941e2015f" compoundref="_statistics_8cpp" startline="17" endline="31">Statistics</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_statistics_1ab13d52cc86561d1087f96bb421dbeb85" prot="private" static="yes" constexpr="yes" mutable="no">
         <type>double</type>
@@ -68,15 +70,16 @@
         <qualifiedname>Statistics::medianRank</qualifiedname>
         <initializer>{ 50.0 }</initializer>
         <briefdescription>
-<para>Rank, in percent, of the median. </para>
+<para>The rank of the median, in percent. </para>
         </briefdescription>
         <detaileddescription>
+<para>It lets the median and the percentile use one function. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Statistics.h" line="100" column="29" bodyfile="Statistics.h" bodystart="100" bodyend="100"/>
-        <referencedby refid="class_statistics_1ae7a7695e6372fae494655e034e130670" compoundref="_statistics_8cpp" startline="72" endline="98">getErrorPercent</referencedby>
-        <referencedby refid="class_statistics_1ac4a886dcd0d268ec21c20a52a645803f" compoundref="_statistics_8cpp" startline="62" endline="65">getMedian</referencedby>
+        <location file="Statistics.h" line="116" column="29" bodyfile="Statistics.h" bodystart="116" bodyend="116"/>
+        <referencedby refid="class_statistics_1ae7a7695e6372fae494655e034e130670" compoundref="_statistics_8cpp" startline="71" endline="97">getErrorPercent</referencedby>
+        <referencedby refid="class_statistics_1ac4a886dcd0d268ec21c20a52a645803f" compoundref="_statistics_8cpp" startline="61" endline="64">getMedian</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -87,58 +90,59 @@
         <name>sorted</name>
         <qualifiedname>Statistics::sorted</qualifiedname>
         <briefdescription>
-<para>Values in ascending order. </para>
+<para>The different values in ascending order. </para>
         </briefdescription>
         <detaileddescription>
+<para>Each rank is a position in this list. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Statistics.h" line="115" column="16" bodyfile="Statistics.h" bodystart="115" bodyend="-1"/>
-        <referencedby refid="class_statistics_1ae7a7695e6372fae494655e034e130670" compoundref="_statistics_8cpp" startline="72" endline="98">getErrorPercent</referencedby>
-        <referencedby refid="class_statistics_1abc85d18cb8087ef0ce838baa8823185e" compoundref="_statistics_8cpp" startline="110" endline="113">getMaximum</referencedby>
-        <referencedby refid="class_statistics_1ac4a886dcd0d268ec21c20a52a645803f" compoundref="_statistics_8cpp" startline="62" endline="65">getMedian</referencedby>
-        <referencedby refid="class_statistics_1acf7d7c65ee5f370f467871c89d728690" compoundref="_statistics_8cpp" startline="105" endline="108">getMinimum</referencedby>
-        <referencedby refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" compoundref="_statistics_8cpp" startline="67" endline="70">getPercentile</referencedby>
-        <referencedby refid="class_statistics_1a145cae352e7a57083eddf7c56a13efe1" compoundref="_statistics_8cpp" startline="115" endline="149">getProbability</referencedby>
-        <referencedby refid="class_statistics_1abfeb85a3ddf3d7859e0df4a9fb125644" compoundref="_statistics_8cpp" startline="18" endline="32">Statistics</referencedby>
-        <referencedby refid="class_statistics_1acc8df00f61967048aa906224f5da5c70" compoundref="_statistics_8cpp" startline="3" endline="16">Statistics</referencedby>
+        <location file="Statistics.h" line="137" column="16" bodyfile="Statistics.h" bodystart="137" bodyend="-1"/>
+        <referencedby refid="class_statistics_1ae7a7695e6372fae494655e034e130670" compoundref="_statistics_8cpp" startline="71" endline="97">getErrorPercent</referencedby>
+        <referencedby refid="class_statistics_1abc85d18cb8087ef0ce838baa8823185e" compoundref="_statistics_8cpp" startline="109" endline="112">getMaximum</referencedby>
+        <referencedby refid="class_statistics_1ac4a886dcd0d268ec21c20a52a645803f" compoundref="_statistics_8cpp" startline="61" endline="64">getMedian</referencedby>
+        <referencedby refid="class_statistics_1acf7d7c65ee5f370f467871c89d728690" compoundref="_statistics_8cpp" startline="104" endline="107">getMinimum</referencedby>
+        <referencedby refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" compoundref="_statistics_8cpp" startline="66" endline="69">getPercentile</referencedby>
+        <referencedby refid="class_statistics_1a145cae352e7a57083eddf7c56a13efe1" compoundref="_statistics_8cpp" startline="114" endline="148">getProbability</referencedby>
+        <referencedby refid="class_statistics_1acee734d1ccfe08eb271e26d941e2015f" compoundref="_statistics_8cpp" startline="17" endline="31">Statistics</referencedby>
+        <referencedby refid="class_statistics_1a954b1894f4da30bbf3f62a1f0cc2ce9b" compoundref="_statistics_8cpp" startline="3" endline="15">Statistics</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="class_statistics_1afb462f7a6b0bf07d90d0dc41d4405639" prot="private" static="no" mutable="no">
-        <type><ref refid="classjam_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; <ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::int64</ref> &gt;</type>
-        <definition>jam::Array&lt;juce::int64&gt; Statistics::counts</definition>
+      <memberdef kind="variable" id="class_statistics_1a3b7f40761ba22eb91fb5eae1ec5d5ad4" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; int64_t &gt;</type>
+        <definition>jam::Array&lt;int64_t&gt; Statistics::counts</definition>
         <argsstring></argsstring>
         <name>counts</name>
         <qualifiedname>Statistics::counts</qualifiedname>
         <briefdescription>
-<para>Count of each value, in the order of <computeroutput><ref refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" kindref="member">sorted</ref></computeroutput>. </para>
+<para>How many measurements each value stands for, in the order of <computeroutput><ref refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" kindref="member">sorted</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Statistics.h" line="118" column="16" bodyfile="Statistics.h" bodystart="118" bodyend="-1"/>
-        <referencedby refid="class_statistics_1a666e606366dd589b5c287875593571d3" compoundref="_statistics_8cpp" startline="100" endline="103">getCount</referencedby>
-        <referencedby refid="class_statistics_1ae7a7695e6372fae494655e034e130670" compoundref="_statistics_8cpp" startline="72" endline="98">getErrorPercent</referencedby>
-        <referencedby refid="class_statistics_1ac4a886dcd0d268ec21c20a52a645803f" compoundref="_statistics_8cpp" startline="62" endline="65">getMedian</referencedby>
-        <referencedby refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" compoundref="_statistics_8cpp" startline="67" endline="70">getPercentile</referencedby>
-        <referencedby refid="class_statistics_1a145cae352e7a57083eddf7c56a13efe1" compoundref="_statistics_8cpp" startline="115" endline="149">getProbability</referencedby>
-        <referencedby refid="class_statistics_1abfeb85a3ddf3d7859e0df4a9fb125644" compoundref="_statistics_8cpp" startline="18" endline="32">Statistics</referencedby>
-        <referencedby refid="class_statistics_1acc8df00f61967048aa906224f5da5c70" compoundref="_statistics_8cpp" startline="3" endline="16">Statistics</referencedby>
+        <location file="Statistics.h" line="140" column="16" bodyfile="Statistics.h" bodystart="140" bodyend="-1"/>
+        <referencedby refid="class_statistics_1abd2961a0c45c40957742bb37cb91519c" compoundref="_statistics_8cpp" startline="99" endline="102">getCount</referencedby>
+        <referencedby refid="class_statistics_1ae7a7695e6372fae494655e034e130670" compoundref="_statistics_8cpp" startline="71" endline="97">getErrorPercent</referencedby>
+        <referencedby refid="class_statistics_1ac4a886dcd0d268ec21c20a52a645803f" compoundref="_statistics_8cpp" startline="61" endline="64">getMedian</referencedby>
+        <referencedby refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" compoundref="_statistics_8cpp" startline="66" endline="69">getPercentile</referencedby>
+        <referencedby refid="class_statistics_1a145cae352e7a57083eddf7c56a13efe1" compoundref="_statistics_8cpp" startline="114" endline="148">getProbability</referencedby>
+        <referencedby refid="class_statistics_1acee734d1ccfe08eb271e26d941e2015f" compoundref="_statistics_8cpp" startline="17" endline="31">Statistics</referencedby>
+        <referencedby refid="class_statistics_1a954b1894f4da30bbf3f62a1f0cc2ce9b" compoundref="_statistics_8cpp" startline="3" endline="15">Statistics</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_statistics_1acc8df00f61967048aa906224f5da5c70" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_statistics_1a954b1894f4da30bbf3f62a1f0cc2ce9b" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>Statistics::Statistics</definition>
-        <argsstring>(const juce::Array&lt; juce::var &gt; &amp;samples)</argsstring>
+        <argsstring>(const jam::Array&lt; jam::PropertyValue &gt; &amp;samples)</argsstring>
         <name>Statistics</name>
         <qualifiedname>Statistics::Statistics</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Array</ref>&lt; <ref refid="classjuce_1_1var" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::var</ref> &gt; &amp;</type>
+          <type>const <ref refid="classjam_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; <ref refid="namespacejam_1aaae84a8a10dbcab3487d082ba4159ab5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::PropertyValue</ref> &gt; &amp;</type>
           <declname>samples</declname>
         </param>
         <briefdescription>
-<para>Converts the samples to doubles and sorts them. </para>
+<para>Takes the samples of the epochs, each with a count of 1. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -146,7 +150,7 @@
 <parametername>samples</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Numeric samples. The list must not be empty (jassert). </para>
+<para>One number for each epoch. An empty list is a fault of the caller, because it has no median. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -154,35 +158,38 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Statistics.h" line="25" column="14" bodyfile="Statistics.cpp" bodystart="3" bodyend="16"/>
+        <location file="Statistics.h" line="31" column="14" bodyfile="Statistics.cpp" bodystart="3" bodyend="15"/>
         <references refid="classjam_1_1Array_1a11f82d383b72419d9e9624cbe63f7767">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::add</references>
-        <references refid="class_statistics_1afb462f7a6b0bf07d90d0dc41d4405639" compoundref="_statistics_8h" startline="118">counts</references>
+        <references refid="class_statistics_1a3b7f40761ba22eb91fb5eae1ec5d5ad4" compoundref="_statistics_8h" startline="140">counts</references>
+        <references refid="classjam_1_1Array_1a5d5dee6bc301945729b43f4c140477ff">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::insertMultiple</references>
+        <references refid="classjam_1_1Array_1a4bfdd699e0fa66a471c234797aac5fe1">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::isEmpty</references>
         <references refid="classjam_1_1Array_1a15af995542610b93595677080ed7672e">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::size</references>
         <references refid="classjam_1_1Array_1a6e6cf20f2a2bcd47c31d6d99ba11905f">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::sort</references>
-        <references refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" compoundref="_statistics_8h" startline="115">sorted</references>
-        <referencedby refid="class_statistics_1a145cae352e7a57083eddf7c56a13efe1" compoundref="_statistics_8cpp" startline="115" endline="149">getProbability</referencedby>
+        <references refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" compoundref="_statistics_8h" startline="137">sorted</references>
+        <references refid="namespacejam_1_1PropertyConvert_1ac446bf8fe3cc638f572affd68467cb8f">jam::PropertyConvert::toDouble</references>
+        <referencedby refid="class_statistics_1a145cae352e7a57083eddf7c56a13efe1" compoundref="_statistics_8cpp" startline="114" endline="148">getProbability</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_statistics_1abfeb85a3ddf3d7859e0df4a9fb125644" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_statistics_1acee734d1ccfe08eb271e26d941e2015f" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>Statistics::Statistics</definition>
-        <argsstring>(const jam::Array&lt; juce::int64 &gt; &amp;bins)</argsstring>
+        <argsstring>(const jam::Array&lt; int64_t &gt; &amp;bins)</argsstring>
         <name>Statistics</name>
         <qualifiedname>Statistics::Statistics</qualifiedname>
         <param>
-          <type>const <ref refid="classjam_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; <ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::int64</ref> &gt; &amp;</type>
+          <type>const <ref refid="classjam_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; int64_t &gt; &amp;</type>
           <declname>bins</declname>
         </param>
         <briefdescription>
-<para>Converts the bins of a profiler to values with counts. </para>
+<para>Takes the bins of a profiler, for a zone with too many calls to keep each one. </para>
         </briefdescription>
         <detaileddescription>
-<para>Each bin with a count above 0 gives one value, the centre of the bin in ns, with the count of the bin.</para>
+<para>The exact time of a call is lost in a bin. The centre of the bin is the value with the smallest error, so each occupied bin gives its centre, in ns. An empty bin gives no value, because it would add nothing but work.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>bins</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>One count for each bin. The size must be <computeroutput><ref refid="classjam_1_1Profiler_1ac8f84a83b58a637ff244f7b901853202" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Profiler::numBins</ref></computeroutput> (jassert). One count must be above 0 (jassert). </para>
+<para>One count for each of the <computeroutput><ref refid="classjam_1_1Profiler_1ac8f84a83b58a637ff244f7b901853202" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Profiler::numBins</ref></computeroutput> bins. One count or more must be above 0. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -190,14 +197,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Statistics.h" line="34" column="14" bodyfile="Statistics.cpp" bodystart="18" bodyend="32"/>
+        <location file="Statistics.h" line="42" column="14" bodyfile="Statistics.cpp" bodystart="17" bodyend="31"/>
         <references refid="classjam_1_1Array_1a11f82d383b72419d9e9624cbe63f7767">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::add</references>
-        <references refid="class_statistics_1afb462f7a6b0bf07d90d0dc41d4405639" compoundref="_statistics_8h" startline="118">counts</references>
+        <references refid="classjam_1_1Array_1a24ad4d6d1444205b79eff834a15e39c7">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::at</references>
+        <references refid="class_statistics_1a3b7f40761ba22eb91fb5eae1ec5d5ad4" compoundref="_statistics_8h" startline="140">counts</references>
         <references refid="classjam_1_1Profiler_1a071c3a28d491048673d2fc62812c7d65">jam::Profiler::getBinNanoseconds</references>
-        <references refid="class_statistics_1a49d39c86dc7b2cf1b95992374f9b4487" compoundref="_statistics_8h" startline="97" endline="97">half</references>
+        <references refid="class_statistics_1a49d39c86dc7b2cf1b95992374f9b4487" compoundref="_statistics_8h" startline="113" endline="113">half</references>
         <references refid="classjam_1_1Array_1a4bfdd699e0fa66a471c234797aac5fe1">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::isEmpty</references>
         <references refid="classjam_1_1Profiler_1ac8f84a83b58a637ff244f7b901853202">jam::Profiler::numBins</references>
-        <references refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" compoundref="_statistics_8h" startline="115">sorted</references>
+        <references refid="classjam_1_1Array_1a15af995542610b93595677080ed7672e">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::size</references>
+        <references refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" compoundref="_statistics_8h" startline="137">sorted</references>
       </memberdef>
       <memberdef kind="function" id="class_statistics_1ac4a886dcd0d268ec21c20a52a645803f" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>double</type>
@@ -206,23 +215,22 @@
         <name>getMedian</name>
         <qualifiedname>Statistics::getMedian</qualifiedname>
         <briefdescription>
-<para>Returns the median of the weighted values. </para>
+<para>Returns the value that stands for the whole set in a report. </para>
         </briefdescription>
         <detaileddescription>
-<para>The rank of the median is <computeroutput><ref refid="class_statistics_1ab13d52cc86561d1087f96bb421dbeb85" kindref="member">medianRank</ref></computeroutput>.</para>
-<para><simplesect kind="return"><para>The median. </para>
+<para><simplesect kind="return"><para>The median, in the unit of the samples. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Statistics.h" line="43" column="12" bodyfile="Statistics.cpp" bodystart="62" bodyend="65"/>
-        <references refid="class_statistics_1afb462f7a6b0bf07d90d0dc41d4405639" compoundref="_statistics_8h" startline="118">counts</references>
-        <references refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" compoundref="_statistics_8cpp" startline="67" endline="70">getPercentile</references>
-        <references refid="class_statistics_1ab13d52cc86561d1087f96bb421dbeb85" compoundref="_statistics_8h" startline="100" endline="100">medianRank</references>
-        <references refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" compoundref="_statistics_8h" startline="115">sorted</references>
-        <referencedby refid="class_statistics_1ae7a7695e6372fae494655e034e130670" compoundref="_statistics_8cpp" startline="72" endline="98">getErrorPercent</referencedby>
-        <referencedby refid="class_profile_report_1a7b882e2ebfe719b1e06329583c2f697c" compoundref="_profile_report_8cpp" startline="71" endline="82">ProfileReport::getZone</referencedby>
+        <location file="Statistics.h" line="49" column="12" bodyfile="Statistics.cpp" bodystart="61" bodyend="64"/>
+        <references refid="class_statistics_1a3b7f40761ba22eb91fb5eae1ec5d5ad4" compoundref="_statistics_8h" startline="140">counts</references>
+        <references refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" compoundref="_statistics_8cpp" startline="66" endline="69">getPercentile</references>
+        <references refid="class_statistics_1ab13d52cc86561d1087f96bb421dbeb85" compoundref="_statistics_8h" startline="116" endline="116">medianRank</references>
+        <references refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" compoundref="_statistics_8h" startline="137">sorted</references>
+        <referencedby refid="class_statistics_1ae7a7695e6372fae494655e034e130670" compoundref="_statistics_8cpp" startline="71" endline="97">getErrorPercent</referencedby>
+        <referencedby refid="class_profile_report_1ae2760c12064d7aba69c31fc42b077058" compoundref="_profile_report_8cpp" startline="71" endline="81">ProfileReport::getZone</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>double</type>
@@ -231,25 +239,25 @@
         <name>getPercentile</name>
         <qualifiedname>Statistics::getPercentile</qualifiedname>
         <briefdescription>
-<para>Returns the weighted value at <computeroutput><ref refid="class_statistics_1a6fe7b54ba75c68be1cac96cd2394f0e8" kindref="member">percentileRank</ref></computeroutput>. </para>
+<para>Returns the time of the slow calls. </para>
         </briefdescription>
         <detaileddescription>
-<para>The position in the weighted values is <computeroutput><ref refid="class_statistics_1a6fe7b54ba75c68be1cac96cd2394f0e8" kindref="member">percentileRank</ref> / <ref refid="class_statistics_1ac1be2f46ec2507b9e8bf4bd2e3f677df" kindref="member">percentScale</ref> * (total count - 1)</computeroutput>. The result is the linear interpolation between the two values around that position.</para>
-<para><simplesect kind="return"><para>The value at <computeroutput><ref refid="class_statistics_1a6fe7b54ba75c68be1cac96cd2394f0e8" kindref="member">percentileRank</ref></computeroutput>. </para>
+<para>Read it for the merged bins of a zone. For a few epochs it is almost the largest sample, and says nothing more than <ref refid="class_statistics_1abc85d18cb8087ef0ce838baa8823185e" kindref="member">getMaximum()</ref>.</para>
+<para><simplesect kind="return"><para>The value at <computeroutput><ref refid="class_statistics_1a6fe7b54ba75c68be1cac96cd2394f0e8" kindref="member">percentileRank</ref></computeroutput>, in the unit of the samples. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Statistics.h" line="53" column="12" bodyfile="Statistics.cpp" bodystart="67" bodyend="70"/>
-        <references refid="class_statistics_1afb462f7a6b0bf07d90d0dc41d4405639" compoundref="_statistics_8h" startline="118">counts</references>
-        <references refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" compoundref="_statistics_8cpp" startline="67" endline="70">getPercentile</references>
-        <references refid="class_statistics_1a6fe7b54ba75c68be1cac96cd2394f0e8" compoundref="_statistics_8h" startline="18" endline="18">percentileRank</references>
-        <references refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" compoundref="_statistics_8h" startline="115">sorted</references>
-        <referencedby refid="class_statistics_1ae7a7695e6372fae494655e034e130670" compoundref="_statistics_8cpp" startline="72" endline="98">getErrorPercent</referencedby>
-        <referencedby refid="class_statistics_1ac4a886dcd0d268ec21c20a52a645803f" compoundref="_statistics_8cpp" startline="62" endline="65">getMedian</referencedby>
-        <referencedby refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" compoundref="_statistics_8cpp" startline="67" endline="70">getPercentile</referencedby>
-        <referencedby refid="class_profile_report_1ab5d472be1a71894bfb4280711959ba11" compoundref="_profile_report_8cpp" startline="41" endline="69">ProfileReport::getProfile</referencedby>
+        <location file="Statistics.h" line="59" column="12" bodyfile="Statistics.cpp" bodystart="66" bodyend="69"/>
+        <references refid="class_statistics_1a3b7f40761ba22eb91fb5eae1ec5d5ad4" compoundref="_statistics_8h" startline="140">counts</references>
+        <references refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" compoundref="_statistics_8cpp" startline="66" endline="69">getPercentile</references>
+        <references refid="class_statistics_1a6fe7b54ba75c68be1cac96cd2394f0e8" compoundref="_statistics_8h" startline="24" endline="24">percentileRank</references>
+        <references refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" compoundref="_statistics_8h" startline="137">sorted</references>
+        <referencedby refid="class_statistics_1ae7a7695e6372fae494655e034e130670" compoundref="_statistics_8cpp" startline="71" endline="97">getErrorPercent</referencedby>
+        <referencedby refid="class_statistics_1ac4a886dcd0d268ec21c20a52a645803f" compoundref="_statistics_8cpp" startline="61" endline="64">getMedian</referencedby>
+        <referencedby refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" compoundref="_statistics_8cpp" startline="66" endline="69">getPercentile</referencedby>
+        <referencedby refid="class_profile_report_1ada02bbce16ffa95cfc197bc7a5b6174b" compoundref="_profile_report_8cpp" startline="44" endline="69">ProfileReport::getProfile</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_statistics_1ae7a7695e6372fae494655e034e130670" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -258,50 +266,52 @@
         <name>getErrorPercent</name>
         <qualifiedname>Statistics::getErrorPercent</qualifiedname>
         <briefdescription>
-<para>Returns the weighted median of the absolute deviations from the median, as a percentage of the median. </para>
+<para>Returns how far the samples are from the median, so that a reader can judge a small change. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>The error in percent of the median, or 0 when the median is 0. </para>
+<para>The value is the median of the distances from the median, as a percentage of the median. A change below this percentage can be noise. One slow epoch does not move it.</para>
+<para><simplesect kind="return"><para>The error in percent. It is 0 when the median is 0, because a percentage of 0 does not exist. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Statistics.h" line="60" column="12" bodyfile="Statistics.cpp" bodystart="72" bodyend="98"/>
+        <location file="Statistics.h" line="70" column="12" bodyfile="Statistics.cpp" bodystart="71" bodyend="97"/>
         <references refid="classjam_1_1Array_1a11f82d383b72419d9e9624cbe63f7767">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::add</references>
         <references refid="classjam_1_1Array_1a24ad4d6d1444205b79eff834a15e39c7">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::at</references>
-        <references refid="class_statistics_1afb462f7a6b0bf07d90d0dc41d4405639" compoundref="_statistics_8h" startline="118">counts</references>
-        <references refid="namespacejuce_1a4b6bf8164808416cb5c5639b17cb019f">juce::exactlyEqual</references>
-        <references refid="class_statistics_1ac4a886dcd0d268ec21c20a52a645803f" compoundref="_statistics_8cpp" startline="62" endline="65">getMedian</references>
-        <references refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" compoundref="_statistics_8cpp" startline="67" endline="70">getPercentile</references>
-        <references refid="class_statistics_1ab13d52cc86561d1087f96bb421dbeb85" compoundref="_statistics_8h" startline="100" endline="100">medianRank</references>
-        <references refid="class_statistics_1ac1be2f46ec2507b9e8bf4bd2e3f677df" compoundref="_statistics_8h" startline="15" endline="15">percentScale</references>
+        <references refid="class_statistics_1a3b7f40761ba22eb91fb5eae1ec5d5ad4" compoundref="_statistics_8h" startline="140">counts</references>
+        <references refid="structjam_1_1Utilities_1a39372a3a18c7016df736df6fb2f358af">jam::Utilities::exactlyEqual</references>
+        <references refid="class_statistics_1ac4a886dcd0d268ec21c20a52a645803f" compoundref="_statistics_8cpp" startline="61" endline="64">getMedian</references>
+        <references refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" compoundref="_statistics_8cpp" startline="66" endline="69">getPercentile</references>
+        <references refid="class_statistics_1ab13d52cc86561d1087f96bb421dbeb85" compoundref="_statistics_8h" startline="116" endline="116">medianRank</references>
+        <references refid="class_statistics_1ac1be2f46ec2507b9e8bf4bd2e3f677df" compoundref="_statistics_8h" startline="21" endline="21">percentScale</references>
         <references refid="classjam_1_1Array_1a15af995542610b93595677080ed7672e">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::size</references>
-        <references refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" compoundref="_statistics_8h" startline="115">sorted</references>
-        <referencedby refid="class_profile_report_1a7b882e2ebfe719b1e06329583c2f697c" compoundref="_profile_report_8cpp" startline="71" endline="82">ProfileReport::getZone</referencedby>
+        <references refid="classjam_1_1Array_1a6e6cf20f2a2bcd47c31d6d99ba11905f">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::sort</references>
+        <references refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" compoundref="_statistics_8h" startline="137">sorted</references>
+        <referencedby refid="class_profile_report_1ae2760c12064d7aba69c31fc42b077058" compoundref="_profile_report_8cpp" startline="71" endline="81">ProfileReport::getZone</referencedby>
       </memberdef>
-      <memberdef kind="function" id="class_statistics_1a666e606366dd589b5c287875593571d3" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::int64</ref></type>
-        <definition>juce::int64 Statistics::getCount</definition>
+      <memberdef kind="function" id="class_statistics_1abd2961a0c45c40957742bb37cb91519c" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int64_t</type>
+        <definition>int64_t Statistics::getCount</definition>
         <argsstring>() const noexcept</argsstring>
         <name>getCount</name>
         <qualifiedname>Statistics::getCount</qualifiedname>
         <briefdescription>
-<para>Returns the sum of the counts of all values. </para>
+<para>Returns the number of measurements behind the values, which is not the number of values. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>The total count. </para>
+<para><simplesect kind="return"><para>The sum of all counts. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Statistics.h" line="67" column="17" bodyfile="Statistics.cpp" bodystart="100" bodyend="103"/>
+        <location file="Statistics.h" line="77" column="13" bodyfile="Statistics.cpp" bodystart="99" bodyend="102"/>
         <references refid="classjam_1_1Array_1aa5240327dd94267390aefa03215033e1">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::begin</references>
-        <references refid="class_statistics_1afb462f7a6b0bf07d90d0dc41d4405639" compoundref="_statistics_8h" startline="118">counts</references>
+        <references refid="class_statistics_1a3b7f40761ba22eb91fb5eae1ec5d5ad4" compoundref="_statistics_8h" startline="140">counts</references>
         <references refid="classjam_1_1Array_1a7336e35022c8a66e55217a273f0b8808">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::end</references>
-        <referencedby refid="class_statistics_1a145cae352e7a57083eddf7c56a13efe1" compoundref="_statistics_8cpp" startline="115" endline="149">getProbability</referencedby>
-        <referencedby refid="class_profile_report_1ab5d472be1a71894bfb4280711959ba11" compoundref="_profile_report_8cpp" startline="41" endline="69">ProfileReport::getProfile</referencedby>
+        <referencedby refid="class_statistics_1a145cae352e7a57083eddf7c56a13efe1" compoundref="_statistics_8cpp" startline="114" endline="148">getProbability</referencedby>
+        <referencedby refid="class_profile_report_1ada02bbce16ffa95cfc197bc7a5b6174b" compoundref="_profile_report_8cpp" startline="44" endline="69">ProfileReport::getProfile</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_statistics_1acf7d7c65ee5f370f467871c89d728690" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>double</type>
@@ -310,19 +320,19 @@
         <name>getMinimum</name>
         <qualifiedname>Statistics::getMinimum</qualifiedname>
         <briefdescription>
-<para>Returns the smallest sample. </para>
+<para>Returns the best case, which is the time nearest to the real cost of the code. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>The first sorted value. </para>
+<para><simplesect kind="return"><para>The smallest value, in the unit of the samples. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Statistics.h" line="74" column="12" bodyfile="Statistics.cpp" bodystart="105" bodyend="108"/>
+        <location file="Statistics.h" line="84" column="12" bodyfile="Statistics.cpp" bodystart="104" bodyend="107"/>
         <references refid="classjam_1_1Array_1a10879699a5b164961982be5124b4709d">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::first</references>
-        <references refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" compoundref="_statistics_8h" startline="115">sorted</references>
-        <referencedby refid="class_profile_report_1a7b882e2ebfe719b1e06329583c2f697c" compoundref="_profile_report_8cpp" startline="71" endline="82">ProfileReport::getZone</referencedby>
+        <references refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" compoundref="_statistics_8h" startline="137">sorted</references>
+        <referencedby refid="class_profile_report_1ae2760c12064d7aba69c31fc42b077058" compoundref="_profile_report_8cpp" startline="71" endline="81">ProfileReport::getZone</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_statistics_1abc85d18cb8087ef0ce838baa8823185e" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>double</type>
@@ -331,19 +341,19 @@
         <name>getMaximum</name>
         <qualifiedname>Statistics::getMaximum</qualifiedname>
         <briefdescription>
-<para>Returns the largest sample. </para>
+<para>Returns the worst case that the run saw. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>The last sorted value. </para>
+<para><simplesect kind="return"><para>The largest value, in the unit of the samples. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Statistics.h" line="81" column="12" bodyfile="Statistics.cpp" bodystart="110" bodyend="113"/>
+        <location file="Statistics.h" line="91" column="12" bodyfile="Statistics.cpp" bodystart="109" bodyend="112"/>
         <references refid="classjam_1_1Array_1aa06fe830f5fb147900fc281d30384d77">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::last</references>
-        <references refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" compoundref="_statistics_8h" startline="115">sorted</references>
-        <referencedby refid="class_profile_report_1a7b882e2ebfe719b1e06329583c2f697c" compoundref="_profile_report_8cpp" startline="71" endline="82">ProfileReport::getZone</referencedby>
+        <references refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" compoundref="_statistics_8h" startline="137">sorted</references>
+        <referencedby refid="class_profile_report_1ae2760c12064d7aba69c31fc42b077058" compoundref="_profile_report_8cpp" startline="71" endline="81">ProfileReport::getZone</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -362,16 +372,17 @@
           <declname>baseline</declname>
         </param>
         <briefdescription>
-<para>Returns the probability that two weighted distributions are the same. </para>
+<para>Returns the probability that a change against the baseline is only noise. </para>
         </briefdescription>
         <detaileddescription>
-<para>The function runs the Mann-Whitney U test with the normal approximation. Tied values get the mean rank. Each value counts as often as its count. It returns the two-sided p-value.</para>
+<para>The function runs the Mann-Whitney U test. That test compares ranks, so it needs no normal distribution, and the two runs can have different numbers of samples. Equal values get the mean of their ranks, because bins give many equal values.</para>
+<para>The result uses the normal approximation. The cost thus depends on the number of different values, and not on the number of calls. The approximation is rough when a run has only a few epochs.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>current</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><ref refid="class_statistics" kindref="compound">Statistics</ref> of the current run. </para>
+<para>The current run. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -379,35 +390,35 @@
 <parametername>baseline</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><ref refid="class_statistics" kindref="compound">Statistics</ref> of the baseline run. </para>
+<para>The earlier run. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The two-sided p-value. </para>
+<simplesect kind="return"><para>The two-sided p-value. A small value shows a real change. A value near 1 shows noise. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Statistics.h" line="93" column="19" bodyfile="Statistics.cpp" bodystart="115" bodyend="149"/>
+        <location file="Statistics.h" line="109" column="19" bodyfile="Statistics.cpp" bodystart="114" bodyend="148"/>
         <references refid="classjam_1_1Array_1a24ad4d6d1444205b79eff834a15e39c7">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::at</references>
         <references refid="classjam_1_1Array_1aa5240327dd94267390aefa03215033e1">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::begin</references>
-        <references refid="class_statistics_1afb462f7a6b0bf07d90d0dc41d4405639" compoundref="_statistics_8h" startline="118">counts</references>
+        <references refid="class_statistics_1a3b7f40761ba22eb91fb5eae1ec5d5ad4" compoundref="_statistics_8h" startline="140">counts</references>
         <references refid="classjam_1_1Array_1a7336e35022c8a66e55217a273f0b8808">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::end</references>
-        <references refid="class_statistics_1a666e606366dd589b5c287875593571d3" compoundref="_statistics_8cpp" startline="100" endline="103">getCount</references>
-        <references refid="class_statistics_1a49d39c86dc7b2cf1b95992374f9b4487" compoundref="_statistics_8h" startline="97" endline="97">half</references>
+        <references refid="class_statistics_1abd2961a0c45c40957742bb37cb91519c" compoundref="_statistics_8cpp" startline="99" endline="102">getCount</references>
+        <references refid="class_statistics_1a49d39c86dc7b2cf1b95992374f9b4487" compoundref="_statistics_8h" startline="113" endline="113">half</references>
         <references refid="classjam_1_1Array_1a15af995542610b93595677080ed7672e">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::size</references>
-        <references refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" compoundref="_statistics_8h" startline="115">sorted</references>
-        <references refid="structjuce_1_1MathConstants_1acb29a0dcb2eaf2a0216d4d7493c4047f">juce::MathConstants&lt; typename FloatType &gt;::sqrt2</references>
-        <references refid="class_statistics_1acc8df00f61967048aa906224f5da5c70" compoundref="_statistics_8cpp" startline="3" endline="16">Statistics</references>
-        <referencedby refid="class_profile_report_1a9e7a7ae53d95a8e5be64b31fdbbec3a9" compoundref="_profile_report_8cpp" startline="105" endline="119">ProfileReport::addComparison</referencedby>
+        <references refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" compoundref="_statistics_8h" startline="137">sorted</references>
+        <references refid="structjam_1_1Utilities_1ac610fd064ad692595f5c7037bab2d42f">jam::Utilities::sqrt2</references>
+        <references refid="class_statistics_1a954b1894f4da30bbf3f62a1f0cc2ce9b" compoundref="_statistics_8cpp" startline="3" endline="15">Statistics</references>
+        <referencedby refid="class_profile_report_1a89fc49ec7c73d4cb4e3fb0a9fbf0407b" compoundref="_profile_report_8cpp" startline="110" endline="128">ProfileReport::addComparison</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="class_statistics_1a76bab7c34fa8634f2bb4d9efa0efce8b" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="class_statistics_1a9150af7b0d456987a6d2bfeea3864908" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>double</type>
         <definition>double Statistics::getPercentile</definition>
-        <argsstring>(const jam::Array&lt; double &gt; &amp;sortedValues, const jam::Array&lt; juce::int64 &gt; &amp;valueCounts, double rank) noexcept</argsstring>
+        <argsstring>(const jam::Array&lt; double &gt; &amp;sortedValues, const jam::Array&lt; int64_t &gt; &amp;valueCounts, double rank) noexcept</argsstring>
         <name>getPercentile</name>
         <qualifiedname>Statistics::getPercentile</qualifiedname>
         <param>
@@ -415,7 +426,7 @@
           <declname>sortedValues</declname>
         </param>
         <param>
-          <type>const <ref refid="classjam_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; <ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::int64</ref> &gt; &amp;</type>
+          <type>const <ref refid="classjam_1_1Array" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; int64_t &gt; &amp;</type>
           <declname>valueCounts</declname>
         </param>
         <param>
@@ -423,10 +434,11 @@
           <declname>rank</declname>
         </param>
         <briefdescription>
-<para>Returns the weighted value at a rank. </para>
+<para>Reads one rank of a weighted list as if each value stood there as often as its count. </para>
         </briefdescription>
         <detaileddescription>
-<para>The function reads each value as often as its count and interpolates linearly between the two neighbours of the rank position.</para>
+<para>The list is not expanded, because the merged bins can stand for millions of calls. The function takes the lists as parameters, because the error percentage needs the same rule for a different list, the distances from the median.</para>
+<para>A rank between two values gives a value between them, so the median of an even number of samples is correct.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>sortedValues</parametername>
@@ -440,7 +452,7 @@
 <parametername>valueCounts</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Count of each value, in the order of <computeroutput>sortedValues</computeroutput>. </para>
+<para>The count of each value, in the same order. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -448,25 +460,27 @@
 <parametername>rank</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Rank in percent. </para>
+<para>The rank, in percent. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The interpolated value at <computeroutput>rank</computeroutput>. </para>
+<simplesect kind="return"><para>The value at <computeroutput>rank</computeroutput>. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Statistics.h" line="112" column="19" bodyfile="Statistics.cpp" bodystart="34" bodyend="60"/>
-        <references refid="class_statistics_1ac1be2f46ec2507b9e8bf4bd2e3f677df" compoundref="_statistics_8h" startline="15" endline="15">percentScale</references>
+        <location file="Statistics.h" line="134" column="19" bodyfile="Statistics.cpp" bodystart="33" bodyend="59"/>
+        <references refid="class_statistics_1ac1be2f46ec2507b9e8bf4bd2e3f677df" compoundref="_statistics_8h" startline="21" endline="21">percentScale</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para><ref refid="class_statistics" kindref="compound">Statistics</ref> of weighted values. </para>
+<para>Describes the spread of a set of measurements without the assumption that it is a normal distribution. </para>
     </briefdescription>
     <detaileddescription>
-<para>The object holds sorted values. Each value has a count. A list of samples gives a count of 1 for each sample. The bins of a profiler give the bin centre, in ns, with the bin count. Each getter reads the sorted values and the counts. </para>
+<para>The time of a program has a hard lower limit and a long upper tail. One slow epoch moves a mean and a standard deviation, but not a median. Thus each value of this type comes from ranks.</para>
+<para>Each value has a count. This lets one type serve two sources: the samples of the epochs, where each count is 1, and the merged bins of all calls, where one value stands for many calls. No source needs to repeat a value.</para>
+<para>The constructor sorts the values one time. After that the object does not change. </para>
     </detaileddescription>
     <collaborationgraph>
       <node id="1">
@@ -486,34 +500,34 @@
         </childnode>
       </node>
       <node id="4">
-        <label>jam::Array&lt; juce::int64 &gt;</label>
+        <label>jam::Array&lt; int64_t &gt;</label>
         <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="3" relation="public-inheritance">
         </childnode>
       </node>
       <node id="3">
-        <label>juce::DummyCriticalSection</label>
-        <link refid="classjuce_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
     </collaborationgraph>
-    <location file="Statistics.h" line="11" column="1" bodyfile="Statistics.h" bodystart="12" bodyend="119"/>
+    <location file="Statistics.h" line="17" column="1" bodyfile="Statistics.h" bodystart="18" bodyend="141"/>
     <listofallmembers>
-      <member refid="class_statistics_1afb462f7a6b0bf07d90d0dc41d4405639" prot="private" virt="non-virtual"><scope>Statistics</scope><name>counts</name></member>
-      <member refid="class_statistics_1a666e606366dd589b5c287875593571d3" prot="public" virt="non-virtual"><scope>Statistics</scope><name>getCount</name></member>
+      <member refid="class_statistics_1a3b7f40761ba22eb91fb5eae1ec5d5ad4" prot="private" virt="non-virtual"><scope>Statistics</scope><name>counts</name></member>
+      <member refid="class_statistics_1abd2961a0c45c40957742bb37cb91519c" prot="public" virt="non-virtual"><scope>Statistics</scope><name>getCount</name></member>
       <member refid="class_statistics_1ae7a7695e6372fae494655e034e130670" prot="public" virt="non-virtual"><scope>Statistics</scope><name>getErrorPercent</name></member>
       <member refid="class_statistics_1abc85d18cb8087ef0ce838baa8823185e" prot="public" virt="non-virtual"><scope>Statistics</scope><name>getMaximum</name></member>
       <member refid="class_statistics_1ac4a886dcd0d268ec21c20a52a645803f" prot="public" virt="non-virtual"><scope>Statistics</scope><name>getMedian</name></member>
       <member refid="class_statistics_1acf7d7c65ee5f370f467871c89d728690" prot="public" virt="non-virtual"><scope>Statistics</scope><name>getMinimum</name></member>
       <member refid="class_statistics_1a4be445f232c86acf67deba1b7bb9c738" prot="public" virt="non-virtual"><scope>Statistics</scope><name>getPercentile</name></member>
-      <member refid="class_statistics_1a76bab7c34fa8634f2bb4d9efa0efce8b" prot="private" virt="non-virtual"><scope>Statistics</scope><name>getPercentile</name></member>
+      <member refid="class_statistics_1a9150af7b0d456987a6d2bfeea3864908" prot="private" virt="non-virtual"><scope>Statistics</scope><name>getPercentile</name></member>
       <member refid="class_statistics_1a145cae352e7a57083eddf7c56a13efe1" prot="public" virt="non-virtual"><scope>Statistics</scope><name>getProbability</name></member>
       <member refid="class_statistics_1a49d39c86dc7b2cf1b95992374f9b4487" prot="private" virt="non-virtual"><scope>Statistics</scope><name>half</name></member>
       <member refid="class_statistics_1ab13d52cc86561d1087f96bb421dbeb85" prot="private" virt="non-virtual"><scope>Statistics</scope><name>medianRank</name></member>
       <member refid="class_statistics_1a6fe7b54ba75c68be1cac96cd2394f0e8" prot="public" virt="non-virtual"><scope>Statistics</scope><name>percentileRank</name></member>
       <member refid="class_statistics_1ac1be2f46ec2507b9e8bf4bd2e3f677df" prot="public" virt="non-virtual"><scope>Statistics</scope><name>percentScale</name></member>
       <member refid="class_statistics_1ad9cc4dd0882c782416f631ad7f4944e2" prot="private" virt="non-virtual"><scope>Statistics</scope><name>sorted</name></member>
-      <member refid="class_statistics_1acc8df00f61967048aa906224f5da5c70" prot="public" virt="non-virtual"><scope>Statistics</scope><name>Statistics</name></member>
-      <member refid="class_statistics_1abfeb85a3ddf3d7859e0df4a9fb125644" prot="public" virt="non-virtual"><scope>Statistics</scope><name>Statistics</name></member>
+      <member refid="class_statistics_1a954b1894f4da30bbf3f62a1f0cc2ce9b" prot="public" virt="non-virtual"><scope>Statistics</scope><name>Statistics</name></member>
+      <member refid="class_statistics_1acee734d1ccfe08eb271e26d941e2015f" prot="public" virt="non-virtual"><scope>Statistics</scope><name>Statistics</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

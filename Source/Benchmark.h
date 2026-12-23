@@ -1,196 +1,241 @@
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 
-#if JUCE_MAC or JUCE_LINUX
-#include <csignal>
+#if JAM_MAC || JAM_LINUX
 #include <sys/resource.h>
 #endif
 
 /**
- * @brief Runs a command once for each epoch and collects its samples.
+ * @brief Collects the samples of all epochs of one command, so that each statistic sees the complete run.
  *
- * Each epoch runs the command and reads the samples file that the command writes.
- * When the manifest has a `## sample` table, each epoch also runs a Sampler.
- * The object keeps one set of data for each table type: the table type of the samples file, `sample` and `cswitch`.
- * For each table type it keeps the epoch samples, the calls, the units and the merged bins of each row.
- * The `epoch`, `user` and `system` rows belong to the table type of the samples file.
- * `getProfiles` builds the profiles from them.
+ * One epoch says nothing about noise. Thus the object runs the command again
+ * for each epoch and keeps every sample until the last one. getProfiles() then
+ * builds the complete tables one time.
+ *
+ * Three sources give samples: the file that the command writes, the clock of
+ * this process, and the Sampler. The first source gives the table type, and
+ * the time rows of the clock go to the same table. The Sampler gives its own
+ * table types, because its values are counts and not times.
+ *
+ * Each row holds exactly one sample for each epoch. A row can be absent in an
+ * epoch, when the command did not enter that zone. That epoch counts as zero,
+ * because the zone used no time.
  */
 class Benchmark
 {
 public:
     /**
-     * @brief Sets the files of the run.
+     * @brief Prepares the run, and binds the life of each child process to the life of scout.
      *
-     * @param newCommandFile   Executable that each epoch runs.
-     * @param newSamplesFile   File that the command writes in each epoch.
-     * @param newManifestFile  Manifest file. It is the one argument of the command, and its folder is the working folder.
-     * @param newSampleTable   The `sample` table of the manifest. When it is not valid, no epoch runs a Sampler.
+     * A run that the user stops must leave no measured process behind. On macOS
+     * and Linux, the constructor makes scout the leader of its own process group,
+     * and a stop signal then ends the complete group. On Windows, it puts scout
+     * into a job object, which also accounts the time of the children.
+     *
+     * Both changes apply to the complete scout process and stay after the
+     * object. Thus construct the object only after the toolchain rows are
+     * complete, and only in the process that runs the manifest.
+     *
+     * @param newCommandFile   The executable that each epoch runs.
+     * @param newSamplesFile   The file that the command writes. Each epoch reads it.
+     * @param newManifestFile  The manifest. The command receives it as its one argument, because the target reads its own tables from it.
+     * @param newSampleTable   The `sample` table of the manifest. When it is not valid, no epoch samples a stack.
      */
-    Benchmark (const juce::File& newCommandFile, const juce::File& newSamplesFile, const juce::File& newManifestFile, const juce::ValueTree& newSampleTable);
+    Benchmark (const jam::File& newCommandFile, const jam::File& newSamplesFile, const jam::File& newManifestFile, const jam::Properties& newSampleTable);
 
     /**
-     * @brief Runs one epoch.
+     * @brief Runs the command one time and adds one sample to each row.
      *
-     * The function deletes the old samples file. It starts a Sampler when the manifest has a `## sample` table.
-     * It launches `command manifest` in the manifest folder and waits until the command ends.
-     * It then drains the Sampler and reads the samples file through `addEpoch`.
-     * It adds the wall time of the epoch, in ns, to the `epoch` samples.
-     * On all systems it also adds the user and system time of the child, in ns, to the `user` and `system` samples.
-     * It last pads each row that has no sample in this epoch with zero.
+     * The function first deletes the samples file. Without that step, a command
+     * that writes nothing would give the samples of the epoch before it. A file
+     * that cannot be deleted stops the run for the same reason.
      *
-     * @return  Ok when all steps succeed. Otherwise the first failure:
-     *          `\<command path\>: command failed` when the command does not exit with 0,
-     *          the failure of the Sampler when it cannot start, read or stop,
-     *          or `not found: \<samples path\>` when the command writes no samples file.
+     * Only the start and the end of the command are between the two clock reads.
+     * The start of the Sampler and the read of the file are outside, so they do
+     * not add to the time.
+     *
+     * The order of the last steps is important. addEpoch() adds the wall time
+     * last, so the number of `epoch` samples is the number of complete epochs.
+     * addRows() and addMissingSamples() use that number to find the rows that
+     * have no sample.
+     *
+     * @return  Ok when the epoch is complete, or the first failure:
+     *          - `\<samples path\>: cannot write output`, when the old samples file stays.
+     *          - `\<command path\>: command failed`, when the command does not exit with 0.
+     *          - The failure of the Sampler, when the kernel refuses the session or a read.
+     *          - The failure of addEpoch().
      */
-    juce::Result runEpoch();
+    jam::Result runEpoch();
 
     /**
-     * @brief Returns the profiles of all epochs.
+     * @brief Returns the complete tables of the report. Call it after the last epoch.
      *
-     * The tree holds one table for each table type, with one row for each zone.
-     * For each table type that holds bins, it also holds a table of the type `\<TYPE\>_CALLS`.
-     * That table has one row for each zone that holds bins, with the `percentile` property.
-     * Its statistics come from the merged bins of all epochs.
-     * The last table is the `run` table that the samples file holds.
-     * Each zone that the matching table of @p baseline also holds adds the comparison properties.
+     * A zone that holds bins gives two tables, because it answers two questions.
+     * The table of the zones shows the time of the zone in one epoch. The
+     * `_CALLS` table shows the time of one call, from the merged bins of all
+     * epochs. The Sampler tables hold no bins, so they give one table each.
      *
-     * @param baseline  Tree of an earlier report. It may hold no matching table.
+     * The `run` table of the samples file comes last and does not change. It
+     * shows the build type, because the times of a Debug build and a Release build do not
+     * compare.
      *
-     * @return  Tree of the profile tables.
+     * @param baseline  The tables of an earlier report. A table or a zone that it does not hold gets no comparison.
+     * @return  The tree of the tables.
      */
-    juce::ValueTree getProfiles (const juce::ValueTree& baseline) const;
+    jam::Properties getProfiles (const jam::Properties& baseline) const;
 
 private:
     /**
-     * @brief Runs `command manifest` in the manifest folder and waits until it ends.
+     * @brief Runs the measured command, which receives the manifest and nothing else.
      *
-     * @return  Exit code of the command.
+     * The command runs in the folder of the manifest, so it finds the files that
+     * the manifest names. Nobody receives its output, so the output does not
+     * mix with the text of scout.
+     *
+     * @return  The exit code of the command.
      */
-    int runCommand();
+    int runCommand() const;
 
     /**
-     * @brief Adds the rows of a table to the epoch samples, the bins, the calls and the units.
+     * @brief Adds one epoch of rows from the samples file or from the Sampler.
      *
-     * A row adds its `value` to the epoch samples of its table type, and sets the calls and the unit of its zone.
-     * A row that is new in this table type first receives a zero sample for each earlier epoch.
-     * A row with a `bins` text also adds its bins with `addBins`.
+     * A row can appear for the first time in a late epoch. The function then
+     * first adds one zero for each earlier epoch, so that all rows have the same
+     * length and position N of each row is epoch N.
      *
-     * @param benchmarkType  Table type that receives the rows.
-     * @param table          Table of the samples file or of the Sampler.
+     * The last epoch gives the calls and the unit of a row. Only the bins add up
+     * across the epochs.
+     *
+     * @param benchmarkType  The table type that receives the rows.
+     * @param table          The rows of one epoch.
      */
-    void addRows (const jam::Identifier& benchmarkType, const juce::ValueTree& table);
+    void addRows (const jam::Identifier& benchmarkType, const jam::Properties& table);
 
     /**
-     * @brief Reads the samples file and adds its rows, the Sampler rows and the wall time of the epoch.
+     * @brief Reads the samples file and joins its rows with the values that scout measured.
      *
-     * The `run` table of the file is kept for the report. Each other table adds its rows through `addRows`.
+     * The function looks at all tables before it adds a row, because the table
+     * type of the file can come after the first table, and each time row of scout
+     * goes to that type.
      *
-     * @param epochNanoseconds  Wall time of the epoch, in ns.
-     * @param samplerSamples    Samples of the Sampler. The tree is not valid when no Sampler ran.
+     * It adds the wall time last. The number of `epoch` samples is the number of
+     * complete epochs, so an earlier add would count this epoch too soon.
      *
-     * @return  Ok when the samples file exists. Otherwise `not found: \<samples path\>`.
+     * @param epochNanoseconds  The wall time of the command, in ns.
+     * @param samplerSamples    The tables of the Sampler. The tree is not valid when no Sampler ran.
+     * @return  Ok when the rows are in place. An absent file gives `not found: \<samples path\>`.
+     *          A file that does not parse gives the path, the line and the rule.
      */
-    juce::Result addEpoch (double epochNanoseconds, const juce::ValueTree& samplerSamples);
+    jam::Result addEpoch (double epochNanoseconds, const jam::Properties& samplerSamples);
 
     /**
-     * @brief Adds one sample to a row of the table type of the samples file.
+     * @brief Adds a time that scout measured itself, in the shape of a zone row.
      *
-     * The function also sets the calls of the row to the calls of one epoch, and its unit to `ns`.
+     * The report then needs no special case for `epoch`, `user` and `system`.
+     * One epoch gives one such value, so the row reports one call.
      *
-     * @param rowKey       Type of the row.
-     * @param nanoseconds  Value of the sample, in ns.
+     * @param rowKey       The name of the row.
+     * @param nanoseconds  The time, in ns.
      */
     void addRow (const jam::Identifier& rowKey, double nanoseconds);
 
     /**
-     * @brief Adds a zero sample to each row that has fewer samples than the number of epochs.
+     * @brief Gives each row that this epoch did not touch a zero, so that all rows keep the same length.
+     *
+     * Call it after the wall time is in place. addRows() makes the same
+     * correction for the epochs before a new row.
      */
     void addMissingSamples();
 
     /**
-     * @brief Adds the bin counts of a row to the merged bins of the row.
+     * @brief Merges the bins of one epoch into the bins of all epochs.
      *
-     * The function parses the text and adds each count to the bin of the same index. The text holds `jam::Profiler::numBins` counts (jassert).
+     * The bins of two epochs add without a loss, because each epoch uses the same
+     * bin edges. The medians of two epochs do not. Thus the median of one call
+     * comes from the merged bins.
      *
-     * @param benchmarkType  Table type of the row.
-     * @param rowKey         Type of the row.
-     * @param binsText       Text of the `bins` column of the row.
+     * @param benchmarkType  The table type of the row.
+     * @param rowKey         The name of the row.
+     * @param binsText       The `bins` cell. It holds `jam::Profiler::numBins` counts, which jam::Profiler wrote.
      */
     void addBins (const jam::Identifier& benchmarkType, const jam::Identifier& rowKey, std::string_view binsText);
-#if JUCE_MAC or JUCE_LINUX
+#if JAM_MAC || JAM_LINUX
     /**
-     * @brief Returns the resource usage of all children that ended.
+     * @brief Reads the CPU time of all children that ended.
      *
-     * @return  Resource usage of the children.
+     * The system gives only a sum over all children, and the toolchain rows are
+     * children too. Thus runEpoch() reads it before and after the command, and
+     * the difference belongs to the epoch.
+     *
+     * @return  The sum of the resource usage.
      */
     rusage getChildUsage() const;
 
     /**
-     * @brief Adds the user and system time that the children used between two readings.
+     * @brief Adds the CPU time of the epoch, which shows if a change moved work or only the wait.
      *
-     * The function adds the `user` and `system` rows, in ns.
-     *
-     * @param before  Resource usage of the children before the epoch.
-     * @param after   Resource usage of the children after the epoch.
+     * @param before  The sum before the command.
+     * @param after   The sum after the command.
      */
     void addChildTime (const rusage& before, const rusage& after);
-#elif JUCE_WINDOWS
+#elif JAM_WINDOWS
     /**
-     * @brief Returns the accounting information of the job object, without the time of this process.
+     * @brief Reads the CPU time of the job object, without the time of scout.
      *
-     * The job object holds this process and its children.
+     * The job object holds scout too, because a child joins the job of its parent
+     * only at its start. Thus the function subtracts the time of this process.
+     * The job also accounts the processes that ended.
      *
-     * @return  Accounting information of the children.
+     * @return  The sum for the children.
      */
     JOBOBJECT_BASIC_ACCOUNTING_INFORMATION getChildUsage() const;
 
     /**
-     * @brief Adds the user and kernel time that the children used between two readings.
+     * @brief Adds the CPU time of the epoch, which shows if a change moved work or only the wait.
      *
-     * The function adds the `user` row and the `system` row, in ns. The system time is the kernel time.
+     * Windows names the time in the kernel `kernel`. The row name is `system`, so
+     * that a report compares with a report of another platform.
      *
-     * @param before  Accounting information before the epoch.
-     * @param after   Accounting information after the epoch.
+     * @param before  The sum before the command.
+     * @param after   The sum after the command.
      */
     void addChildTime (const JOBOBJECT_BASIC_ACCOUNTING_INFORMATION& before, const JOBOBJECT_BASIC_ACCOUNTING_INFORMATION& after);
 #endif
 
-    /** @brief Executable that each epoch runs. */
-    const juce::File commandFile;
+    /** @brief The executable that each epoch runs. */
+    const jam::File commandFile;
 
-    /** @brief File that the command writes in each epoch. */
-    const juce::File samplesFile;
+    /** @brief The only channel from the command to scout. Each epoch deletes it, and the command writes it again. */
+    const jam::File samplesFile;
 
-    /** @brief Manifest file. It is the one argument of the command. */
-    const juce::File manifestFile;
+    /** @brief The manifest. The command reads its own tables from it, and runs in its folder. */
+    const jam::File manifestFile;
 
-#if JUCE_WINDOWS
-    /** @brief Job object that holds this process and its children. It accounts the time of the children. */
+#if JAM_WINDOWS
+    /** @brief The job object that holds scout and its children. Without it, Windows gives no time for a child that ended. */
     std::unique_ptr<void, BOOL (WINAPI*) (HANDLE)> job;
 #endif
 
-    /** @brief The `sample` table of the manifest. When it is not valid, no epoch runs a Sampler. */
-    const juce::ValueTree sampleTable;
+    /** @brief The settings of the Sampler. Each epoch starts a new Sampler from them, because a session ends with its command. */
+    const jam::Properties sampleTable;
 
-    /** @brief One sample for each epoch, for each row, for each table type. */
-    jam::HashMap<jam::Identifier, jam::HashMap<jam::Identifier, juce::Array<juce::var>>> epochSamples;
+    /** @brief One sample for each epoch, for each row of each table type. All rows of a complete epoch have the same length. */
+    jam::HashMap<jam::Identifier, jam::HashMap<jam::Identifier, jam::Array<jam::PropertyValue>>> epochSamples;
 
-    /** @brief The bin counts of the calls of all epochs, merged, for each row that holds bins, for each table type. */
-    jam::HashMap<jam::Identifier, jam::HashMap<jam::Identifier, jam::Array<juce::int64>>> bins;
+    /** @brief The merged bins of all epochs, for each row that holds bins. The `_CALLS` tables come from them. */
+    jam::HashMap<jam::Identifier, jam::HashMap<jam::Identifier, jam::Array<int64_t>>> bins;
 
-    /** @brief Number of calls of each row, for each table type. */
+    /** @brief The number of calls that the last epoch gave for each row. It says how much work is behind a sample. */
     jam::HashMap<jam::Identifier, jam::HashMap<jam::Identifier, int>> calls;
 
-    /** @brief Unit text of each row, for each table type. */
+    /** @brief The unit of each row. A report draws one chart for each unit, because times and counts share no axis. */
     jam::HashMap<jam::Identifier, jam::HashMap<jam::Identifier, jam::String>> units;
 
-    /** @brief The `run` table of the samples file. */
-    juce::ValueTree runTable;
+    /** @brief The `run` table of the last samples file. scout does not know the build type of the target, so the target reports it. */
+    jam::Properties runTable;
 
-    /** @brief Type of the table of the samples file that holds the zone rows. */
+    /** @brief The table type of the samples file. The time rows of scout join it, so one table shows the complete epoch. */
     jam::Identifier tableType;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Benchmark)
+    JAM_DECLARE_NON_COPYABLE (Benchmark)
 };

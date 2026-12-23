@@ -12,6 +12,7 @@
     <includedby refid="_processor_8h" local="yes">Processor.h</includedby>
     <includedby refid="_profile_report_8cpp" local="yes">ProfileReport.cpp</includedby>
     <includedby refid="_sampler_8h" local="yes">Sampler.h</includedby>
+    <includedby refid="_symbolizer_8cpp" local="yes">Symbolizer.cpp</includedby>
     <includedby refid="_tool_server_8h" local="yes">ToolServer.h</includedby>
     <includedby refid="_toolchain_8h" local="yes">Toolchain.h</includedby>
     <includedby refid="_validator_8h" local="yes">Validator.h</includedby>
@@ -91,35 +92,41 @@
         <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="11">
+      <node id="10">
+        <label>Symbolizer.cpp</label>
+        <link refid="_symbolizer_8cpp"/>
+      </node>
+      <node id="12">
         <label>ToolServer.cpp</label>
         <link refid="_tool_server_8cpp"/>
       </node>
-      <node id="10">
+      <node id="11">
         <label>ToolServer.h</label>
         <link refid="_tool_server_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="12" relation="include">
         </childnode>
       </node>
-      <node id="13">
+      <node id="14">
         <label>Toolchain.cpp</label>
         <link refid="_toolchain_8cpp"/>
       </node>
-      <node id="12">
+      <node id="13">
         <label>Toolchain.h</label>
         <link refid="_toolchain_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="13" relation="include">
+        <childnode refid="14" relation="include">
         </childnode>
       </node>
       <node id="9">
         <label>Validator.cpp</label>
         <link refid="_validator_8cpp"/>
       </node>
-      <node id="14">
+      <node id="15">
         <label>Validator.h</label>
         <link refid="_validator_8h"/>
         <childnode refid="4" relation="include">
@@ -127,7 +134,7 @@
         <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="15">
+      <node id="16">
         <label>generated/Generated.cpp</label>
         <link refid="_generated_8cpp"/>
       </node>
@@ -146,11 +153,13 @@
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
     </invincdepgraph>
