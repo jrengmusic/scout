@@ -122,15 +122,20 @@ The target writes the samples file with `jam::Profiler::writeSamples`.
 
 The file has one table of zone rows. Its columns are `key | type | value | calls | unit | bins`.
 
-| column | meaning                                                          |
-| :----- | :--------------------------------------------------------------- |
-| value  | The sum of the durations of the zone in the epoch, in ns.        |
-| calls  | The sum of the bins.                                             |
-| unit   | `ns`.                                                            |
-| bins   | One count for each bin: 64 bins for each octave, and 40 octaves. |
+| column | meaning                                                                              |
+| :----- | :----------------------------------------------------------------------------------- |
+| key    | The name of the zone.                                                                |
+| type   | The type of the value: int or float.                                                 |
+| value  | The sum of the durations of the zone in the epoch, in ns.                            |
+| calls  | The number of calls of the zone in the epoch. It is the sum of the bins.             |
+| unit   | The unit of the value: ns for a zone, count for the dropped row.                     |
+| bins   | Optional. 2560 counts with commas between them: 64 bins for each octave, 40 octaves. |
 
 A `dropped` row follows the zone rows. Its unit is `count`. A `## run` table follows. It holds
 `build type`, `Debug` or `Release`.
+
+An empty samples file is valid. The report then has no zone rows. It still has the rows `epoch`,
+`user` and `system`.
 
 ## Report
 
@@ -314,6 +319,12 @@ These rows assume that the manifest is in the `benchmark` folder of the EVE proj
 | Each path is relative to the manifest. scout reads no other table.                                                                                                                  |
 +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | For each epoch, scout deletes the samples file, runs the command with the manifest path as its argument, and reads the samples file that the command writes.                        |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| The samples file is a markdown file. A C++ target writes it with jam::Profiler::writeSamples. Any other program can write the same table.                                           |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| The samples file has one table of zone rows, below a ## heading that names the benchmark. A ## run table can follow it. scout copies the ## run table to the report.                |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| An empty samples file is valid. The report then has no zone rows. It still has the rows epoch, user and system. A missing samples file stops the run.                               |
 +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 ## arguments

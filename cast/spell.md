@@ -172,6 +172,7 @@
 | - [list]: @help:Manifest                      | - [list]: @tools:newline  | - [list]: @tools:key                      |                  |
 | - [list]: @help:Sampling                      | - [list]: @tools:newline  | - [list]: @tools:key                      |                  |
 | - [list]: @help:Toolchain                     | - [list]: @tools:newline  | - [list]: @tools:column                   |                  |
+| - [list]: @help:Samples File                  | - [list]: @tools:newline  | - [list]: @tools:column                   |                  |
 +-----------------------------------------------+---------------------------+-------------------------------------------+------------------+
 | - [list]: @identifiers:identifiers            |                           | @code:namespace                           | @Identifiers     |
 |                                               |                           | - macro: #pragma once                     |                  |
