@@ -163,9 +163,9 @@ This sprint ran `PLAN-scout-juce-free.md` to its end: Part A (Steps 37.0 to 38) 
 - **The printed guide wrapped a key** (`baselin` / `e`). The table in `HELP.md` is narrower.
 
 ### State for Continuation
-- Installed: signed and notarized `scout 0.0.1 (3c61f89)`. The hash is the commit before this sprint, because the build ran before the commit. The rollback binary is `jam/cli-backup/scout`.
+- Installed: signed and notarized `scout 0.0.1`. The rollback binary is `jam/cli-backup/scout`.
 - Restart each MCP client, `caroline` included, to load the new `scout --mcp`. A running client keeps the old server process.
-- Version: `project-info.md:69` has `buildVersion` 0.1.0 and `versionString` is 0.0.1. `RELEASE.md` says v0.1.0, and the GitHub release is `v0.0.1`. ARCHITECT rules on it.
+- Version: 0.0.1 in each place (ARCHITECT: *"version is 0.0.1"*). `buildVersion` in `project-info.md:69` and `RELEASE.md` said 0.1.0 and are corrected.
 - Debug suite: 28 pass, 3 fail with `SCOUT_STRIP_DEBUG_BANNER=1`. The three come from the Debug build: the banner uses part of the capped MCP output, `jam_ChildProcess_posix.cpp:120` asserts for a command that does not exist, and one debug log line comes before a message.
 - The Linux and Windows blocks are corrected by a read only. No build of this sprint compiled them. The Linux MCP lane needs a Linux form of `jam::StdioClient`.
 - An MCP cancel kills the direct child only (`jam_terminal/tty/native/jam_StdioClient_mac.cpp:126-142`). The measured command can continue. The owner is `jam`.

@@ -1,4 +1,4 @@
-# scout v0.1.0
+# scout v0.0.1
 
 Systematic Context Observer for Unit Telemetry
 

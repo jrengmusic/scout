@@ -6,7 +6,7 @@
 - **Type:** Headless command-line tool, with no JUCE
 - **Language:** C and C++17
 - **Framework:** `jam`
-- **Version:** 0.1.0
+- **Version:** 0.0.1
 - **Description:** Systematic Context Observer for Unit Telemetry
 - **Root path:** /Users/jreng/Documents/Poems/dev/scout
 
@@ -34,7 +34,7 @@
 | `CMakeLists.txt` | Build manifest. Generated. Do not edit by hand. |
 | `project-info.md` | Source table for project metadata and CMake values. |
 | `cast/signing.md` | Input for the signing chain of the build. |
-| `RELEASE.md` | Release notes for scout v0.1.0. |
+| `RELEASE.md` | Release notes for scout v0.0.1. |
 | `PLAN-sampling-gaps.md` | Plan for the sampling gaps: symbols, attribution, and the incoming process (2026-10-31). |
 | `carol/SPRINT-LOG.md` | Sprint log, written by primary agents only. |
 | `LICENSE` | License text. |
