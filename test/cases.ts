@@ -170,6 +170,7 @@ function formatTable(table: ReportTable): string[]
 {
     return hasTimingRow(table)
         ? [table.header, ...table.rows.map((cells) => maskRow(table.header, cells))]
+            .map((cells) => cells.map((cell) => (numericPattern.test(cell) ? cell.replaceAll(continuationJoiner, "") : cell)))
             .map((cells) => `| ${cells.join(cellJoiner)} |`)
         : table.lines;
 }
